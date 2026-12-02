@@ -39,9 +39,9 @@ git clone https://github.com/ruiofang/oneg-xiaozhi-esp32-2.1.git
 | --- | --- |
 | `ruio-s3cam-v2.1-usb-batch-v2.1.2.zip` | `9f5d1a3ff052f9ee72252a46b7117a8a364f14249cdcf882b3a39c1505e1be18` |
 | `xiaozhi-v2.1.2.bin` | `d08e222204740860152239126e5fce7189c440ff6397f5e93a52e259fd60d211` |
-| `ruio-eye-gif-usb.zip` | `cd89067ddf4c717cf1e866c495e17fc8f6677d2399f46d3e8174620e3b2a6c50` |
-| `ruio-eye-gif-windows-x64.zip` | `f704936cf674eb8dadba818d361d427a6687ecb9538cb6cc0e7c002a9b76c7f6` |
-| `ruio-eye-gif-linux-x86_64.tar.gz` | `dae9a9feb121c0c96088843deeace9c10135b4a043991a727cdedfa75ebafc97` |
+| `ruio-eye-gif-usb.zip` | `f4e64b3e60ef62d0c80697bbf20d91f9aa873fccc0c63c6a7220aeb7f5188e60` |
+| `ruio-eye-gif-windows-x64.zip` | `33fe8c4255fd91531a4aea6347e6deecdf3313b9f33ab8aecd824aa8f3476d06` |
+| `ruio-eye-gif-linux-x86_64.tar.gz` | `6dec77fafbcdc50aae300955f0934e0334deb00e9de398b2b556a6aa80a989e9` |
 
 ## 内容来源与更新
 

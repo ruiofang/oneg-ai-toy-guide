@@ -280,7 +280,7 @@ idf.py build</code></pre></div>
           </div>
           <ol class="steps compact">
             <li><strong>启动编辑器</strong><p>电脑用 Chrome 或 Edge 打开 ZIP 内的 <code>eye_gif_studio.html</code> 即可导入、预览和导出。要写入设备，启动本机 Python 服务或使用对应系统的桌面包。</p></li>
-            <li><strong>预览并选择目标设备</strong><p>导入 GIF 或选内置模板。画面会等比缩放到 160×160，留白填黑。支持最多 16 MB、每边 2048 像素、600 帧、单轮 60 秒。用数据线连接已启用「GIF 动态猫眼」的设备，在「写入 ESP32-S3」里选设备和表情槽。</p></li>
+            <li><strong>预览并选择目标设备</strong><p>导入 GIF、PNG 或选内置模板。画面会等比缩放到 160×160，留白和透明区域填黑，静态 PNG 转成单帧 GIF。导入文件最多 16 MB，每边最多 2048 像素。GIF 最多 600 帧，单轮最多 60 秒。用数据线连接已启用「GIF 动态猫眼」的设备，在「写入 ESP32-S3」里选设备和表情槽。</p></li>
             <li><strong>写入、校验、触发表情</strong><p>点「写入表情」并确认。工具先备份再替换资源，校验后设备重启。测试时触发所选槽位，例如等服务端下发 <code>happy</code>。若需撤销，在同一台电脑连接同一设备并点「恢复上次备份」。</p></li>
           </ol>
           <details>
@@ -360,7 +360,7 @@ py -3 eye_gif_usb.py</code></pre></div>
               <tbody>
                 <tr><th scope="row" class="file-name"><code>ruio-s3cam-v2.1-usb-batch-v2.1.2.zip</code></th><td>Linux USB 批量完整烧录，含 RUIO 构建。</td></tr>
                 <tr><th scope="row" class="file-name"><code>xiaozhi-v2.1.2.bin</code></th><td>ONE-G 应用 OTA。位于 <code>oneg-xiaozhi-esp32-2.1/releases/ota/</code>。</td></tr>
-                <tr><th scope="row" class="file-name"><code>ruio-eye-gif-usb.zip</code></th><td>轻量 GIF 编辑与 USB 写入，需要 Python 环境才能写设备。</td></tr>
+                <tr><th scope="row" class="file-name"><code>ruio-eye-gif-usb.zip</code></th><td>轻量编辑器，支持导入 GIF 和 PNG。写入设备需要 Python 环境。</td></tr>
                 <tr><th scope="row" class="file-name"><code>ruio-eye-gif-windows-x64.zip</code></th><td>Windows 桌面版，完整解压后运行 <code>RUIO-GIF.exe</code>。</td></tr>
                 <tr><th scope="row" class="file-name"><code>ruio-eye-gif-linux-x86_64.tar.gz</code></th><td>Linux 桌面版，完整解压后运行 <code>RUIO-GIF</code>。</td></tr>
               </tbody>
