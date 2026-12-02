@@ -1,0 +1,406 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="ONE-G AI 玩具控制板 V2.1 图文指南，从配网、绑定小智智能体到固件更新、舵机联动与猫眼表情。">
+  <meta name="theme-color" content="#172a22">
+  <title>ONE-G AI 玩具使用指南</title>
+  <link rel="icon" type="image/png" href="./assets/oneg-mark.png">
+  <link rel="stylesheet" href="./assets/guide.css">
+  <script src="./assets/guide.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到正文</a>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="#home"><img src="./assets/oneg-mark.png" alt="" width="29" height="29"><span>ONE-G</span><small>使用手册</small></a>
+      <nav class="top-links" aria-label="快捷入口">
+        <a href="#first-use">快速开始</a>
+        <a href="#downloads">工具与固件</a>
+        <a href="https://github.com/ruiofang/oneg-xiaozhi-esp32-2.1" target="_blank" rel="noopener">配套代码</a>
+        <a class="top-console" href="https://xiaozhi.me/console/agents" target="_blank" rel="noopener">小智控制台</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="home" aria-labelledby="hero-title">
+      <div class="wrap hero-inner">
+        <div class="hero-copy">
+          <p class="eyebrow"><span></span> ESP32-S3 CAM / V2.1</p>
+          <h1 id="hero-title">ONE-G AI 玩具<br><em>使用指南</em></h1>
+          <p class="hero-description">给玩偶联网，配置专属智能体。<br>从第一次对话，到舵机联动、拍照与自定义表情。</p>
+          <div class="hero-actions">
+            <a class="button button-lime" href="#first-use">开始配网 <span aria-hidden="true" class="button-mark">+</span></a>
+            <a class="button button-ghost" href="#hardware">查看硬件</a>
+          </div>
+        </div>
+        <div class="hero-art" role="img" aria-label="ONE-G 控制组件示意，显示屏上的表情取自项目资源">
+          <div class="orbit orbit-outer"></div><div class="orbit orbit-inner"></div>
+          <i class="art-cross cross-top"></i><i class="art-cross cross-bottom"></i>
+          <span class="art-tag tag-display">LCD · 表情显示</span>
+          <span class="art-tag tag-usb">USB-C · 调试与烧录</span>
+          <span class="art-tag tag-board">ESP32-S3 · 16 MB</span>
+          <div class="hero-board">
+            <i class="board-screw screw-one"></i><i class="board-screw screw-two"></i><i class="board-screw screw-three"></i><i class="board-screw screw-four"></i>
+            <i class="board-traces"></i><i class="board-pins"></i><i class="board-chip"></i><i class="usb-port"></i>
+            <div class="device-screen"><img src="./assets/oneg-face.webp" alt="" width="160" height="160"></div>
+          </div>
+          <span class="art-caption">控制组件示意 · 外壳与装配以实物为准</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="routes wrap" aria-label="按设备状态开始">
+      <a href="#first-use"><span class="route-icon" aria-hidden="true">◉</span><span><strong>手里是已装好的玩具</strong><small>上电、配网、绑定、对话</small></span><span class="route-end" aria-hidden="true">+</span></a>
+      <a href="#flash"><span class="route-icon" aria-hidden="true">▤</span><span><strong>手里是空白控制板</strong><small>核对板型并完整烧录</small></span><span class="route-end" aria-hidden="true">+</span></a>
+      <a href="#customize"><span class="route-icon" aria-hidden="true">✳</span><span><strong>设备已经可以对话</strong><small>换唤醒词、换表情、试动作</small></span><span class="route-end" aria-hidden="true">+</span></a>
+    </section>
+
+    <div class="wrap manual">
+      <aside class="sidebar">
+        <p class="aside-label">手册目录</p>
+        <nav aria-label="手册目录">
+          <a href="#system">系统怎么连接</a>
+          <a href="#hardware">硬件与按键</a>
+          <a href="#first-use">首次上电配网</a>
+          <a href="#console">注册、创建智能体与绑定</a>
+          <a href="#server">语音服务与 OTA</a>
+          <a href="#flash">USB 烧录与本地 OTA</a>
+          <a href="#customize">表情、舵机与拍照</a>
+          <a href="#downloads">工具与固件</a>
+          <a href="#verify">整机检查与排障</a>
+        </nav>
+        <div class="sidebar-board"><strong>适用板型</strong><span>ONE-G ESP32-S3CAM 4G V2.1</span><span>文档对应固件 2.1.2</span></div>
+      </aside>
+
+      <div class="chapters">
+        <section class="chapter" id="system">
+          <p class="kicker">系统总览</p>
+          <h2>浏览器、服务端与玩具</h2>
+          <p class="intro">先在设备热点上配置 Wi‑Fi，再到小智控制台绑定。联网后，玩具通过小智服务对话，输出声音、表情或硬件动作。</p>
+          <div class="system-flow" aria-label="三个访问入口">
+            <a href="#first-use"><span class="flow-number">01 / 本机</span><strong>设备配网页</strong><code>192.168.4.1</code><span>Wi‑Fi、唤醒词、舵机与固件</span></a>
+            <span class="flow-arrow" aria-hidden="true">→</span>
+            <a href="#console"><span class="flow-number">02 / 云端</span><strong>小智控制台</strong><code>xiaozhi.me</code><span>设备绑定、角色、模型与声音</span></a>
+            <span class="flow-arrow" aria-hidden="true">→</span>
+            <a href="#hardware"><span class="flow-number">03 / 实物</span><strong>ONE-G 控制板</strong><code>ESP32-S3</code><span>采集声音、播报、表情与联动</span></a>
+          </div>
+          <p class="caption">本站由 GitHub Pages 展示。设备热点网页由玩具提供，在线语音和设备绑定由小智服务提供。</p>
+        </section>
+
+        <section class="chapter" id="hardware">
+          <p class="kicker">硬件与按键</p>
+          <h2>接好控制板，认准三个按键</h2>
+          <p>准备 ONE-G V2.1 控制板或已装配的玩具、一根可传数据的 USB-C 线，以及有互联网的 2.4 GHz Wi‑Fi。摄像头和 STC 舵机扩展板按套件选装，插拔排线和外设前先断电。</p>
+          <div class="board-gallery">
+            <figure class="guide-image">
+              <a href="./assets/oneg-v21-board-front.png" target="_blank" rel="noopener" aria-label="查看 ONE-G V2.1 控制板正面板图原图"><img src="./assets/oneg-v21-board-front.png" width="1397" height="1309" alt="USB-C 朝下时，ONE-G V2.1 正面的 BOOT 和 IO1 在右侧，PWR 在 USB-C 右边" loading="lazy"></a>
+              <figcaption><strong>控制板正面</strong> USB-C 朝下，右边缘从上到下是 IO1（音量加）和 BOOT，PWR（电源 / 唤醒）在 USB-C 旁。点击图片可查看丝印。</figcaption>
+            </figure>
+            <figure class="guide-image">
+              <a href="./assets/oneg-v21-board-back.png" target="_blank" rel="noopener" aria-label="查看 ONE-G V2.1 控制板背面板图原图"><img src="./assets/oneg-v21-board-back.png" width="1397" height="1309" alt="USB-C 朝下时，ONE-G V2.1 背面的 CAM 排线座在上方，BAT+ 和 GND 电池接口在右侧" loading="lazy"></a>
+              <figcaption><strong>控制板背面</strong> “AI Board V2.1” 丝印在中间，摄像头排线座标为 CAM，电池接口旁有 BAT+ 和 GND 标记。</figcaption>
+            </figure>
+          </div>
+          <div class="hardware-grid">
+            <article class="outline-card"><span class="mono">PWR</span><h3>电源 / 唤醒</h3><p>关机时短按开机。运行时短按唤醒、打断或停止当前对话。长按约 4 秒关机。</p></article>
+            <article class="outline-card"><span class="mono">BOOT</span><h3>音量减 / 配网</h3><p>运行时短按音量减 10。长按约 5 秒，看到配网提示就松手。继续按到约 10 秒后松手会触发恢复出厂。</p></article>
+            <article class="outline-card"><span class="mono">IO1</span><h3>音量加 / 静音</h3><p>短按音量加 10，长按静音。首次测试从较低的音量开始。</p></article>
+          </div>
+          <div class="notice"><strong>确认 UART1 版本</strong><p>当前 ONE-G 2.1.2 源码构建启用了 STC 舵机扩展板，联网走 Wi‑Fi。若量产设备采用 ML307 4G 变体，启动阶段短按 BOOT 可切换 Wi‑Fi / 4G。两种外设共享 GPIO43/44，接扩展板前先断开 ML307 的信号连接。</p></div>
+        </section>
+
+        <section class="chapter" id="first-use">
+          <p class="kicker">第一次使用</p>
+          <h2>让玩具连上 Wi‑Fi</h2>
+          <div class="split">
+            <ol class="steps">
+              <li><strong>上电，进入配网</strong><p>短按 PWR 开机。设备已有 Wi‑Fi 设置时，在运行中按住 BOOT，看到「现在松手进入配网模式」就松开。</p></li>
+              <li><strong>连接玩具的热点</strong><p>在手机或电脑选择设备显示的 <code>xiaozhi-xxxx</code>。手机提示热点没有互联网时，选择继续连接。</p></li>
+              <li><strong>在「Wi-Fi 配置」中选择路由器</strong><p>在浏览器打开 <a class="text-link" href="http://192.168.4.1" target="_blank" rel="noopener"><code>http://192.168.4.1</code></a>。向下找到「刷新 Wi-Fi 列表」下方的蓝色网络名称，点击能上网的 2.4 GHz 网络。所选名称会自动填入上方的 SSID。列表为空时，点「刷新 Wi-Fi 列表」。</p></li>
+              <li><strong>输入密码，点底部的「连接」</strong><p>在「新的 Wi-Fi」中输入路由器密码，可点「显示密码」核对。填写后点底部蓝色的「连接」。</p></li>
+              <li><strong>等设备保存并重启</strong><p>看到「Wi‑Fi 连接成功，已保存」后等待设备自动重启。若页面提示重启未确认，可点「重试重启」。重启后把手机切回有互联网的网络。</p></li>
+            </ol>
+            <figure class="instruction-figure guide-image">
+              <a href="./assets/oneg-wifi-portal.png" target="_blank" rel="noopener" aria-label="查看 ONE-G 配网页截图原尺寸"><img src="./assets/oneg-wifi-portal.png" width="920" height="1606" alt="ONE-G 固件的 Wi-Fi 配置页，上方是已保存的 Wi-Fi 和新的 Wi-Fi 表单，刷新按钮下方是扫描列表，底部是连接和退出热点并重启按钮" loading="lazy"></a>
+              <figcaption><strong>ONE-G V2.1 配网页</strong> 从固件页面渲染，Wi-Fi 名称为示例。选装功能的标签随固件配置显示。点击图片可查看原尺寸。</figcaption>
+            </figure>
+          </div>
+          <p class="caption">配网页的其他入口也在顶部，可继续查看 <a class="text-link" href="#local-ota">固件升级</a> 和 <a class="text-link" href="#doll-config">玩偶舵机配置</a>。</p>
+        </section>
+
+        <section class="chapter" id="console">
+          <p class="kicker">小智 Web 控制台</p>
+          <h2>用手机注册、创建智能体并绑定玩具</h2>
+          <p class="intro">玩具配网成功后，让手机切回能上网的 Wi-Fi，或使用移动数据。接下来在 <strong>xiaozhi.me</strong> 完成账号注册和设备绑定。</p>
+          <div class="split">
+            <ol class="steps">
+              <li><strong>在手机浏览器打开小智官网</strong><p>在 Safari 或 Chrome 访问 <a class="text-link" href="https://xiaozhi.me/home/zh/" target="_blank" rel="noopener">xiaozhi.me</a>，点击首页的「控制台」。</p></li>
+              <li><strong>用手机号注册或登录</strong><p>核对国家或地区区号（中国大陆手机号选 +86），填入手机号码，按页面提示完成图形验证并获取短信验证码。填入收到的验证码，首次使用按提示完成注册。已有账号用原来的手机号登录。若页面提示用 Google 登录，按页面提示操作。</p></li>
+              <li><strong>创建智能体</strong><p>进入「智能体」页，选择「新建智能体」。如果它收在「添加设备」旁边的下拉菜单里，先展开菜单。输入名称，例如「ONE-G 小万」，点击「确定」，然后在列表里找到这张智能体卡片。已有要用的智能体时，可直接选它。</p></li>
+              <li><strong>绑定 ONE-G 玩具</strong><p>等待玩具联网，记下屏幕显示或语音播报的最新六位设备验证码。在目标智能体的「添加设备」入口填入六位码并提交。若卡片已显示「管理设备」，从该入口添加。若迟迟没有设备码，先检查玩具的联网和绑定状态。</p></li>
+              <li><strong>检查绑定，设置角色与声音</strong><p>在目标智能体的「管理设备」里确认能看到这台玩具，等待设备完成激活。打开智能体的「配置」，可修改角色介绍、昵称、语言、音色和当前账号可用的模型。试听后保存。</p></li>
+              <li><strong>开始一轮新对话</strong><p>短按 PWR，问「请介绍一下你自己」。听到回答后，核对是否使用了刚设置的角色和音色。要修改本机唤醒词，可在设备配网页操作。</p></li>
+            </ol>
+            <figure class="instruction-figure">
+              <div class="binding-figure">
+                <span class="mock-note">绑定流程示意</span>
+                <div class="activation-screen"><span>玩具屏幕 / 激活设备</span><strong aria-hidden="true">● ● ● ● ● ●</strong></div>
+                <div class="continue-down" aria-hidden="true">↓</div>
+                <div class="binding-control"><small>手机浏览器 / xiaozhi.me 控制台</small><strong>目标智能体 → 添加设备</strong><span>填写玩具当前显示的六位设备验证码</span></div>
+              </div>
+              <figcaption>手机短信验证码填在账号登录页，玩具的六位设备码填在「添加设备」。按钮位置以登录后的控制台为准。</figcaption>
+            </figure>
+          </div>
+          <p class="example"><strong>可试用的角色介绍</strong> “你是一个陪伴型玩偶，名字叫小万。用简短、友好的中文回答。用户要求做动作时，优先调用设备提供的工具。”</p>
+          <div class="section-actions">
+            <a class="button button-dark" href="https://xiaozhi.me/console/agents" target="_blank" rel="noopener">打开小智控制台</a>
+            <a class="text-link" href="https://docs.xiaozhi.me/zh/faq/account-and-binding.html" target="_blank" rel="noopener">短信登录与设备解绑</a>
+            <a class="text-link" href="https://docs.xiaozhi.me/zh/console/" target="_blank" rel="noopener">小智控制台指南</a>
+          </div>
+        </section>
+
+        <section class="chapter" id="server">
+          <p class="kicker">服务端</p>
+          <h2>语音服务和固件更新各走哪里</h2>
+          <div class="service-map">
+            <div class="service-device"><img src="./assets/oneg-mark.png" width="34" height="34" alt=""><strong>ONE-G 控制板</strong><small>接入互联网后</small></div>
+            <div class="service-line"><span aria-hidden="true">→</span><div><small>开机检查 · HTTP(S)</small><strong>ONE-G 静态 OTA</strong><p><code>GET latest.json</code>，按清单判断版本并下载同板型、同硬件变体的应用 BIN。</p></div></div>
+            <div class="service-line"><span aria-hidden="true">⇄</span><div><small>激活配置与持续对话</small><strong>小智语音服务</strong><p>设备取回激活与通信配置，通过 MQTT + UDP 或 WebSocket 与语音服务收发数据。设备 MCP 可将指令交给舵机等外设。</p></div></div>
+          </div>
+          <p>手机或电脑已有应用 BIN 时，可直接连接设备热点进行 <a class="text-link" href="#local-ota">本地 OTA</a>。固件文件从手机或电脑传给玩具，设备在上传期间无需互联网连接。</p>
+          <details>
+            <summary>维护者：部署 ONE-G 静态 OTA</summary>
+            <div class="details-body">
+              <ol>
+                <li>在 ONE-G 固件源码中确认目标板型、Flash、屏幕和 UART1 变体，用 ESP-IDF v5.5.2 重新构建。</li>
+                <li>按下方命令生成清单。将生成的 <code>latest.json</code> 和 <code>xiaozhi.bin</code> 放到同一静态发布目录。输出默认在 <code>releases/ota/</code>，将示例域名换为设备实际可达的地址。</li>
+                <li>从设备所在网络核对 <code>latest.json</code> 和其中的 BIN URL 都能返回 HTTP 200，核对版本、大小和 SHA-256。用一块同配置样板测试新版本自动更新并重启，再发布给其他设备。</li>
+                <li>把静态根地址编入 <code>CONFIG_ONE_G_OTA_URL</code>。当前源码仅将与这个编译值匹配的地址识别为静态清单并追加 <code>latest.json</code>。网页中自定义的不同地址走动态检查，迁移静态服务时应改编译值并清空旧覆盖。</li>
+              </ol>
+              <div class="copy-block"><button type="button" data-copy hidden>复制命令</button><pre><code>idf.py build
+python3 scripts/generate_ota_manifest.py \
+  --firmware-name xiaozhi.bin \
+  --base-url https://firmware.example.com/one-g/v2.1/</code></pre></div>
+              <p><code>CONFIG_OTA_URL</code> 用于语音服务配置及设备激活，当前默认 <code>https://api.tenclass.net/xiaozhi/ota/</code>。固件 OTA 设为「手动更新」后会跳过自动固件检查，仍会执行语音服务配置。</p>
+            </div>
+          </details>
+          <details>
+            <summary>维护者：对接自建小智后端</summary>
+            <div class="details-body">
+              <p>先独立部署支持当前固件协议的后端，从设备所在网段核对其配置接口和对话端点可达。把构建配置 <code>CONFIG_OTA_URL</code> 改为该后端的设备配置接口，重新构建并刷入测试板，再按后端的激活方式测试双向语音和 MCP 工具。设备绑定归对应的后端，在该后端管理设备。</p>
+              <p>后端须能返回固件识别的 MQTT 或 WebSocket 配置，按其实际部署启用认证并配置模型、ASR（识别）与 TTS（合成）。本工程的使用指南按小智官方路径组织，自建后端需要对当前 ONE-G 构建单独联调。</p>
+              <p><a class="text-link" href="https://github.com/xinnan-tech/xiaozhi-esp32-server" target="_blank" rel="noopener">社区自建后端项目与部署文档</a></p>
+            </div>
+          </details>
+        </section>
+
+        <section class="chapter" id="flash">
+          <p class="kicker">固件操作</p>
+          <h2>空白板完整烧录，已有设备按需升级</h2>
+          <div class="table-wrap">
+            <table>
+              <caption class="sr-only">按设备状态选择固件操作</caption>
+              <thead><tr><th scope="col">手里的设备</th><th scope="col">使用入口</th><th scope="col">写入内容</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">空白板、分区损坏或变更资源布局</th><td>USB 完整烧录</td><td>Bootloader、分区表、初始 OTA 数据、应用、assets</td></tr>
+                <tr><th scope="row">能正常运行的同布局设备</th><td><a class="text-link" href="#local-ota">本地 OTA</a>（配网页「固件升级」）</td><td>写入应用 OTA 分区，保留 Wi-Fi、玩偶配置与表情资源</td></tr>
+                <tr><th scope="row">只想换一个动态表情</th><td>GIF 工具通过 USB 写入</td><td>先备份，替换 assets 里的目标 GIF</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <h3 id="local-ota">本地 OTA（通过设备热点升级）</h3>
+          <p>提前把与板型和硬件变体匹配的应用 <code>.bin</code> 保存到手机或电脑，例如交付包中的 <code>xiaozhi-v2.1.2.bin</code>。只要能打开设备的「固件升级」页，选择「自动更新」或「手动更新」都可以上传本地文件。</p>
+          <div class="progress-flow" aria-label="本地 OTA 四阶段"><span>上传</span><b aria-hidden="true">→</b><span>设备校验</span><b aria-hidden="true">→</b><span>重启应用</span><b aria-hidden="true">→</b><span>确认运行</span></div>
+          <div class="split">
+            <ol class="steps compact">
+              <li><strong>打开设备的「固件升级」页</strong><p>运行中按住 BOOT，看到配网提示就松手。连接 <code>xiaozhi-xxxx</code> 热点，在 Safari、Chrome 或电脑浏览器打开 <a class="text-link" href="http://192.168.4.1/#firmware" target="_blank" rel="noopener"><code>http://192.168.4.1/#firmware</code></a>。</p></li>
+              <li><strong>选择应用 BIN，点击「上传并校验」</strong><p>保持设备供电。短时断线时连回原热点，在同一页面点击「继续上传」。设备空闲超过 90 秒后需重新上传。</p></li>
+              <li><strong>看到「固件已校验」再重启</strong><p>进度达到 100% 后继续等待设备校验。按钮出现后，点击「重启应用更新」。</p></li>
+              <li><strong>确认新固件已经运行</strong><p>设备重启后再次进入配网模式。用同一个浏览器打开「固件升级」页。页面核对运行版本、分区和校验标识后，会提示「已确认设备正在运行更新后的固件」。同版本号升级也应等这条提示。</p></li>
+            </ol>
+            <figure class="instruction-figure guide-image">
+              <a href="./assets/oneg-local-ota.png" target="_blank" rel="noopener" aria-label="查看本地 OTA 固件校验后的截图原尺寸"><img src="./assets/oneg-local-ota.png" width="920" height="1720" alt="ONE-G 固件升级页面显示本地应用 BIN 上传入口，校验完成后显示重启应用更新按钮" loading="lazy"></a>
+              <figcaption><strong>本地 OTA 校验完成</strong> 截图由固件页面渲染，版本号为示例。点击查看原尺寸。</figcaption>
+            </figure>
+          </div>
+          <h3>USB 完整烧录（Linux）</h3>
+          <div class="split">
+            <ol class="steps compact">
+              <li><strong>解压完整烧录包</strong><p>保留 <code>build/</code> 目录里的所有文件。新电脑需 Python 3.10+、Tkinter 与虚拟环境支持。</p></li>
+              <li><strong>启动工具并核对所选文件</strong><p>随包默认指向 <code>build/xiaozhi.bin</code>。如果要完整烧录当前 ONE-G 构建，选择该构建的 <code>build/</code>，确保应用、Bootloader、分区表和资源来自同一次构建。</p></li>
+              <li><strong>只连接目标板并执行烧录</strong><p>用数据线连接，关闭串口监视器。选中对应设备，点击「烧录所选」。识别失败时，按住 BOOT 上电或复位，USB 串口出现后松开，再重试。</p></li>
+              <li><strong>等待校验和实机启动</strong><p>工具显示「校验通过」后，观察设备正常启动、屏幕与提示音，再进入配网。</p></li>
+            </ol>
+            <figure class="instruction-figure">
+              <div class="mock-window">
+                <div class="mock-bar"><i></i><i></i><i></i><strong>USB 批量烧录</strong></div>
+                <div class="mock-body">
+                  <span class="mock-note">工具操作示意</span><strong class="mock-title">选择完整构建</strong>
+                  <div class="mock-label">固件路径</div><div class="mock-field"><code>build/xiaozhi.bin</code> <span>选择文件</span></div>
+                  <div class="mock-label">USB 设备</div><div class="mock-field selected"><code>/dev/ttyACM0</code> <span>示例串口</span></div>
+                  <span class="mock-action">烧录所选</span>
+                </div>
+              </div>
+              <figcaption>同型号芯片的 USB 标识可能相同。烧录前要按实物确认控制板型号。</figcaption>
+            </figure>
+          </div>
+          <div class="copy-block"><button type="button" data-copy hidden>复制命令</button><pre><code>python3 -m venv .venv
+.venv/bin/python -m pip install -r requirements.txt
+bash start.sh</code></pre></div>
+          <div class="notice"><strong>两个 V2.1.2 文件来自不同构建</strong><p>DIY 全量包内置的是 RUIO 构建，当前 ONE-G OTA 则取自当前源码的 <code>releases/ota/</code>。版本号相同也要核对构建与板型。DIY 随包烧录器按构建目录取配套文件，单独的 OTA BIN 用配网页上传。Windows 技术人员可在 ESP-IDF v5.5.2 终端用当前完整构建执行 <code>idf.py -p COM5 flash</code>，按实机修改 COM 口。</p></div>
+          <details>
+            <summary>用 ONE-G 源码生成完整构建（含 SDK 配置截图）</summary>
+            <div class="details-body">
+              <p>从 <a class="text-link" href="https://github.com/ruiofang/oneg-xiaozhi-esp32-2.1" target="_blank" rel="noopener">ONE-G 配套代码仓库</a> 获取源码。在 ESP-IDF v5.5.2 终端进入固件源码目录，保留项目提供的 <code>sdkconfig</code>。新工作目录重新生成 <code>build/</code>。</p>
+              <p>使用 VS Code 的 <strong>ESP-IDF: SDK Configuration Editor (menuconfig)</strong> 或终端 <code>idf.py menuconfig</code>。在 <strong>Xiaozhi Assistant</strong> 核对板型 <strong>ONE-G-ESP32-S3CAM-4G V2.1</strong>，并确认 16 MB Flash、屏幕和 UART1 变体。图中的 <strong>Default OTA URL</strong> 对应小智设备配置服务，唤醒方式为 <strong>Multinet model (Custom Wake Word)</strong>，识别词为 <code>ni hao wan ji</code>。确认后保存。</p>
+              <figure class="guide-image sdk-image">
+                <a href="./assets/oneg-sdk-assistant.png" target="_blank" rel="noopener" aria-label="查看板型和唤醒词的 SDK 配置原图"><img src="./assets/oneg-sdk-assistant.png" width="1841" height="1668" alt="VS Code SDK 配置编辑器中，Xiaozhi Assistant 页面选择 ONE-G-ESP32-S3CAM-4G V2.1、MultiNet 自定义唤醒词和你好万机" loading="lazy"></a>
+                <figcaption><strong>板型、语音服务与唤醒词</strong> 点击截图查看完整参数名称。</figcaption>
+              </figure>
+              <div class="copy-block"><button type="button" data-copy hidden>复制命令</button><pre><code>idf.py reconfigure
+idf.py menuconfig
+idf.py build</code></pre></div>
+              <p>完整构建可用源码里的 <code>scripts/one_g_batch_flash/start.sh</code> 或 ESP-IDF 烧录。源码版 USB 工具还支持直接选择独立 OTA BIN，会校验分区布局并写备用槽。此功能以所运行工具的 README 为准。</p>
+            </div>
+          </details>
+        </section>
+
+        <section class="chapter" id="customize">
+          <p class="kicker">DIY 与联动</p>
+          <h2>换表情、改唤醒词、试硬件动作</h2>
+          <h3>换一个猫眼表情</h3>
+          <div class="eye-showcase" aria-label="项目中的动态猫眼素材示例">
+            <figure><img src="./assets/cat-neutral.webp" width="160" height="160" alt="默认猫眼的静帧" loading="lazy"><figcaption>neutral</figcaption></figure>
+            <figure><img src="./assets/cat-excited.webp" width="160" height="160" alt="兴奋猫眼的静帧" loading="lazy"><figcaption>excited</figcaption></figure>
+            <figure><img src="./assets/cat-surprised.webp" width="160" height="160" alt="惊讶猫眼的静帧" loading="lazy"><figcaption>surprised</figcaption></figure>
+            <figure><img src="./assets/cat-loving.webp" width="160" height="160" alt="喜爱猫眼的静帧" loading="lazy"><figcaption>loving</figcaption></figure>
+          </div>
+          <ol class="steps compact">
+            <li><strong>启动编辑器</strong><p>电脑用 Chrome 或 Edge 打开 ZIP 内的 <code>eye_gif_studio.html</code> 即可导入、预览和导出。要写入设备，启动本机 Python 服务或使用对应系统的桌面包。</p></li>
+            <li><strong>预览并选择目标设备</strong><p>导入 GIF 或选内置模板。画面会等比缩放到 160×160，留白填黑。支持最多 16 MB、每边 2048 像素、600 帧、单轮 60 秒。用数据线连接已启用「GIF 动态猫眼」的设备，在「写入 ESP32-S3」里选设备和表情槽。</p></li>
+            <li><strong>写入、校验、触发表情</strong><p>点「写入表情」并确认。工具先备份再替换资源，校验后设备重启。测试时触发所选槽位，例如等服务端下发 <code>happy</code>。若需撤销，在同一台电脑连接同一设备并点「恢复上次备份」。</p></li>
+          </ol>
+          <details>
+            <summary>本机 GIF 工具的启动命令</summary>
+            <div class="details-body">
+              <p><strong>Windows x64 桌面包</strong> 完整解压后双击 <code>RUIO-GIF.exe</code>。<strong>Linux x86-64 桌面包</strong> 完整解压后运行 <code>./RUIO-GIF</code>，该包基于 Ubuntu 22.04 构建。</p>
+              <p>使用轻量 ZIP 时，在解压目录运行对应命令，并在本机浏览器访问终端显示的 <code>http://127.0.0.1:…/</code>。随 DIY 包的备份目录是用户主目录下的 <code>.local/state/ruio-eye-gif/backups</code>。</p>
+              <p class="mono">Windows / PowerShell</p>
+              <div class="copy-block"><button type="button" data-copy hidden>复制命令</button><pre><code>py -3 -m pip install -r requirements.txt
+py -3 eye_gif_usb.py</code></pre></div>
+              <p class="mono">Linux</p>
+              <div class="copy-block"><button type="button" data-copy hidden>复制命令</button><pre><code>python3 -m venv .venv
+.venv/bin/python -m pip install -r requirements.txt
+.venv/bin/python eye_gif_usb.py</code></pre></div>
+            </div>
+          </details>
+          <h3>修改本机唤醒词</h3>
+          <p>默认资源的唤醒词为「你好万机」。旧资源包或已保存的词可能不同，短按 PWR 可以先测试对话。启用 MultiNet 自定义唤醒词后，进配网页的「自定义唤醒词」，填写名称「你好小欧」和无声调识别词 <code>ni hao xiao ou</code>，点「保存并重启」，再用新口令试一轮。设备识别模型拒绝新词时会回到当前资源默认词。</p>
+          <h3>连接舵机，让玩偶挥手</h3>
+          <div class="servo-layout">
+            <figure>
+              <a class="servo-photo" href="./assets/servo-board.webp" target="_blank" rel="noopener"><img src="./assets/servo-board.webp" alt="STC32G12K128 舵机扩展板布局，USB-C 在下方，四组舵机排针在上方" width="600" height="594" loading="lazy"></a>
+              <figcaption>查看项目板图 · USB-C 朝下</figcaption>
+            </figure>
+            <div>
+              <div class="channels" aria-label="扩展板顶部四组接头从左到右">
+                <div><strong>P23</strong><small>CH4 · H4</small><span>左手</span></div>
+                <div><strong>P22</strong><small>CH3 · H3</small><span>右手</span></div>
+                <div><strong>P21</strong><small>CH2 · H1</small><span>左脚</span></div>
+                <div><strong>P20</strong><small>CH1 · H2</small><span>右脚</span></div>
+              </div>
+              <p>断电后确认插头方向。按图所示朝向，每组从左到右为 PWM、+5 V、GND。保留足够活动空间，首次只接一路并用小角度试动，再装连杆。</p>
+            </div>
+          </div>
+          <h3 id="doll-config">在设备网页配置玩偶舵机</h3>
+          <div class="split">
+            <ol class="steps compact">
+              <li><strong>打开「玩偶舵机」</strong><p>运行中按住 BOOT 到配网提示就松手。连接设备热点，在 <a class="text-link" href="http://192.168.4.1" target="_blank" rel="noopener"><code>http://192.168.4.1</code></a> 点顶部的「玩偶舵机」。标签由启用 STC 舵机扩展板的固件提供。</p></li>
+              <li><strong>展开接有舵机的通道</strong><p>例如展开「P23 / CH4 / 左手」，在「用途」中选左手。也可选择脚、脖子、尾巴或「其他用途」，选「其他用途」后填写名称。方向与实际装配相反时勾选「反向」。</p></li>
+              <li><strong>用小幅度试动</strong><p>首次可用动作幅度 10°、停留 400 ms、运动 1 次。偏转后回中算一次。运动后选择「解除使能」会停止 PWM，选择「保持使能」会继续输出 PWM。按实际机构设置角度限位；标定脉宽时确保最小值小于中位值、中位值小于最大值。</p></li>
+              <li><strong>保存并重启，验证动作</strong><p>点底部「保存并重启」。设备会保留设置，网页保存的值优先生效。联网后对玩偶说「请挥一下左手」，观察 P23 的实际方向、动作幅度和回中，再逐路调校。</p></li>
+            </ol>
+            <figure class="instruction-figure guide-image">
+              <a href="./assets/oneg-doll-portal.png" target="_blank" rel="noopener" aria-label="查看玩偶舵机配置页截图原尺寸"><img src="./assets/oneg-doll-portal.png" width="920" height="1870" alt="ONE-G 玩偶舵机页面展开 P23 CH4 左手通道，显示方向、动作参数、角度限位及脉宽，底部有保存并重启按钮" loading="lazy"></a>
+              <figcaption><strong>P23／CH4 左手配置示例</strong> 截图由固件页面渲染。点击查看原尺寸。</figcaption>
+            </figure>
+          </div>
+          <details>
+            <summary>扩展板 H6 接线与 SDK 配置</summary>
+            <div class="details-body">
+              <div class="table-wrap"><table><caption class="sr-only">H6 与 ONE-G V2.1 的接线</caption><thead><tr><th scope="col">ESP32-S3</th><th scope="col">扩展板 H6</th></tr></thead><tbody>
+                <tr><td>GPIO43 / UART1 TX</td><td>3 / RXD</td></tr><tr><td>GPIO44 / UART1 RX</td><td>4 / TXD</td></tr><tr><td>GND</td><td>5 / GND</td></tr><tr><td>按板级供电设计连接</td><td>1、2 / VBAT</td></tr><tr><td>悬空</td><td>6 / NC</td></tr>
+              </tbody></table></div>
+              <p>ESP32 侧需选择 <code>STC32G PWM servo board</code>，UART1 使用 115200 8N1，日志走 USB Serial/JTAG。扩展板供电按套件规格，主控与扩展板共地。</p>
+              <p>要修改编译默认值，在 SDK 配置编辑器进入 <strong>Xiaozhi Assistant → ONE-G S3CAM 4G → Doll PWM servos</strong>。图中以 <strong>P23 / CH4 / H4</strong> 为例，选左手、30°、400 ms、3 次，勾选运动后解除使能。实际角度限位和脉宽按实物标定。</p>
+              <figure class="guide-image sdk-image">
+                <a href="./assets/oneg-sdk-servo.png" target="_blank" rel="noopener" aria-label="查看 UART1 和玩偶舵机的 SDK 配置原图"><img src="./assets/oneg-sdk-servo.png" width="1841" height="1668" alt="VS Code SDK 配置编辑器中，ONE-G S3CAM 4G 页面配置 BOOT 长按时长、UART1 舵机扩展板和 P23 CH4 左手参数" loading="lazy"></a>
+                <figcaption><strong>UART1 与玩偶舵机</strong> 图上方的 BOOT 配网和恢复出厂时长分别为 5 秒、10 秒。</figcaption>
+              </figure>
+              <p>“挥左手”可由设备 MCP <code>self.doll.move</code> 接收 <code>{"target":"left_hand"}</code>，再通过串口让 STC 输出 PWM。用 <code>self.servo.get_angles</code> 核对目标角度和使能状态，同时观察玩偶是否实际到位。</p>
+              <p>要写入空白 STC，参照固件源码中舵机子工程的 README。使用匹配的 HEX，STC-ISP 选择 STC32G12K128、24.000 MHz，按住 SW1 重新上电，识别 USB Writer 后松手并烧录。</p>
+            </div>
+          </details>
+          <h3>让玩具看看眼前的东西</h3>
+          <p>确认已装兼容的 DVP 摄像头，设备已联网且服务端支持视觉。短按 PWR 或说唤醒词，再问「帮我拍一张照片，告诉我你看到了什么」。拍照后看屏幕是否预览约 5 秒、自动恢复表情，再核对语音描述。若预览和描述方向均异常，可在 <code>menuconfig → Xiaozhi Assistant → ONE-G S3CAM 4G → Camera orientation</code> 修改方向后重新编译并烧录。</p>
+        </section>
+
+        <section class="chapter" id="downloads">
+          <p class="kicker">工具与固件</p>
+          <h2>按操作选择对应文件</h2>
+          <p>配套文件来自交付包的 <code>DIY_TOOL/</code> 和 ONE-G 固件目录。公开发布后，可在这里提供经过核对的 GitHub Release 下载地址。</p>
+          <p>需要自行编译固件或修改舵机配置，可打开 <a class="text-link" href="https://github.com/ruiofang/oneg-xiaozhi-esp32-2.1" target="_blank" rel="noopener">配套代码仓库 · ruiofang/oneg-xiaozhi-esp32-2.1</a>。</p>
+          <div class="table-wrap">
+            <table>
+              <caption class="sr-only">交付包工具与用途</caption>
+              <thead><tr><th scope="col">交付文件</th><th scope="col">用途与入口</th></tr></thead>
+              <tbody>
+                <tr><th scope="row" class="file-name"><code>ruio-s3cam-v2.1-usb-batch-v2.1.2.zip</code></th><td>Linux USB 批量完整烧录，含 RUIO 构建。</td></tr>
+                <tr><th scope="row" class="file-name"><code>xiaozhi-v2.1.2.bin</code></th><td>ONE-G 应用 OTA。位于 <code>oneg-xiaozhi-esp32-2.1/releases/ota/</code>。</td></tr>
+                <tr><th scope="row" class="file-name"><code>ruio-eye-gif-usb.zip</code></th><td>轻量 GIF 编辑与 USB 写入，需要 Python 环境才能写设备。</td></tr>
+                <tr><th scope="row" class="file-name"><code>ruio-eye-gif-windows-x64.zip</code></th><td>Windows 桌面版，完整解压后运行 <code>RUIO-GIF.exe</code>。</td></tr>
+                <tr><th scope="row" class="file-name"><code>ruio-eye-gif-linux-x86_64.tar.gz</code></th><td>Linux 桌面版，完整解压后运行 <code>RUIO-GIF</code>。</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="chapter" id="verify">
+          <p class="kicker">交付验收</p>
+          <h2>用实物走完一轮</h2>
+          <fieldset class="checklist">
+            <legend>整机检查清单</legend>
+            <label><input type="checkbox" data-check="boot"> 上电成功，屏幕与提示音正常</label>
+            <label><input type="checkbox" data-check="wifi"> Wi‑Fi 配网成功，重启后自动联网</label>
+            <label><input type="checkbox" data-check="bind"> 控制台能找到该设备，设备停止提示绑定</label>
+            <label><input type="checkbox" data-check="talk"> PWR 或唤醒词能启动对话，并听到回复</label>
+            <label><input type="checkbox" data-check="extras"> 本机所装的摄像头、舵机、表情功能实测通过</label>
+            <div class="checklist-meta"><output id="check-count" aria-live="polite">0 / 5 已完成</output><button type="button" id="clear-checks" hidden>重置清单</button></div>
+          </fieldset>
+          <h3>常见问题</h3>
+          <details><summary>手机打不开配网页</summary><div class="details-body"><p>检查手机仍连接设备热点。输入完整 <code>http://192.168.4.1</code>，关掉会自动切走热点的网络辅助功能。网页连接失败时按提示核对密码和 2.4 GHz 频段，测试网络应可直接输密码、无需门户二次认证。</p></div></details>
+          <details><summary>已经联网，验证码没有显示或提示过期</summary><div class="details-body"><p>先确认路由器可上互联网，并检查设备是否已绑定。同一台设备请使用当前显示的验证码。设备归属其他账号时请原持有人解绑；需要支持时查阅小智官方账号说明。</p><p><a class="text-link" href="https://docs.xiaozhi.me/zh/faq/account-and-binding.html" target="_blank" rel="noopener">账号与设备解绑</a></p></div></details>
+          <details><summary>对话有反应，扬声器或舵机没动</summary><div class="details-body"><p>扬声器先短按 IO1 并检查插头。舵机先查固件是否为 STC 变体、扩展板供电和共地、TX/RX 交叉、通道用途，最后查设备工具调用和 STC 应答。排查时先只测一路。</p></div></details>
+          <details><summary>网页上传成功，固件仍显示原版本</summary><div class="details-body"><p>检查校验状态并点「重启应用更新」。确认当前运行分区和标识。相同版本号可能对应不同构建，查当前运行镜像和目标的校验标识；仍未生效时保存升级页提示及串口日志。</p></div></details>
+          <details><summary>写入 GIF 后，表情没有变化</summary><div class="details-body"><p>确认已启用 GIF 动态猫眼，且设备收到对应表情槽位。核对目标设备、单眼或双眼显示配置，以及工具的写入校验结果。需要恢复时使用同一台电脑上的按设备保存的备份。</p></div></details>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <div class="wrap footer-inner">
+      <div><a class="brand" href="#home"><img src="./assets/oneg-mark.png" alt="" width="26" height="26"><span>ONE-G</span></a><p>V2.1 控制板使用指南 · 2026-12-02</p></div>
+      <nav aria-label="参考资料">
+        <a href="https://xiaozhi.me/home/zh/" target="_blank" rel="noopener">小智官方网站</a>
+        <a href="https://docs.xiaozhi.me/zh/getting-started/wifi-and-binding.html" target="_blank" rel="noopener">官方配网文档</a>
+        <a href="https://xiaozhi.me/console/agents" target="_blank" rel="noopener">小智控制台</a>
+      </nav>
+      <a class="back-top" href="#home">返回顶部</a>
+    </div>
+  </footer>
+</body>
+</html>
