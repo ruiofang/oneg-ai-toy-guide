@@ -1,6 +1,6 @@
 # ONE-G AI 玩具使用指南
 
-面向 ONE-G ESP32-S3CAM 4G V2.1 玩具和控制板的中文图文教程。首页按「已装好」「空白板」「已经能对话」提供三个入口，覆盖设备热点配网、小智手机号注册、智能体创建与设备绑定、语音服务、USB 烧录、本地 OTA、玩偶舵机网页配置和表情工具。
+面向 ONE-G ESP32-S3CAM 4G V2.1 玩具和控制板的中文图文教程。首页按「已装好」「空白板」「已经能对话」提供三个入口，覆盖实物接线、设备热点配网、小智账号与设备绑定、USB 烧录、本地 OTA、玩偶舵机网页配置和表情工具。系统连接图见文末扩展知识。
 
 ## 本地打开
 
@@ -19,7 +19,7 @@ python3 -m http.server 8000 --bind 127.0.0.1 --directory docs
 3. 选择实际发布分支（例如 `main`）和 **/docs**，点击 **Save**。
 4. Pages 部署完成后，打开设置页展示的网址。项目站点常见格式为 `https://<账号>.github.io/<仓库名>/`。检查首页、章节跳转、图片和手机排版。
 
-页面资源使用相对路径。全站由 HTML、CSS、JavaScript 和本地图像组成，直接使用 `docs/` 发布。
+页面资源使用相对路径。全站由 HTML、CSS、JavaScript 和本地图片、视频组成，直接使用 `docs/` 发布。
 
 [GitHub Pages 发布源说明](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site)
 
@@ -31,14 +31,20 @@ python3 -m http.server 8000 --bind 127.0.0.1 --directory docs
 git clone https://github.com/ruiofang/oneg-xiaozhi-esp32-2.1.git
 ```
 
-教程工程随现有工作区交付，页面「工具与固件」列出准确文件名。烧录和 GIF 工具位于同级 `DIY_TOOL/`，ONE-G 应用 BIN 位于 `oneg-xiaozhi-esp32-2.1/releases/ota/`。页面当前按本地交付包取文件。后续公开提供下载时，可将确认可分发的文件上传到 GitHub Release，并把页面清单里的文件名链接到对应资产。Windows 和 Linux 桌面工具包各超过 100 MB，适合作为 Release 资产分发。
+Windows 出厂烧录包取自 `sucai/ONE-G-USB-Batch-Windows.zip`，教程下载地址指向 `docs/assets/downloads/` 中的同名副本。适用 Windows 10 / 11 x64。解压后运行 `ONE-G-USB-Batch.exe`，使用默认的 ONE-G V2.1 完整固件烧录空白板。
+
+当前 Linux 出厂烧录包使用 ONE-G 烧录脚本，内置固件与 Windows 出厂包匹配。旧 RUIO Linux 烧录包单列为维护用途。ONE-G 应用 BIN 取自固件工程的 `releases/ota/`，随轻量 GIF 工具放于 `docs/assets/downloads/`。
+
+Windows 和 Linux 的完整 GIF 桌面包由 [GitHub Release tools-v2.1.2](https://github.com/ruiofang/oneg-ai-toy-guide/releases/tag/tools-v2.1.2) 分发。本地副本放在 `release-assets/`，大文件以 Release 附件维护。
 
 以下校验值对应撰写教程时核对的文件。重新打包后需要更新校验值。
 
 | 文件 | SHA-256 |
 | --- | --- |
+| `ONE-G-USB-Batch-Windows.zip` | `71f84239b1d5b1a91fbdd6bee5eb8da06bba478a9575372e8c5e2dc3fefc810a` |
+| `ONE-G-USB-Batch-Linux-v2.1.2.zip` | `1ebe257df0a2ef8c8066b6718f082dc2f51329d69b8148a1ecbb3838a8a411de` |
 | `ruio-s3cam-v2.1-usb-batch-v2.1.2.zip` | `9f5d1a3ff052f9ee72252a46b7117a8a364f14249cdcf882b3a39c1505e1be18` |
-| `xiaozhi-v2.1.2.bin` | `d08e222204740860152239126e5fce7189c440ff6397f5e93a52e259fd60d211` |
+| `xiaozhi-v2.1.2.bin` | `29fb66042ca07797fe010a43a4bee7b7d5a770078c380758a01675cb7f73e067` |
 | `ruio-eye-gif-usb.zip` | `f4e64b3e60ef62d0c80697bbf20d91f9aa873fccc0c63c6a7220aeb7f5188e60` |
 | `ruio-eye-gif-windows-x64.zip` | `33fe8c4255fd91531a4aea6347e6deecdf3313b9f33ab8aecd824aa8f3476d06` |
 | `ruio-eye-gif-linux-x86_64.tar.gz` | `6dec77fafbcdc50aae300955f0934e0334deb00e9de398b2b556a6aa80a989e9` |
@@ -48,6 +54,7 @@ git clone https://github.com/ruiofang/oneg-xiaozhi-esp32-2.1.git
 - ONE-G 板级按键、摄像头、OTA 和舵机说明来自 `oneg-xiaozhi-esp32-2.1` 的源码、`sdkconfig`、板级 README 和 STC 子工程。工具启动命令以 `DIY_TOOL` 各交付包内的 README 为准。
 - 标志、主画面表情、猫眼静帧和舵机板图取自 ONE-G 项目。配网、本地 OTA 和玩偶舵机截图由 V2.1 固件的 `main/boards/one-g-s3cam-4g-v2.1/wifi_configuration.html` 构建页面渲染，使用示例数据。小智控制台登录后的页面可能调整。
 - 控制板正反面板图和两张 VS Code SDK 配置截图为本次提供的图片，原图保存于 `docs/assets/`。教程中点击图片可查看原尺寸。
+- 实物接线、设备码照片和七段操作视频来自 `sucai/`。网页照片和系统连接图在 `docs/assets/hardware/`，MP4 和封面在 `docs/assets/video/`。网页示例遮挡实际设备码，设备码提示视频为无声副本，配网视频省略密码输入。投稿原素材保存在交付目录。替换视频时，同时核对封面、时长和尺寸。
 - 修改设备步骤前，优先检查实际交付固件的板型、屏幕、音频、UART1 和唤醒词配置。出厂设备、DIY 全量包及同版本号的新应用 BIN 可能使用不同构建。
 
 [小智官方网站](https://xiaozhi.me/home/zh/) · [小智控制台](https://xiaozhi.me/console/agents) · [官方配网文档](https://docs.xiaozhi.me/zh/getting-started/wifi-and-binding.html)
