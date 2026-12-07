@@ -49,6 +49,17 @@ Windows 和 Linux 的完整 GIF 桌面包由 [GitHub Release tools-v2.1.2](https
 | `ruio-eye-gif-windows-x64.zip` | `33fe8c4255fd91531a4aea6347e6deecdf3313b9f33ab8aecd824aa8f3476d06` |
 | `ruio-eye-gif-linux-x86_64.tar.gz` | `6dec77fafbcdc50aae300955f0934e0334deb00e9de398b2b556a6aa80a989e9` |
 
+## 3D 模型与外壳设计
+
+教程的 [3D 模型下载栏](docs/index.html#enclosure)提供 ONE-G 主控板 V2.1 和舵机扩展板 V1.0 的 STEP 模型。原始文件位于 `sucai/3D文件/`，下载包保留原始 STEP 文件名和内容。
+
+| 组件下载包 | SHA-256 |
+| --- | --- |
+| [ONE-G-AI-Board-V2.1-STEP.zip](docs/assets/downloads/models/ONE-G-AI-Board-V2.1-STEP.zip) | `257fc1b38f9f8ad1d164d166d7f463d2579bf98eede36e6d945ffdc4aeefe62e` |
+| [ONE-G-Servo-Board-V1.0-STEP.zip](docs/assets/downloads/models/ONE-G-Servo-Board-V1.0-STEP.zip) | `2c25c46e8b55ab86c3812d5ac61d763e973f8cabb58b8ed1cd1bdb3d6ffcc83d` |
+
+新增组件时，将 STEP 原件放到 `sucai/3D文件/`，按组件和硬件版本单独打包。小型 ZIP 放到 `docs/assets/downloads/models/`，适合通过 GitHub Release 分发的大型模型可在卡片里使用 Release 下载地址。在 `docs/index.html` 的 `#enclosure` 下载栏追加卡片，标明组件、版本、格式和下载大小，同时更新上表。核对下载包可解压、STEP 可导入且长度单位和实物一致。
+
 ## 内容来源与更新
 
 - ONE-G 板级按键、摄像头、OTA 和舵机说明来自 `oneg-xiaozhi-esp32-2.1` 的源码、`sdkconfig`、板级 README 和 STC 子工程。工具启动命令以 `DIY_TOOL` 各交付包内的 README 为准。

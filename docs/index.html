@@ -69,6 +69,7 @@
           <a href="#flash">USB 烧录与本地 OTA</a>
           <a href="#expressions">换表情</a>
           <a href="#customize">唤醒词、舵机与拍照</a>
+          <a href="#enclosure">3D 模型下载与外壳设计</a>
           <a href="#downloads">工具与固件</a>
           <a href="#verify">整机检查与排障</a>
           <a href="#system">扩展知识 · 系统连接图</a>
@@ -146,6 +147,7 @@
             <article class="outline-card"><span class="mono">IO1</span><h3>音量加 / 静音</h3><p>短按音量加 10，长按静音。首次测试从较低的音量开始。</p></article>
           </div>
           <div class="notice"><strong>确认 UART1 版本</strong><p>当前 ONE-G 2.1.2 源码构建启用了 STC 舵机扩展板，联网走 Wi‑Fi。若量产设备采用 ML307 4G 变体，启动阶段短按 BOOT 可切换 Wi‑Fi / 4G。两种外设共享 GPIO43/44，接扩展板前先断开 ML307 的信号连接。</p></div>
+          <p class="caption">自己设计外壳时，可以<a class="text-link" href="#enclosure">下载对应板型的 STEP 模型</a>，在 CAD 里定位安装孔、USB-C 和按键开口。</p>
         </section>
 
         <section class="chapter" id="first-use">
@@ -451,10 +453,46 @@ idf.py flash</code></pre></div>
           <p>确认已装兼容的 DVP 摄像头，设备已联网且服务端支持视觉。短按 PWR 或说唤醒词，再问「帮我拍一张照片，告诉我你看到了什么」。拍照后看屏幕是否预览约 5 秒、自动恢复表情，再核对语音描述。若预览和描述方向均异常，可在 <code>menuconfig → Xiaozhi Assistant → ONE-G S3CAM 4G → Camera orientation</code> 修改方向后重新编译并烧录。</p>
         </section>
 
+        <section class="chapter" id="enclosure">
+          <h2>3D 模型下载与外壳设计</h2>
+          <p>按实物版本下载组件模型。压缩包内是原始 STEP 文件，长度单位为毫米，可作为设计外壳、固定支架和开孔的装配参考。</p>
+          <div class="board-gallery model-downloads">
+            <article class="outline-card">
+              <figure class="guide-image">
+                <a href="./assets/oneg-v21-board-front.png" target="_blank" rel="noopener" aria-label="放大查看 ONE-G V2.1 主控板板图"><img src="./assets/oneg-v21-board-front.png" width="1397" height="1309" alt="ONE-G V2.1 主控板板图，USB-C 在下方，IO1 和 BOOT 在右侧" loading="lazy"></a>
+              </figure>
+              <h3>ONE-G 主控板 V2.1</h3>
+              <p>用于定位主板固定柱，以及 USB-C、PWR、BOOT 和 IO1 的开口。</p>
+              <div class="section-actions">
+                <a class="button button-dark" href="./assets/downloads/models/ONE-G-AI-Board-V2.1-STEP.zip" download>下载主控板模型</a>
+                <span class="caption">STEP / ZIP · 8.3 MiB</span>
+              </div>
+            </article>
+            <article class="outline-card">
+              <figure class="guide-image">
+                <a href="./assets/servo-board.webp" target="_blank" rel="noopener" aria-label="放大查看舵机扩展板 V1.0 板图"><img src="./assets/servo-board.webp" width="600" height="594" alt="舵机扩展板板图，四组舵机排针在上方，USB-C 在下方" loading="lazy"></a>
+              </figure>
+              <h3>舵机扩展板 V1.0</h3>
+              <p>用于布置扩展板支架，并给舵机插头、H6 线束和 USB-C 插头留出空间。</p>
+              <div class="section-actions">
+                <a class="button button-dark" href="./assets/downloads/models/ONE-G-Servo-Board-V1.0-STEP.zip" download>下载舵机扩展板模型</a>
+                <span class="caption">STEP / ZIP · 4.0 MiB</span>
+              </div>
+            </article>
+          </div>
+          <h3>用模型设计外壳</h3>
+          <ol class="steps compact">
+            <li><strong>解压并导入 CAD</strong><p>在 FreeCAD 等机械 CAD 软件中，使用「文件 → 导入」打开 <code>.step</code>。将板件放到计划安装的位置，用卡尺核对实物板宽或孔距，确认导入比例。<a class="text-link" href="https://www.freecad.org/features/" target="_blank" rel="noopener">FreeCAD 支持的文件格式</a></p></li>
+            <li><strong>从安装孔和插头位置开始画</strong><p>以 PCB 安装孔中心定位固定柱，按实物核对螺钉和元件高度。把实际 USB-C 插头和线束也纳入检查，给外壳开口、插拔行程和线缆弯折留出空间。屏幕、摄像头、电池、麦克风和扬声器按各自实物尺寸布置。</p></li>
+            <li><strong>先试装，再定稿</strong><p>先打印底壳或包含固定孔与接口开口的试片。装上实物，检查插头能插到底、按键能回弹、合盖时不会夹住排线。使用舵机时，另检查连杆全程和线束活动空间。</p></li>
+          </ol>
+        </section>
+
         <section class="chapter" id="downloads">
           <p class="kicker">工具与固件</p>
           <h2>按操作选择对应文件</h2>
           <p>出厂烧录包、OTA 固件和轻量表情工具可直接下载。两个完整表情编辑器桌面包通过 GitHub Release 分发。</p>
+          <p>制作外壳可前往<a class="text-link" href="#enclosure">3D 模型下载</a>，按组件获取 STEP 文件。</p>
           <p>需要自行编译固件或修改舵机配置，可打开 <a class="text-link" href="https://github.com/ruiofang/oneg-xiaozhi-esp32-2.1" target="_blank" rel="noopener">配套代码仓库 · ruiofang/oneg-xiaozhi-esp32-2.1</a>。</p>
           <div class="table-wrap">
             <table>
