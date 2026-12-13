@@ -49,6 +49,26 @@ Windows 和 Linux 的完整 GIF 桌面包由 [GitHub Release tools-v2.1.2](https
 | `ruio-eye-gif-windows-x64.zip` | `33fe8c4255fd91531a4aea6347e6deecdf3313b9f33ab8aecd824aa8f3476d06` |
 | `ruio-eye-gif-linux-x86_64.tar.gz` | `6dec77fafbcdc50aae300955f0934e0334deb00e9de398b2b556a6aa80a989e9` |
 
+
+## ESP-IDF 官方教程
+
+指南的 [ESP-IDF 开发环境与官方教程](docs/index.html#esp-idf) 汇总了乐鑫 ESP32-S3 的 Windows、Linux 和 macOS 安装入口，并提供 ONE-G 编译和烧录示例。官方参考为 [ESP-IDF v5.5.6 中文快速入门](https://docs.espressif.com/projects/esp-idf/zh_CN/v5.5.6/esp32s3/get-started/index.html)，现有 ONE-G 固件使用 v5.5.2 构建。
+
+## 4G 与屏幕扩展固件
+
+[扩展固件下载与还原](docs/index.html#extension-firmware)提供应用 BIN、资源 BIN 和可用于 USB 完整烧录的 ZIP。扩展版使用 ONE-G 固件仓库分支 `2.1.3` 的现有构建（提交 `d6c7287`）。原出厂版使用本仓库 `ONE-G-USB-Batch-Linux-v2.1.2.zip` 中配对的应用和资源，其应用与 Windows 出厂包一致。两版镜像内的软件版本均为 2.1.2。
+
+ZIP 解压后在烧录工具中选择 `build` 目录。应用和资源的地址分别是 `0x20000` 和 `0x680000`。初次安装扩展版和[降级还原原出厂版](docs/index.html#firmware-rollback)时使用对应的完整 USB 包。
+
+| 文件 | SHA-256 |
+| --- | --- |
+| `ONE-G-V2.1-Extension-USB.zip` | `75a73951b322e088f652cc18eab14acbde81fe2b2b25275b3771e92ba977387d` |
+| `oneg-v2.1-extension-app.bin` | `b027bdcfb26fa71941f45ff022e5519554a2b4e64c9f54e23677c26c7b69d70e` |
+| `oneg-v2.1-extension-assets.bin` | `15fe95bd6ad120297d21e1604e2722fc523ef6a567516c3f27a2dcdeb50292f0` |
+| `ONE-G-V2.1.2-Original-USB.zip` | `8e9665511750665829d2ca5dff03e096aa7f0e6d07341090cc8e2dd534fc236e` |
+| `oneg-v2.1.2-original-app.bin` | `ccd727a4fffd618808b194a30e1dbe6939f4530724d57b2e39c700cc8d9316cc` |
+| `oneg-v2.1.2-original-assets.bin` | `8d90fdab59de15a58c03975f924ff87243701954e59b61faa0e63ccd0f085b80` |
+
 ## 3D 模型与外壳设计
 
 教程的 [3D 模型下载栏](docs/index.html#enclosure)提供 ONE-G 主控板 V2.1 和舵机扩展板 V1.0 的 STEP 模型。原始文件位于 `sucai/3D文件/`，下载包保留原始 STEP 文件名和内容。
