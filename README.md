@@ -35,6 +35,8 @@ Windows 出厂烧录包取自 `sucai/ONE-G-USB-Batch-Windows.zip`，教程下载
 
 当前 Linux 出厂烧录包使用 ONE-G 烧录脚本，内置固件与 Windows 出厂包匹配。旧 RUIO Linux 烧录包单列为维护用途。ONE-G 应用 BIN 取自固件工程的 `releases/ota/`，随轻量 GIF 工具放于 `docs/assets/downloads/`。
 
+表情工具默认使用出厂 160×160，可切换 240×240 圆屏或方屏，也可选择 240×320 竖屏。
+
 Windows 和 Linux 的完整 GIF 桌面包由 [GitHub Release tools-v2.1.2](https://github.com/ruiofang/oneg-ai-toy-guide/releases/tag/tools-v2.1.2) 分发。本地副本放在 `release-assets/`，大文件以 Release 附件维护。
 
 以下校验值对应撰写教程时核对的文件。重新打包后需要更新校验值。
@@ -45,9 +47,9 @@ Windows 和 Linux 的完整 GIF 桌面包由 [GitHub Release tools-v2.1.2](https
 | `ONE-G-USB-Batch-Linux-v2.1.2.zip` | `1ebe257df0a2ef8c8066b6718f082dc2f51329d69b8148a1ecbb3838a8a411de` |
 | `ruio-s3cam-v2.1-usb-batch-v2.1.2.zip` | `9f5d1a3ff052f9ee72252a46b7117a8a364f14249cdcf882b3a39c1505e1be18` |
 | `xiaozhi-v2.1.2.bin` | `29fb66042ca07797fe010a43a4bee7b7d5a770078c380758a01675cb7f73e067` |
-| `ruio-eye-gif-usb.zip` | `f4e64b3e60ef62d0c80697bbf20d91f9aa873fccc0c63c6a7220aeb7f5188e60` |
-| `ruio-eye-gif-windows-x64.zip` | `33fe8c4255fd91531a4aea6347e6deecdf3313b9f33ab8aecd824aa8f3476d06` |
-| `ruio-eye-gif-linux-x86_64.tar.gz` | `6dec77fafbcdc50aae300955f0934e0334deb00e9de398b2b556a6aa80a989e9` |
+| `ruio-eye-gif-usb.zip` | `e4b153266cc158b0d2c9caec00d33148975763a31bf6e51424459ab836cd797a` |
+| `ruio-eye-gif-windows-x64.zip` | `2beaaa2581a5c1a531de2a2bf93c322e9b0031d0c139a470121b3bf2f552c0b2` |
+| `ruio-eye-gif-linux-x86_64.tar.gz` | `41c2d6d4b6ab9b110a888368b2f0e2fe86087269c0e2b2c67e2163f309b203e9` |
 
 
 ## 开发者专区
