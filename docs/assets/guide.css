@@ -173,6 +173,7 @@ tbody tr + tr { border-top: 1px solid var(--line); }
 .file-name { width: 48%; }
 .copy-block { position: relative; background: #22382c; color: #f0f8ee; margin-block: 14px; border-radius: 6px; }
 .copy-block pre { margin: 0; padding: 14px 15px; overflow-x: auto; font-size: .86rem; }
+.prompt-block pre { white-space: pre-wrap; overflow-wrap: anywhere; line-height: 1.55; }
 .copy-block:has([data-copy]:not([hidden])) pre { padding-top: 42px; }
 .copy-block button { position: absolute; right: 10px; top: 7px; border: 1px solid #859c89; background: #20362a; color: #f0f8ee; border-radius: 4px; font-size: .82rem; padding: 2px 8px; }
 .copy-block button:hover { background: #35523f; }

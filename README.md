@@ -28,7 +28,7 @@ python3 -m http.server 8000 --bind 127.0.0.1 --directory docs
 固件、扩展板程序和源码版 DIY 工具见 [ONE-G 配套代码仓库](https://github.com/ruiofang/oneg-xiaozhi-esp32-2.1)。如需在本机取得副本：
 
 ```sh
-git clone https://github.com/ruiofang/oneg-xiaozhi-esp32-2.1.git
+git clone --branch main https://github.com/ruiofang/oneg-xiaozhi-esp32-2.1.git
 ```
 
 Windows 出厂烧录包取自 `sucai/ONE-G-USB-Batch-Windows.zip`，教程下载地址指向 `docs/assets/downloads/` 中的同名副本。适用 Windows 10 / 11 x64。解压后运行 `ONE-G-USB-Batch.exe`，使用默认的 ONE-G V2.1 完整固件烧录空白板。
@@ -50,20 +50,22 @@ Windows 和 Linux 的完整 GIF 桌面包由 [GitHub Release tools-v2.1.2](https
 | `ruio-eye-gif-linux-x86_64.tar.gz` | `6dec77fafbcdc50aae300955f0934e0334deb00e9de398b2b556a6aa80a989e9` |
 
 
-## ESP-IDF 官方教程
+## 开发者专区
 
-指南的 [ESP-IDF 开发环境与官方教程](docs/index.html#esp-idf) 汇总了乐鑫 ESP32-S3 的 Windows、Linux 和 macOS 安装入口，并提供 ONE-G 编译和烧录示例。官方参考为 [ESP-IDF v5.5.6 中文快速入门](https://docs.espressif.com/projects/esp-idf/zh_CN/v5.5.6/esp32s3/get-started/index.html)，现有 ONE-G 固件使用 v5.5.2 构建。
+指南的 [ESP-IDF 开发环境与官方教程](docs/index.html#esp-idf) 汇总了乐鑫 ESP32-S3 的 Windows、Linux 和 macOS 安装入口，并提供 ONE-G 编译和烧录示例。入门使用 ESP-IDF 5.5 系列。ONE-G 项目使用 v5.5.2 开发测试，首次安装可按 [乐鑫 ESP32-S3 官方快速入门](https://docs.espressif.com/projects/esp-idf/zh_CN/v5.5.2/esp32s3/get-started/index.html) 选择这一版。
 
-## 4G 与屏幕扩展固件
+文末的 [开发者专区](docs/index.html#developer) 提供一份可直接复制的 [ESP-IDF 入门提示词](docs/index.html#ai-firmware)，引导 AI 在本机获取 `oneg-xiaozhi-esp32-2.1` 的 `main` 分支、安装或复用 ESP-IDF 5.5 系列开发环境并编译第一份固件。
 
-[扩展固件下载与还原](docs/index.html#extension-firmware)提供应用 BIN、资源 BIN 和可用于 USB 完整烧录的 ZIP。扩展版使用 ONE-G 固件仓库分支 `2.1.3` 的现有构建（提交 `d6c7287`）。原出厂版使用本仓库 `ONE-G-USB-Batch-Linux-v2.1.2.zip` 中配对的应用和资源，其应用与 Windows 出厂包一致。两版镜像内的软件版本均为 2.1.2。
+## 4G 与屏幕扩展
+
+[扩展固件下载与还原](docs/index.html#extension-firmware)提供应用 BIN、资源 BIN 和可用于 USB 完整烧录的 ZIP。需要通过网页切换 4G 模组或屏幕时，选择 ONE-G 固件仓库的 `2.1.3` 分支，或下载同版本的 4G 与屏幕兼容固件。兼容版应用约 3.00 MiB、完整 ZIP 约 6.41 MiB，比原出厂版的 2.92 MiB 和 5.74 MiB 稍大。兼容版使用 ONE-G 固件仓库的 `releases/ota/xiaozhi-v2.1.3.bin`，镜像版本为 2.1.3，应用与本次完整构建一致。配套资源沿用 `oneg-v2.1-extension-assets.bin`，含单双屏两套猫眼。原出厂 2.1.2 版使用本仓库 `ONE-G-USB-Batch-Linux-v2.1.2.zip` 中配对的应用和资源，其应用与 Windows 出厂包一致。
 
 ZIP 解压后在烧录工具中选择 `build` 目录。应用和资源的地址分别是 `0x20000` 和 `0x680000`。初次安装扩展版和[降级还原原出厂版](docs/index.html#firmware-rollback)时使用对应的完整 USB 包。
 
 | 文件 | SHA-256 |
 | --- | --- |
-| `ONE-G-V2.1-Extension-USB.zip` | `75a73951b322e088f652cc18eab14acbde81fe2b2b25275b3771e92ba977387d` |
-| `oneg-v2.1-extension-app.bin` | `b027bdcfb26fa71941f45ff022e5519554a2b4e64c9f54e23677c26c7b69d70e` |
+| `ONE-G-V2.1.3-4G-USB.zip` | `c28bef3c5f72e9547fb24823767ecf4a2cb5088aaf84cdb459350f8bc1711d27` |
+| `oneg-v2.1.3-4g-app.bin` | `a0faf493cd96eb1a21ceceecdfcd2d749b0281d8053cd53a07b921af4ab54baa` |
 | `oneg-v2.1-extension-assets.bin` | `15fe95bd6ad120297d21e1604e2722fc523ef6a567516c3f27a2dcdeb50292f0` |
 | `ONE-G-V2.1.2-Original-USB.zip` | `8e9665511750665829d2ca5dff03e096aa7f0e6d07341090cc8e2dd534fc236e` |
 | `oneg-v2.1.2-original-app.bin` | `ccd727a4fffd618808b194a30e1dbe6939f4530724d57b2e39c700cc8d9316cc` |

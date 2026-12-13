@@ -41,6 +41,7 @@ clearChecks.addEventListener("click", () => {
 document.querySelectorAll("[data-copy]").forEach(button => {
   if (!navigator.clipboard?.writeText) return;
   button.hidden = false;
+  const copyLabel = button.textContent;
   let resetLabel;
   button.addEventListener("click", async () => {
     const code = button.nextElementSibling.textContent;
@@ -51,7 +52,7 @@ document.querySelectorAll("[data-copy]").forEach(button => {
       button.textContent = "请手动复制";
     }
     clearTimeout(resetLabel);
-    resetLabel = setTimeout(() => { button.textContent = "复制命令"; }, 1800);
+    resetLabel = setTimeout(() => { button.textContent = copyLabel; }, 1800);
   });
 });
 

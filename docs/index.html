@@ -67,17 +67,17 @@
           <a href="#first-use">首次上电配网</a>
           <a href="#console">注册、创建智能体与绑定</a>
           <a href="#flash">USB 烧录与本地 OTA</a>
-          <a href="#esp-idf">ESP-IDF 开发环境</a>
           <a href="#expressions">换表情</a>
           <a href="#customize">唤醒词、舵机与拍照</a>
           <a href="#enclosure">3D 模型下载与外壳设计</a>
           <a href="#downloads">工具与固件</a>
-          <a href="#extension-modules">扩展模块与固件</a>
+          <a href="#extension-modules">4G 与屏幕扩展</a>
           <a href="#lcd-replacement">屏幕扩展 · 更换 LCD</a>
           <a href="#verify">整机检查与排障</a>
           <a href="#system">扩展知识 · 系统连接图</a>
+          <a href="#developer">开发者 · 源码与 ESP-IDF</a>
         </nav>
-        <div class="sidebar-board"><strong>适用板型</strong><span>ONE-G ESP32-S3CAM 4G V2.1</span><span>文档对应固件 2.1.2</span></div>
+        <div class="sidebar-board"><strong>适用板型</strong><span>ONE-G ESP32-S3CAM 4G V2.1</span><span>兼容版 2.1.3 · 原出厂版 2.1.2</span></div>
       </aside>
 
       <div class="chapters">
@@ -255,7 +255,12 @@
           </div>
           <p class="caption">设备无法进入下载模式时，按住 BOOT 后上电或复位，等 COM 口出现再松开，然后重新选择设备烧录。</p>
           <h3 id="local-ota">本地 OTA（通过设备热点升级）</h3>
-          <p>将与板型和硬件变体匹配的应用 <code>.bin</code> 保存到手机或电脑。<a class="text-link" href="./assets/downloads/xiaozhi-v2.1.2.bin" download>下载 ONE-G 2.1.2 OTA 固件</a>。设备的「固件升级」页在「自动更新」和「手动更新」模式下均可上传本地文件。</p>
+          <p>将与板型和硬件变体匹配的应用 <code>.bin</code> 保存到手机或电脑。设备的「固件升级」页支持本地上传。</p>
+          <div class="section-actions">
+            <a class="text-link" href="./assets/downloads/oneg-v2.1.3-4g-app.bin" download>下载 4G 与屏幕兼容版 2.1.3 应用 BIN</a>
+            <a class="text-link" href="./assets/downloads/xiaozhi-v2.1.2.bin" download>下载普通版 2.1.2 应用 BIN</a>
+          </div>
+          <p>首次安装 4G 版时，使用<a class="text-link" href="#extension-firmware">4G 版 USB 完整包</a>，同时写入应用和配套资源。</p>
           <div class="progress-flow" aria-label="本地 OTA 四阶段"><span>上传</span><b aria-hidden="true">→</b><span>设备校验</span><b aria-hidden="true">→</b><span>重启应用</span><b aria-hidden="true">→</b><span>确认运行</span></div>
           <div class="split">
             <ol class="steps compact">
@@ -295,54 +300,6 @@
 .venv/bin/python -m pip install -r requirements.txt
 bash start.sh</code></pre></div>
           <div class="notice"><strong>按设备状态选固件</strong><p>Windows 和 Linux 的 ONE-G 出厂包使用同一份完整构建。应用 OTA 单独使用网页提供的 BIN。旧 RUIO 烧录包用于对应交付版本的维护。</p></div>
-          <h3 id="esp-idf">ESP-IDF 开发环境与官方教程</h3>
-          <p>自行编译或通过终端烧录时，可参照乐鑫的 ESP32-S3 快速入门。下方官方教程对应 ESP-IDF <strong>v5.5.6</strong>。本指南提供的 ONE-G 固件使用 <strong>v5.5.2</strong> 构建，复现现有固件时选用 v5.5.2。</p>
-          <ul>
-            <li><strong>快速入门</strong> 按平台选择安装方式，也可以通过 VS Code 的 ESP-IDF 扩展安装。 <a class="text-link" href="https://docs.espressif.com/projects/esp-idf/zh_CN/v5.5.6/esp32s3/get-started/index.html" target="_blank" rel="noopener">乐鑫官方快速入门（中文）</a></li>
-            <li><strong>Windows</strong> 安装工具链后，从开始菜单打开 ESP-IDF PowerShell 或 Command Prompt。 <a class="text-link" href="https://docs.espressif.com/projects/esp-idf/zh_CN/v5.5.6/esp32s3/get-started/windows-setup.html" target="_blank" rel="noopener">Windows 安装、编译与烧录</a></li>
-            <li><strong>Linux / macOS</strong> 按官方步骤安装依赖和 ESP32-S3 工具链。打开新终端后，在 ESP-IDF 安装目录执行 <code>source ./export.sh</code>。 <a class="text-link" href="https://docs.espressif.com/projects/esp-idf/zh_CN/v5.5.6/esp32s3/get-started/linux-macos-setup.html" target="_blank" rel="noopener">Linux / macOS 安装、编译与烧录</a></li>
-          </ul>
-          <p>环境加载后，运行 <code>idf.py --version</code> 确认当前使用的版本。接下来可按下方步骤打开 ONE-G 源码编译，或进入<a class="text-link" href="#firmware-rollback">原出厂版还原步骤</a>使用已编译的完整包。</p>
-          <details>
-            <summary>用 ONE-G 源码生成完整构建（含 SDK 配置截图）</summary>
-            <div class="details-body">
-              <p>从 <a class="text-link" href="https://github.com/ruiofang/oneg-xiaozhi-esp32-2.1" target="_blank" rel="noopener">ONE-G 配套代码仓库</a> 获取源码。在 ESP-IDF v5.5.2 终端进入固件源码目录，保留项目提供的 <code>sdkconfig</code>。新工作目录重新生成 <code>build/</code>。</p>
-              <p>使用 VS Code 的 <strong>ESP-IDF: SDK Configuration Editor (menuconfig)</strong> 或终端 <code>idf.py menuconfig</code>。在 <strong>Xiaozhi Assistant</strong> 核对板型 <strong>ONE-G-ESP32-S3CAM-4G V2.1</strong>，并确认 16 MB Flash、屏幕和 UART1 变体。图中的 <strong>Default OTA URL</strong> 对应小智设备配置服务，唤醒方式为 <strong>Multinet model (Custom Wake Word)</strong>，识别词为 <code>ni hao wan ji</code>。确认后保存。</p>
-              <figure class="guide-image sdk-image">
-                <a href="./assets/oneg-sdk-assistant.png" target="_blank" rel="noopener" aria-label="查看板型和唤醒词的 SDK 配置原图"><img src="./assets/oneg-sdk-assistant.png" width="1841" height="1668" alt="VS Code SDK 配置编辑器中，Xiaozhi Assistant 页面选择 ONE-G-ESP32-S3CAM-4G V2.1、MultiNet 自定义唤醒词和你好万机" loading="lazy"></a>
-                <figcaption><strong>板型、语音服务与唤醒词</strong> 点击截图查看完整参数名称。</figcaption>
-              </figure>
-              <div class="copy-block"><button type="button" data-copy hidden>复制命令</button><pre><code>idf.py reconfigure
-idf.py menuconfig
-idf.py build</code></pre></div>
-              <p>编译后可用源码里的 <code>scripts/one_g_batch_flash/start.sh</code> 选择 <code>build</code> 目录，或在 ESP-IDF 终端烧录并打开串口日志。下面以 Windows 的 <code>COM5</code> 为例，Linux 通常为 <code>/dev/ttyACM0</code>，请按电脑识别到的端口替换。按 <kbd>Ctrl</kbd> + <kbd>]</kbd> 退出监视器。源码版 USB 工具也可选择独立的 OTA BIN，校验分区布局后写入备用槽。</p>
-              <div class="copy-block"><button type="button" data-copy hidden>复制命令</button><pre><code>idf.py -p COM5 flash monitor</code></pre></div>
-            </div>
-          </details>
-          <details id="server">
-            <summary>维护者：部署 ONE-G 静态 OTA</summary>
-            <div class="details-body">
-              <ol>
-                <li>在 ONE-G 固件源码中确认目标板型、Flash、屏幕和 UART1 变体，用 ESP-IDF v5.5.2 重新构建。</li>
-                <li>按下方命令生成清单。将生成的 <code>latest.json</code> 和 <code>xiaozhi.bin</code> 放到同一静态发布目录。输出默认在 <code>releases/ota/</code>，将示例域名换为设备实际可达的地址。</li>
-                <li>从设备所在网络核对 <code>latest.json</code> 和其中的 BIN URL 都能返回 HTTP 200，核对版本、大小和 SHA-256。用一块同配置样板测试新版本自动更新并重启，再发布给其他设备。</li>
-                <li>把静态根地址编入 <code>CONFIG_ONE_G_OTA_URL</code>。当前源码仅将与这个编译值匹配的地址识别为静态清单并追加 <code>latest.json</code>。网页中自定义的不同地址走动态检查，迁移静态服务时应改编译值并清空旧覆盖。</li>
-              </ol>
-              <div class="copy-block"><button type="button" data-copy hidden>复制命令</button><pre><code>idf.py build
-python3 scripts/generate_ota_manifest.py \
-  --firmware-name xiaozhi.bin \
-  --base-url https://firmware.example.com/one-g/v2.1/</code></pre></div>
-              <p><code>CONFIG_OTA_URL</code> 用于语音服务配置及设备激活，当前默认 <code>https://api.tenclass.net/xiaozhi/ota/</code>。固件 OTA 设为「手动更新」后会跳过自动固件检查，仍会执行语音服务配置。</p>
-            </div>
-          </details>
-          <details>
-            <summary>维护者：对接自建小智后端</summary>
-            <div class="details-body">
-              <p>先独立部署支持当前固件协议的后端，从设备所在网段核对其配置接口和对话端点可达。把构建配置 <code>CONFIG_OTA_URL</code> 改为该后端的设备配置接口，重新构建并刷入测试板，再按后端的激活方式测试双向语音和 MCP 工具。设备绑定归对应的后端，在该后端管理设备。</p>
-              <p>后端须能返回固件识别的 MQTT 或 WebSocket 配置，按其实际部署启用认证并配置模型、ASR（识别）与 TTS（合成）。本工程的使用指南按小智官方路径组织，自建后端需要对当前 ONE-G 构建单独联调。</p>
-              <p><a class="text-link" href="https://github.com/xinnan-tech/xiaozhi-esp32-server" target="_blank" rel="noopener">社区自建后端项目与部署文档</a></p>
-            </div>
-          </details>
         </section>
 
         <section class="chapter" id="expressions">
@@ -531,17 +488,18 @@ idf.py flash</code></pre></div>
           <h3 id="extension-firmware">扩展固件下载与还原</h3>
           <div class="split">
             <article class="outline-card">
-              <h4>4G 与屏幕兼容版</h4>
-              <p>支持 ML307R-DL/DC（AT 固件）、STC 舵机扩展板及四种 <a class="text-link" href="#lcd-replacement">SPI 屏幕配置</a>。资源含单双屏两套 GIF 猫眼。</p>
+              <h4>2.1.3 · 4G 与屏幕兼容版</h4>
+              <p>支持 ML307R-DL/DC（AT 固件）、STC 舵机扩展板及四种 <a class="text-link" href="#lcd-replacement">SPI 屏幕配置</a>。配套资源含单双屏两套 GIF 猫眼。</p>
+              <p>应用 BIN 约 3.00 MiB，USB 完整包约 6.41 MiB，均比原出厂版稍大。</p>
               <div class="section-actions">
-                <a class="text-link" href="./assets/downloads/ONE-G-V2.1-Extension-USB.zip" download>下载 USB 完整包</a>
-                <a class="text-link" href="./assets/downloads/oneg-v2.1-extension-app.bin" download>下载应用 BIN</a>
-                <a class="text-link" href="./assets/downloads/oneg-v2.1-extension-assets.bin" download>下载资源 BIN</a>
+                <a class="text-link" href="./assets/downloads/ONE-G-V2.1.3-4G-USB.zip" download>下载兼容版 USB 完整包</a>
+                <a class="text-link" href="./assets/downloads/oneg-v2.1.3-4g-app.bin" download>下载兼容版应用 BIN</a>
+                <a class="text-link" href="./assets/downloads/oneg-v2.1-extension-assets.bin" download="oneg-v2.1.3-4g-assets.bin">下载配套资源 BIN</a>
               </div>
             </article>
             <article class="outline-card">
-              <h4>原出厂版 · 还原用</h4>
-              <p>包含原出厂包里的应用与配套资源。要刷回原版，请换回原配屏幕和模块接法，再烧录这份 USB 完整包。</p>
+              <h4>原出厂版 2.1.2 · 还原用</h4>
+              <p>应用 BIN 约 2.92 MiB，USB 完整包约 5.74 MiB。要刷回原版，请换回原配屏幕和模块接法，再烧录这份 USB 完整包。</p>
               <div class="section-actions">
                 <a class="text-link" href="./assets/downloads/ONE-G-V2.1.2-Original-USB.zip" download>下载还原 USB 完整包</a>
                 <a class="text-link" href="./assets/downloads/oneg-v2.1.2-original-app.bin" download>下载原应用 BIN</a>
@@ -550,15 +508,15 @@ idf.py flash</code></pre></div>
             </article>
           </div>
           <div class="notice">
-            <strong>首次刷扩展版请使用扩展版 USB 完整包</strong>
-            <p>解压扩展版 ZIP 后，在 <a class="text-link" href="#flash">ONE-G USB 烧录工具</a>中选择解压后的 <code>build</code> 目录，再选择设备烧录。USB 完整包同时写入应用和配套资源。网页上传应用 BIN 只更新应用。两版版本号均为 2.1.2，下载时按包名区分。</p>
+            <strong>首次刷入兼容版请使用 2.1.3 USB 完整包</strong>
+            <p>解压扩展版 ZIP 后，在 <a class="text-link" href="#flash">ONE-G USB 烧录工具</a>中选择解压后的 <code>build</code> 目录，再选择设备烧录。USB 完整包同时写入应用和配套资源。网页上传应用 BIN 只更新应用。</p>
           </div>
           <h4 id="ota-downgrade">通过网页刷回原出厂应用</h4>
-          <p>手动上传支持相同版本号的应用。原出厂版和扩展版都显示 <strong>2.1.2</strong>，可按运行标识确认是否切换。</p>
+          <p>可用网页将兼容版 <strong>2.1.3</strong> 刷回原出厂应用 <strong>2.1.2</strong>。也可按运行标识区分不同构建。</p>
           <ol class="steps compact">
             <li><strong>先设为手动更新</strong><p>在设备配网页的「固件升级」选「手动更新」，保存并重启，再进入配网。这样可以避免降级后自动检查并重新安装服务器上的新版本。</p></li>
             <li><strong>上传原出厂应用 BIN</strong><p>选择<a class="text-link" href="./assets/downloads/oneg-v2.1.2-original-app.bin" download><code>oneg-v2.1.2-original-app.bin</code></a>，点「上传并校验」。显示固件已校验后，点「重启应用更新」。</p></li>
-            <li><strong>等首次启动联网，再核对运行标识</strong><p>等待设备联网并进入待命，期间保持供电。设备在确认这次启动正常前再次复位，可能退回上一个应用。重新进入配网后，在浏览器打开 <a class="text-link" href="http://192.168.4.1/firmware/status" target="_blank" rel="noopener"><code>192.168.4.1/firmware/status</code></a>，查看 <code>running.elf_sha256</code>。本页原出厂应用以 <code>26ad95b2</code> 开头，扩展版以 <code>18de4034</code> 开头。工具下载区的普通 2.1.2 OTA 包对应另一个构建，标识以 <code>d4651478</code> 开头。</p></li>
+            <li><strong>等首次启动联网，再核对运行标识</strong><p>等待设备联网并进入待命，期间保持供电。设备在确认这次启动正常前再次复位，可能退回上一个应用。重新进入配网后，在浏览器打开 <a class="text-link" href="http://192.168.4.1/firmware/status" target="_blank" rel="noopener"><code>192.168.4.1/firmware/status</code></a>，查看 <code>running.elf_sha256</code>。本页原出厂应用以 <code>26ad95b2</code> 开头，4G 与屏幕兼容版 2.1.3 以 <code>0a63ae99</code> 开头。工具下载区的普通 2.1.2 OTA 包对应另一个构建，标识以 <code>d4651478</code> 开头。</p></li>
           </ol>
           <p>网页降级只写入应用，板上仍使用当前资源。换过屏幕或扩展板、设备无法正常启动联网，或需要恢复原表情资源时，请采用下方 USB 完整还原。</p>
           <h4 id="firmware-rollback">用 USB 完整刷回原出厂版</h4>
@@ -607,7 +565,7 @@ idf.py flash</code></pre></div>
         <section class="chapter" id="lcd-replacement" aria-labelledby="lcd-replacement-title">
           <p class="kicker">扩展支持</p>
           <h2 id="lcd-replacement-title">更换 LCD 屏幕</h2>
-          <p class="intro">选购 <strong>SPI 接口</strong>的屏幕，按<strong>驱动芯片</strong>和<strong>分辨率</strong>对照下表。<a class="text-link" href="#extension-firmware">4G 与屏幕兼容版</a>已内置这四种屏幕配置。选用其他驱动时，需在源码中自行适配驱动，重新编译并烧录。</p>
+          <p class="intro">选购 <strong>SPI 接口</strong>的屏幕，按<strong>驱动芯片</strong>和<strong>分辨率</strong>对照下表。<a class="text-link" href="#extension-firmware">4G 与屏幕兼容版 2.1.3</a>已内置这四种屏幕配置。选用其他驱动时，需在源码中自行适配驱动，重新编译并烧录。</p>
           <div class="table-wrap">
             <table>
               <caption class="sr-only">ONE-G V2.1 屏幕与固件选项</caption>
@@ -682,7 +640,7 @@ idf.py flash</code></pre></div>
           <details><summary>手机打不开配网页</summary><div class="details-body"><p>检查手机仍连接设备热点。输入完整 <code>http://192.168.4.1</code>，关掉会自动切走热点的网络辅助功能。网页连接失败时按提示核对密码和 2.4 GHz 频段，测试网络应可直接输密码、无需门户二次认证。</p></div></details>
           <details><summary>已经联网，验证码没有显示或提示过期</summary><div class="details-body"><p>先确认路由器可上互联网，并检查设备是否已绑定。同一台设备请使用当前显示的验证码。设备归属其他账号时请原持有人解绑；需要支持时查阅小智官方账号说明。</p><p><a class="text-link" href="https://docs.xiaozhi.me/zh/faq/account-and-binding.html" target="_blank" rel="noopener">账号与设备解绑</a></p></div></details>
           <details><summary>对话有反应，扬声器或舵机没动</summary><div class="details-body"><p>扬声器先短按 IO1 并检查插头。舵机先查固件是否为 STC 变体、扩展板供电和共地、TX/RX 交叉、通道用途，最后查设备工具调用和 STC 应答。排查时先只测一路。</p></div></details>
-          <details><summary>网页上传后还是 2.1.2，怎么判断是否降级</summary><div class="details-body"><p>本指南的几个应用构建都显示 2.1.2。按<a class="text-link" href="#ota-downgrade">网页降级步骤</a>查看设备实际运行的 <code>running.elf_sha256</code>。如果仍是扩展版，先确认网页已提示校验成功并点过「重启应用更新」，以及第一次启动是否完成联网。仍未切换时，记录该页面和重启后的串口日志。</p></div></details>
+          <details><summary>网页上传后，怎么确认运行的是哪个构建</summary><div class="details-body"><p>本页 4G 与屏幕兼容版标为 2.1.3，原出厂版为 2.1.2。按<a class="text-link" href="#ota-downgrade">网页降级步骤</a>查看设备实际运行的 <code>running.elf_sha256</code>。如果仍是扩展版，先确认网页已提示校验成功并点过「重启应用更新」，以及第一次启动是否完成联网。仍未切换时，记录该页面和重启后的串口日志。</p></div></details>
           <details><summary>写入 GIF 后，表情没有变化</summary><div class="details-body"><p>确认已启用 GIF 动态猫眼，且设备收到对应表情槽位。核对目标设备、单眼或双眼显示配置，以及工具的写入校验结果。用源码换表情时，确认 <code>assets</code> 分区也已烧录。<a class="text-link" href="#expressions">查看写入和恢复步骤</a>。</p></div></details>
         </section>
 
@@ -692,6 +650,82 @@ idf.py flash</code></pre></div>
           <figure class="guide-image system-diagram">
             <a href="./assets/hardware/system-connections.png" target="_blank" rel="noopener" aria-label="放大查看系统连接图"><img src="./assets/hardware/system-connections.png" width="900" height="690" alt="系统连接图。手机连玩具热点访问 192.168.4.1 做本地配置，联网访问 xiaozhi.me 创建智能体和绑定设备。ONE-G 控制板联网连接小智语音服务，收发语音和动作指令。" loading="lazy"></a>
           </figure>
+        </section>
+
+        <section class="chapter" id="developer">
+          <h2>开发者专区</h2>
+          <p class="intro">从 ONE-G 固件源码开始，在自己的电脑上用 AI 搭建 ESP-IDF 5.5 开发环境，编译第一份固件。日常开发使用 <code>main</code> 分支。需要网页切换 4G 模组或屏幕时，可选择 <code>2.1.3</code> 分支或下载对应的预编译固件。<a class="text-link" href="#extension-firmware">4G 与屏幕兼容版下载</a></p>
+          <h3 id="ai-development">新手入门 · 用 AI 搭建 ESP-IDF 并编译</h3>
+          <ol class="steps compact">
+            <li><strong>打开一个工作目录</strong><p>在电脑上新建一个空文件夹，让 AI 下载源码。也可以打开已下载的 <code>main</code> 分支源码目录。<a class="text-link" href="https://github.com/ruiofang/oneg-xiaozhi-esp32-2.1" target="_blank" rel="noopener">oneg-xiaozhi-esp32-2.1 源码仓库</a></p></li>
+            <li><strong>选一个能运行终端的 AI 编程工具</strong><p>在上一步的工作目录打开工具，并把整段提示词粘贴给它。</p>
+              <div class="section-actions">
+                <a class="text-link" href="https://github.com/openai/codex" target="_blank" rel="noopener">OpenAI Codex</a>
+                <a class="text-link" href="https://code.claude.com/docs/en/quickstart" target="_blank" rel="noopener">Claude Code</a>
+                <a class="text-link" href="https://docs.github.com/en/copilot/how-tos/copilot-in-your-ide/use-copilot-agents/use-agent-mode?tool=vscode" target="_blank" rel="noopener">VS Code · GitHub Copilot Agent</a>
+                <a class="text-link" href="https://github.com/QwenLM/qwen-code" target="_blank" rel="noopener">Qwen Code</a>
+              </div>
+            </li>
+            <li><strong>确认编译完成</strong><p>根据工具提示完成安装选项，等它执行 <code>idf.py build</code> 并给出固件路径。第一次成功编译可以先不接主板，准备好后再按<a class="text-link" href="#flash">烧录教程</a>刷入设备。</p></li>
+          </ol>
+          <h4 id="ai-firmware">复制提示词 · 搭建环境并编译 ONE-G 固件</h4>
+          <div class="copy-block prompt-block"><button type="button" data-copy aria-label="复制 ESP-IDF 入门提示词" hidden>复制提示词</button><pre><code>我是第一次做固件开发。请在这台电脑上安装或配置 ESP-IDF 5.5 系列开发环境，使用 oneg-xiaozhi-esp32-2.1 工程的 main 分支实际编译第一份固件。我的板子是 ONE-G ESP32-S3CAM 4G V2.1，目标芯片是 ESP32-S3。请直接在终端完成你能执行的步骤，需要我操作时再给出具体指引。
+
+1. 识别操作系统，检查 Git 和 ESP-IDF 的安装情况。核对现有源码的仓库地址和分支，复用 main 分支的源码。当前目录是其他分支时，另选目录获取 main，保留现有改动。需要下载源码时执行
+   git clone --branch main https://github.com/ruiofang/oneg-xiaozhi-esp32-2.1.git
+2. 阅读工程的 README。优先复用本机兼容的 ESP-IDF v5.5.x 环境。首次安装选项目验证过的 v5.5.2，安装 ESP32-S3 工具链。Windows 可用乐鑫安装器或 VS Code 的 ESP-IDF 扩展。Linux 或 macOS 按官方指引安装，在 SDK 目录执行 ./install.sh esp32s3，再执行 source ./export.sh 加载环境。需要我操作安装器时，告诉我具体选项和完成后要打开的终端。
+   乐鑫官方快速入门
+   https://docs.espressif.com/projects/esp-idf/zh_CN/v5.5.2/esp32s3/get-started/index.html
+3. 在已加载 ESP-IDF 的终端进入固件仓库根目录，执行 idf.py --version。保留仓库的 sdkconfig，检查目标是 esp32s3、板型是 ONE-G ESP32-S3CAM 4G V2.1，然后运行 idf.py build。若失败，保留日志、定位实际错误并重试。
+4. 成功后给我显示编译结果和本机的 build/xiaozhi.bin、build/generated_assets.bin 路径。说明下次怎样打开这个工程继续编译，以及如何确认 USB 串口并烧录。先完成编译，烧录由我选择端口后执行。</code></pre></div>
+          <h3 id="esp-idf">ESP-IDF 开发环境与官方教程</h3>
+          <p>入门使用 ESP-IDF <strong>5.5 系列</strong>。ONE-G 项目使用 <strong>v5.5.2</strong> 开发测试，首次安装可以选这一版。<a class="text-link" href="https://docs.espressif.com/projects/esp-idf/zh_CN/v5.5.2/esp32s3/get-started/index.html" target="_blank" rel="noopener">乐鑫 v5.5.2 快速入门</a></p>
+          <ul>
+            <li><strong>快速入门</strong> 按平台选择安装方式，也可以通过 VS Code 的 ESP-IDF 扩展安装。 <a class="text-link" href="https://docs.espressif.com/projects/esp-idf/zh_CN/v5.5.6/esp32s3/get-started/index.html" target="_blank" rel="noopener">乐鑫 v5.5.6 快速入门（中文参考）</a></li>
+            <li><strong>Windows</strong> 安装工具链后，从开始菜单打开 ESP-IDF PowerShell 或 Command Prompt。 <a class="text-link" href="https://docs.espressif.com/projects/esp-idf/zh_CN/v5.5.2/esp32s3/get-started/windows-setup.html" target="_blank" rel="noopener">Windows 安装、编译与烧录</a></li>
+            <li><strong>Linux / macOS</strong> 按官方步骤安装依赖和 ESP32-S3 工具链。打开新终端后，在 ESP-IDF 安装目录执行 <code>source ./export.sh</code>。 <a class="text-link" href="https://docs.espressif.com/projects/esp-idf/zh_CN/v5.5.2/esp32s3/get-started/linux-macos-setup.html" target="_blank" rel="noopener">Linux / macOS 安装、编译与烧录</a></li>
+          </ul>
+          <p>环境加载后，运行 <code>idf.py --version</code> 确认当前使用的版本。接下来可按下方步骤打开 ONE-G 源码编译，或进入<a class="text-link" href="#firmware-rollback">原出厂版还原步骤</a>使用已编译的完整包。</p>
+          <details>
+            <summary>用 ONE-G 源码生成完整构建（含 SDK 配置截图）</summary>
+            <div class="details-body">
+              <p>从 <a class="text-link" href="https://github.com/ruiofang/oneg-xiaozhi-esp32-2.1" target="_blank" rel="noopener">ONE-G 配套代码仓库</a> 获取 <code>main</code> 分支源码。在已加载 ESP-IDF 5.5 环境的终端进入固件源码目录，保留项目提供的 <code>sdkconfig</code>。新工作目录重新生成 <code>build/</code>。</p>
+              <p>使用 VS Code 的 <strong>ESP-IDF: SDK Configuration Editor (menuconfig)</strong> 或终端 <code>idf.py menuconfig</code>。在 <strong>Xiaozhi Assistant</strong> 核对板型 <strong>ONE-G-ESP32-S3CAM-4G V2.1</strong>，并确认 16 MB Flash、屏幕和 UART1 变体。图中的 <strong>Default OTA URL</strong> 对应小智设备配置服务，唤醒方式为 <strong>Multinet model (Custom Wake Word)</strong>，识别词为 <code>ni hao wan ji</code>。确认后保存。</p>
+              <figure class="guide-image sdk-image">
+                <a href="./assets/oneg-sdk-assistant.png" target="_blank" rel="noopener" aria-label="查看板型和唤醒词的 SDK 配置原图"><img src="./assets/oneg-sdk-assistant.png" width="1841" height="1668" alt="VS Code SDK 配置编辑器中，Xiaozhi Assistant 页面选择 ONE-G-ESP32-S3CAM-4G V2.1、MultiNet 自定义唤醒词和你好万机" loading="lazy"></a>
+                <figcaption><strong>板型、语音服务与唤醒词</strong> 点击截图查看完整参数名称。</figcaption>
+              </figure>
+              <div class="copy-block"><button type="button" data-copy hidden>复制命令</button><pre><code>idf.py reconfigure
+idf.py menuconfig
+idf.py build</code></pre></div>
+              <p>编译后可用源码里的 <code>scripts/one_g_batch_flash/start.sh</code> 选择 <code>build</code> 目录，或在 ESP-IDF 终端烧录并打开串口日志。下面以 Windows 的 <code>COM5</code> 为例，Linux 通常为 <code>/dev/ttyACM0</code>，请按电脑识别到的端口替换。按 <kbd>Ctrl</kbd> + <kbd>]</kbd> 退出监视器。源码版 USB 工具也可选择独立的 OTA BIN，校验分区布局后写入备用槽。</p>
+              <div class="copy-block"><button type="button" data-copy hidden>复制命令</button><pre><code>idf.py -p COM5 flash monitor</code></pre></div>
+            </div>
+          </details>
+          <details id="server">
+            <summary>维护者：部署 ONE-G 静态 OTA</summary>
+            <div class="details-body">
+              <ol>
+                <li>在 ONE-G 固件源码中确认目标板型、Flash、屏幕和 UART1 变体，用 ESP-IDF v5.5.2 重新构建。</li>
+                <li>按下方命令生成清单。将生成的 <code>latest.json</code> 和 <code>xiaozhi.bin</code> 放到同一静态发布目录。输出默认在 <code>releases/ota/</code>，将示例域名换为设备实际可达的地址。</li>
+                <li>从设备所在网络核对 <code>latest.json</code> 和其中的 BIN URL 都能返回 HTTP 200，核对版本、大小和 SHA-256。用一块同配置样板测试新版本自动更新并重启，再发布给其他设备。</li>
+                <li>默认静态根地址由 <code>CONFIG_ONE_G_OTA_URL</code> 提供。本页的 4G 与屏幕兼容版 2.1.3 支持在配网页填写静态目录或完整的 <code>latest.json</code> 地址，设备会用 GET 读取清单。</li>
+              </ol>
+              <div class="copy-block"><button type="button" data-copy hidden>复制命令</button><pre><code>idf.py build
+python3 scripts/release/generate_ota_manifest.py \
+  --firmware-name xiaozhi.bin \
+  --base-url https://firmware.example.com/one-g/v2.1/</code></pre></div>
+              <p><code>CONFIG_OTA_URL</code> 用于语音服务配置及设备激活，当前默认 <code>https://api.tenclass.net/xiaozhi/ota/</code>。固件 OTA 设为「手动更新」后会跳过自动固件检查，仍会执行语音服务配置。</p>
+            </div>
+          </details>
+          <details>
+            <summary>维护者：对接自建小智后端</summary>
+            <div class="details-body">
+              <p>先独立部署支持当前固件协议的后端，从设备所在网段核对其配置接口和对话端点可达。把构建配置 <code>CONFIG_OTA_URL</code> 改为该后端的设备配置接口，重新构建并刷入测试板，再按后端的激活方式测试双向语音和 MCP 工具。设备绑定归对应的后端，在该后端管理设备。</p>
+              <p>后端须能返回固件识别的 MQTT 或 WebSocket 配置，按其实际部署启用认证并配置模型、ASR（识别）与 TTS（合成）。本工程的使用指南按小智官方路径组织，自建后端需要对当前 ONE-G 构建单独联调。</p>
+              <p><a class="text-link" href="https://github.com/xinnan-tech/xiaozhi-esp32-server" target="_blank" rel="noopener">社区自建后端项目与部署文档</a></p>
+            </div>
+          </details>
         </section>
       </div>
     </div>
