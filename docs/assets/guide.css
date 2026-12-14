@@ -145,6 +145,10 @@ h3 { font-size: 1.22rem; line-height: 1.4; margin-block: 28px 11px; }
 .steps li p { margin-top: 3px; }
 .compact li { margin-bottom: 12px; }
 .instruction-figure { margin: 3px 0 0; min-width: 0; }
+.module-web-settings { grid-template-columns: minmax(0, 1fr) minmax(0, 300px); max-width: 820px; margin-top: 20px; }
+.module-web-settings .steps { counter-reset: step 2; }
+.module-web-settings .steps p strong { white-space: nowrap; }
+.module-web-settings .instruction-figure { width: 100%; max-width: 300px; margin: 0 auto; }
 .mock-window { background: #fff; border: 1px solid #cbdbce; border-radius: 7px; overflow: hidden; }
 .mock-bar { display: flex; align-items: center; gap: 5px; background: #e7eee5; color: #304a3b; padding: 8px 11px; font-size: .83rem; }
 .mock-bar i { flex: 0 0 7px; height: 7px; border-radius: 50%; background: #a4b9a9; }
@@ -212,6 +216,7 @@ footer nav { display: flex; flex-wrap: wrap; gap: 8px 17px; font-size: .88rem; }
 }
 @media (max-width: 910px) {
   .split { grid-template-columns: 1fr; gap: 15px; }
+  .module-web-settings { grid-template-columns: minmax(0, 1fr); }
   .instruction-figure { max-width: 475px; }
   .routes a { padding: 13px 10px; gap: 8px; }
   .route-end { display: none; }
