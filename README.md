@@ -37,7 +37,7 @@ Windows 出厂烧录包取自 `sucai/ONE-G-USB-Batch-Windows.zip`，教程下载
 
 表情工具默认使用出厂 160×160，可切换 240×240 圆屏或方屏，也可选择 240×320 竖屏。
 
-Windows 和 Linux 的完整 GIF 桌面包由 [GitHub Release gif-tools-2026.12.13](https://github.com/ruiofang/oneg-ai-toy-guide/releases/tag/gif-tools-2026.12.13) 分发。本地副本放在 `release-assets/`，大文件以 Release 附件维护。
+新版 ONE-G GIF 工具 [v1.1.0（2026-12-14）](https://github.com/ruiofang/oneg-ai-toy-guide/releases/tag/one-g-gif-v1.1.0) 支持屏幕旋转、整套资源备份和烧写。适用 ONE-G V2.1 的 2.1.2 原出厂版和 2.1.3 兼容版。[旧版桌面包](https://github.com/ruiofang/oneg-ai-toy-guide/releases/tag/gif-tools-2026.12.13)留作历史版本。
 
 以下校验值对应撰写教程时核对的文件。重新打包后需要更新校验值。
 
@@ -47,6 +47,9 @@ Windows 和 Linux 的完整 GIF 桌面包由 [GitHub Release gif-tools-2026.12.1
 | `ONE-G-USB-Batch-Linux-v2.1.2.zip` | `1ebe257df0a2ef8c8066b6718f082dc2f51329d69b8148a1ecbb3838a8a411de` |
 | `ruio-s3cam-v2.1-usb-batch-v2.1.2.zip` | `9f5d1a3ff052f9ee72252a46b7117a8a364f14249cdcf882b3a39c1505e1be18` |
 | `xiaozhi-v2.1.2.bin` | `29fb66042ca07797fe010a43a4bee7b7d5a770078c380758a01675cb7f73e067` |
+| `ONE-G-GIF-Linux-x86_64-v1.1.0-2026-12-14.tar.gz` | `869f791888f17256f475d8067745889e7b526ea41e140eb9be431d5186a34b89` |
+| `ONE-G-GIF-USB-v1.1.0-2026-12-14.zip` | `6c35e503d1532a8d263f20ba817e0f60ccd43536413db471c62fa1a6f24f7e95` |
+| `ONE-G-GIF-Windows-x64-v1.1.0-2026-12-14.zip` | `cd85d385b2a63129192f51fb79bd4e485d02b5fc11f49a77cbc5a15f0cc781a6` |
 | `ruio-eye-gif-usb.zip` | `e4b153266cc158b0d2c9caec00d33148975763a31bf6e51424459ab836cd797a` |
 | `ruio-eye-gif-windows-x64.zip` | `5897fb8d92867808ec4ff33576b8ca6e2954c1d9b811e852f9117733bbbeb2ad` |
 | `ruio-eye-gif-linux-x86_64.tar.gz` | `40b676c7fef7a213a0b1a8b0fa8a824e9d1a7a6d4ddb519af2ba09fb3ebbaf1b` |

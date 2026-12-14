@@ -318,14 +318,15 @@ bash start.sh</code></pre></div>
           <h3 id="expressions-tool">方法一 · 用表情编辑器通过 USB 写入</h3>
           <ol class="steps compact">
             <li><strong>下载并启动编辑器</strong><p>从<a class="text-link" href="#expression-downloads">表情工具下载</a>选择 Windows 或 Linux 桌面包，也可以下载轻量 ZIP 并用下方命令启动本机服务。直接打开 ZIP 解压后的 <code>eye_gif_studio.html</code> 可离线编辑、预览和导出。</p></li>
-            <li><strong>导入图片，选择要替换的表情</strong><p>导入 GIF、PNG 或选择内置模板。选择「屏幕规格」，默认出厂 GC9D01 圆屏 160×160，也可选 240×240 圆屏或方屏、240×320 竖屏。预览和下载使用所选分辨率，图片等比缩放，留白和透明区域填黑，静态 PNG 会转成单帧 GIF。导入文件最多 16 MB，每边最多 2048 像素。GIF 最多 600 帧，单轮最多 60 秒。用 USB 数据线连接已启用「GIF 动态猫眼」的控制板，在「写入 ESP32-S3」下选择「USB 设备」和「替换表情」，例如 <code>happy</code>。</p></li>
+            <li><strong>导入图片，选择要替换的表情</strong><p>导入 GIF、PNG 或选择内置模板。选择「屏幕规格」，默认出厂 GC9D01 圆屏 160×160，也可选 240×240 圆屏或方屏、240×320 竖屏。可通过「屏幕旋转」调整预览和导出的方向，选 90° 或 270° 时宽高对调。图片等比缩放，留白和透明区域填黑，静态 PNG 会转成单帧 GIF。导入文件最多 16 MB，每边最多 2048 像素。GIF 最多 600 帧，单轮最多 60 秒。用 USB 数据线连接已启用「GIF 动态猫眼」的控制板，在「写入 ESP32-S3」下选择「USB 设备」和「替换表情」，例如 <code>happy</code>。</p></li>
             <li><strong>写入并在玩具上确认</strong><p>点「写入表情」并确认，等工具备份、写入并校验资源。USB 写入使用固件兼容的 160×160 GIF，设备再按屏幕短边等比缩放。设备重启后触发相同表情，例如服务端下发 <code>happy</code> 时查看屏幕。若需撤销，在同一台电脑连接同一设备，点「恢复上次备份」。</p></li>
+            <li><strong>备份或恢复整套资源</strong><p>点「备份整套资源」，把表情、字体和语音模型一起保存为 BIN。用「烧写资源 BIN」可将文件写回设备，工具会校验写入结果。请使用匹配当前固件的资源包。烧写资源会保留固件和设备设置。</p></li>
           </ol>
           <details>
             <summary>本机 GIF 工具的启动命令</summary>
             <div class="details-body">
-              <p><strong>Windows x64 桌面包</strong> 完整解压后双击 <code>RUIO-GIF.exe</code>。<strong>Linux x86-64 桌面包</strong> 完整解压后运行 <code>./RUIO-GIF</code>，该包基于 Ubuntu 22.04 构建。</p>
-              <p>使用轻量 ZIP 时，在解压目录运行对应命令，并在本机浏览器访问终端显示的 <code>http://127.0.0.1:…/</code>。随 DIY 包的备份目录是用户主目录下的 <code>.local/state/ruio-eye-gif/backups</code>。</p>
+              <p><strong>Windows x64 桌面包</strong> 完整解压后双击 <code>ONE-G-GIF.exe</code>。<strong>Linux x86-64 桌面包</strong> 完整解压后运行 <code>./ONE-G-GIF</code>，该包基于 Ubuntu 22.04 构建。</p>
+              <p>使用轻量 ZIP 时，在解压目录运行对应命令，并在本机浏览器访问终端显示的 <code>http://127.0.0.1:…/</code>。随 DIY 包的备份目录是用户主目录下的 <code>.local/state/one-g-eye-gif/backups</code>。</p>
               <p class="mono">Windows / PowerShell</p>
               <div class="copy-block"><button type="button" data-copy hidden>复制命令</button><pre><code>py -3 -m pip install -r requirements.txt
 py -3 eye_gif_usb.py</code></pre></div>
@@ -461,7 +462,7 @@ idf.py flash</code></pre></div>
         <section class="chapter" id="downloads">
           <p class="kicker">工具与固件</p>
           <h2>按操作选择对应文件</h2>
-          <p>出厂烧录包、OTA 固件和轻量表情工具可直接下载。两个完整表情编辑器桌面包通过 GitHub Release 分发。</p>
+          <p>出厂烧录包、OTA 固件和轻量表情制作工具可直接下载。Windows 和 Linux 桌面版通过 GitHub Release 分发。</p>
           <p>需要在网页切换 4G、舵机或屏幕时，请到<a class="text-link" href="#extension-firmware">扩展固件下载</a>。原出厂固件和资源也在同一栏。</p>
           <p>制作外壳可前往<a class="text-link" href="#enclosure">3D 模型下载</a>，按组件获取 STEP 文件。</p>
           <p>需要自行编译固件或修改舵机配置，可打开 <a class="text-link" href="https://github.com/ruiofang/oneg-xiaozhi-esp32-2.1" target="_blank" rel="noopener">配套代码仓库 · ruiofang/oneg-xiaozhi-esp32-2.1</a>。</p>
@@ -473,12 +474,23 @@ idf.py flash</code></pre></div>
                 <tr><th scope="row" class="file-name"><a class="text-link" href="./assets/downloads/ONE-G-USB-Batch-Windows.zip" download><code>ONE-G-USB-Batch-Windows.zip</code></a></th><td>Windows 10 / 11 x64 出厂烧录，解压后运行 EXE，使用内置 ONE-G V2.1 完整固件。</td></tr>
                 <tr><th scope="row" class="file-name"><a class="text-link" href="./assets/downloads/ONE-G-USB-Batch-Linux-v2.1.2.zip" download><code>ONE-G-USB-Batch-Linux-v2.1.2.zip</code></a></th><td>Linux 出厂烧录，附完整 ONE-G 固件。解压后运行 <code>bash start.sh</code>。</td></tr>
                 <tr><th scope="row" class="file-name"><a class="text-link" href="./assets/downloads/xiaozhi-v2.1.2.bin" download><code>xiaozhi-v2.1.2.bin</code></a></th><td>ONE-G 应用 OTA，上传到设备配网页的「固件升级」。</td></tr>
-                <tr id="expression-downloads"><th scope="row" class="file-name"><a class="text-link" href="./assets/downloads/ruio-eye-gif-usb.zip" download><code>ruio-eye-gif-usb.zip</code></a></th><td><strong>表情制作工具（轻量版）</strong>，支持导入 GIF 和 PNG，可按屏幕分辨率预览和导出。写入设备需要 Python 环境和 GIF 动态猫眼固件。<a class="text-link" href="#expressions-tool">查看操作步骤</a>。</td></tr>
-                <tr><th scope="row" class="file-name"><a class="text-link" href="https://github.com/ruiofang/oneg-ai-toy-guide/releases/download/gif-tools-2026.12.13/ruio-eye-gif-windows-x64.zip"><code>ruio-eye-gif-windows-x64.zip</code></a></th><td><strong>表情制作工具（Windows 桌面版）</strong>，约 252 MiB，从 Release 下载，完整解压后运行 <code>RUIO-GIF.exe</code>。</td></tr>
-                <tr><th scope="row" class="file-name"><a class="text-link" href="https://github.com/ruiofang/oneg-ai-toy-guide/releases/download/gif-tools-2026.12.13/ruio-eye-gif-linux-x86_64.tar.gz"><code>ruio-eye-gif-linux-x86_64.tar.gz</code></a></th><td><strong>表情制作工具（Linux 桌面版）</strong>，约 224 MiB，从 Release 下载，完整解压后运行 <code>RUIO-GIF</code>。</td></tr>
+                <tr id="expression-downloads"><th scope="row" class="file-name"><a class="text-link" href="./assets/downloads/ONE-G-GIF-USB-v1.1.0-2026-12-14.zip" download>ONE-G 表情制作工具 · 轻量版</a></th><td rowspan="3"><strong>v1.1.0 · 2026-12-14</strong><br>适用 ONE-G V2.1 的 2.1.2 原出厂版和 2.1.3 兼容版。单个 GIF 写入需启用「GIF 动态猫眼」。支持 GIF / PNG、画面旋转、整套资源备份和烧写。轻量版通过 USB 操作时需要 Python。<a class="text-link" href="#expressions-tool">查看操作步骤</a>。</td></tr>
+                <tr><th scope="row" class="file-name"><a class="text-link" href="https://github.com/ruiofang/oneg-ai-toy-guide/releases/download/one-g-gif-v1.1.0/ONE-G-GIF-Windows-x64-v1.1.0-2026-12-14.zip">ONE-G 表情制作工具 · Windows 桌面版</a></th></tr>
+                <tr><th scope="row" class="file-name"><a class="text-link" href="https://github.com/ruiofang/oneg-ai-toy-guide/releases/download/one-g-gif-v1.1.0/ONE-G-GIF-Linux-x86_64-v1.1.0-2026-12-14.tar.gz">ONE-G 表情制作工具 · Linux 桌面版</a></th></tr>
               </tbody>
             </table>
           </div>
+          <details>
+            <summary>旧版表情制作工具 · 2026-12-13</summary>
+            <div class="details-body">
+              <p>适用启用「GIF 动态猫眼」的 V2.1 固件，支持制作和写入单个表情。整套资源备份、烧写及旋转请使用 v1.1.0。</p>
+              <div class="section-actions">
+                <a class="text-link" href="./assets/downloads/ruio-eye-gif-usb.zip" download>旧版轻量 ZIP</a>
+                <a class="text-link" href="https://github.com/ruiofang/oneg-ai-toy-guide/releases/download/gif-tools-2026.12.13/ruio-eye-gif-windows-x64.zip">旧版 Windows 桌面包</a>
+                <a class="text-link" href="https://github.com/ruiofang/oneg-ai-toy-guide/releases/download/gif-tools-2026.12.13/ruio-eye-gif-linux-x86_64.tar.gz">旧版 Linux 桌面包</a>
+              </div>
+            </div>
+          </details>
         </section>
 
         <section class="chapter" id="extension-modules" aria-labelledby="extension-modules-title">
