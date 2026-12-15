@@ -160,6 +160,7 @@
             <strong>配网注意事项 · 搜不到 Wi‑Fi 时，先检查供电和天线</strong>
             <p><strong>检查供电。</strong>实测发现，部分小功率电池供电不足时，手机可能搜不到玩具热点，或玩具搜不到附近的 Wi‑Fi。可先改用 USB-C 供电重试。如果恢复正常，请更换电池，或选用放电能力更强的配套 3.7 V 锂电池。</p>
             <p><strong>检查天线。</strong>外置 Wi‑Fi 天线接触不良也可能导致信号弱或搜不到网络。请先断电，检查天线接头是否松动，确认接头已对准主板上的 Wi‑Fi 天线座并扣紧，再通电重试。</p>
+            <p><strong>刷新手机的 Wi‑Fi 列表。</strong>使用<a class="text-link" href="#extension-firmware">新版 2.1.3 兼容固件</a>时，如果一直没有设备接入，热点会在启动约 25 秒后尝试换一次信道，名称不变。此时再搜索一次 <code>xiaozhi-xxxx</code>。</p>
           </div>
           <div class="split">
             <ol class="steps">
@@ -262,7 +263,7 @@
           <h3 id="local-ota">本地 OTA（通过设备热点升级）</h3>
           <p>将与板型和硬件变体匹配的应用 <code>.bin</code> 保存到手机或电脑。设备的「固件升级」页支持本地上传。</p>
           <div class="section-actions">
-            <a class="text-link" href="./assets/downloads/oneg-v2.1.3-4g-app-20261214-lcd-fix.bin" download>下载 4G 与屏幕兼容版 2.1.3 最新应用 BIN</a>
+            <a class="text-link" href="./assets/downloads/oneg-v2.1.3-4g-app-20261215-wifi-fix.bin" download>下载 4G 与屏幕兼容版 2.1.3 最新应用 BIN</a>
             <a class="text-link" href="./assets/downloads/xiaozhi-v2.1.2.bin" download>下载普通版 2.1.2 应用 BIN</a>
           </div>
           <p>首次安装 4G 版时，使用<a class="text-link" href="#extension-firmware">4G 版 USB 完整包</a>，同时写入应用和配套资源。</p>
@@ -506,10 +507,11 @@ idf.py flash</code></pre></div>
             <article class="outline-card">
               <h4>2.1.3 · 4G 与屏幕兼容版</h4>
               <p>支持 ML307R-DL/DC（AT 固件）、STC 舵机扩展板及四种 <a class="text-link" href="#lcd-replacement">SPI 屏幕配置</a>。配套资源含单双屏两套 GIF 猫眼。</p>
-              <p><strong>最新构建 · 2026-12-14</strong>。包含 GC9D01 旋转重影修复和 ST7789 方屏开机清屏修复。应用 BIN 约 3.00 MiB，USB 完整包约 6.39 MiB。</p>
+              <p><strong>2026-12-15 · 配网热点启动修复</strong></p>
+              <p>改善开机后搜不到热点的问题。热点启动异常时，设备会自动重试。保留 GC9D01 旋转重影和 ST7789 方屏开机清屏修复。应用 BIN 约 3.00 MiB，USB 完整包约 6.39 MiB。</p>
               <div class="section-actions">
-                <a class="text-link" href="./assets/downloads/ONE-G-V2.1.3-4G-USB-20261214-lcd-fix.zip" download>下载最新 USB 完整包</a>
-                <a class="text-link" href="./assets/downloads/oneg-v2.1.3-4g-app-20261214-lcd-fix.bin" download>下载最新应用 BIN</a>
+                <a class="text-link" href="./assets/downloads/ONE-G-V2.1.3-4G-USB-20261215-wifi-fix.zip" download>下载最新 USB 完整包</a>
+                <a class="text-link" href="./assets/downloads/oneg-v2.1.3-4g-app-20261215-wifi-fix.bin" download>下载最新应用 BIN</a>
                 <a class="text-link" href="./assets/downloads/oneg-v2.1-extension-assets.bin" download="oneg-v2.1.3-4g-assets.bin">下载配套资源 BIN</a>
               </div>
             </article>
@@ -525,14 +527,14 @@ idf.py flash</code></pre></div>
           </div>
           <div class="notice">
             <strong>首次刷入兼容版请使用 2.1.3 USB 完整包</strong>
-            <p>解压扩展版 ZIP 后，在 <a class="text-link" href="#flash">ONE-G USB 烧录工具</a>中选择解压后的 <code>build</code> 目录，再选择设备烧录。USB 完整包同时写入应用和配套资源。网页上传应用 BIN 只更新应用。</p>
+            <p>解压扩展版 ZIP 后，在 <a class="text-link" href="#flash">ONE-G USB 烧录工具</a>中选择解压后的 <code>build</code> 目录，再选择设备烧录。USB 完整包同时写入应用和配套资源。已安装 2.1.3 兼容版的设备可直接<a class="text-link" href="#local-ota">通过网页上传最新应用 BIN</a>，无需重刷资源。</p>
           </div>
           <h4 id="ota-downgrade">通过网页刷回原出厂应用</h4>
           <p>可用网页将兼容版 <strong>2.1.3</strong> 刷回原出厂应用 <strong>2.1.2</strong>。也可按运行标识区分不同构建。</p>
           <ol class="steps compact">
             <li><strong>先设为手动更新</strong><p>在设备配网页的「固件升级」选「手动更新」，保存并重启，再进入配网。这样可以避免降级后自动检查并重新安装服务器上的新版本。</p></li>
             <li><strong>上传原出厂应用 BIN</strong><p>选择<a class="text-link" href="./assets/downloads/oneg-v2.1.2-original-app.bin" download><code>oneg-v2.1.2-original-app.bin</code></a>，点「上传并校验」。显示固件已校验后，点「重启应用更新」。</p></li>
-            <li><strong>等首次启动联网，再核对运行标识</strong><p>等待设备联网并进入待命，期间保持供电。设备在确认这次启动正常前再次复位，可能退回上一个应用。重新进入配网后，在浏览器打开 <a class="text-link" href="http://192.168.4.1/firmware/status" target="_blank" rel="noopener"><code>192.168.4.1/firmware/status</code></a>，查看 <code>running.elf_sha256</code>。本页原出厂应用以 <code>26ad95b2</code> 开头，4G 与屏幕兼容版 2.1.3 的屏幕旋转修复构建以 <code>904e0bc3</code> 开头。工具下载区的普通 2.1.2 OTA 包对应另一个构建，标识以 <code>d4651478</code> 开头。</p></li>
+            <li><strong>等首次启动联网，再核对运行标识</strong><p>等待设备联网并进入待命，期间保持供电。设备在确认这次启动正常前再次复位，可能退回上一个应用。重新进入配网后，在浏览器打开 <a class="text-link" href="http://192.168.4.1/firmware/status" target="_blank" rel="noopener"><code>192.168.4.1/firmware/status</code></a>，查看 <code>running.elf_sha256</code>。本页原出厂应用以 <code>26ad95b2</code> 开头，4G 与屏幕兼容版 2.1.3 的配网热点修复构建以 <code>f840fcbd</code> 开头。工具下载区的普通 2.1.2 OTA 包对应另一个构建，标识以 <code>d4651478</code> 开头。</p></li>
           </ol>
           <p>网页降级只写入应用，板上仍使用当前资源。换过屏幕或扩展板、设备无法正常启动联网，或需要恢复原表情资源时，请采用下方 USB 完整还原。</p>
           <h4 id="firmware-rollback">用 USB 完整刷回原出厂版</h4>

@@ -63,12 +63,14 @@ Windows 出厂烧录包取自 `sucai/ONE-G-USB-Batch-Windows.zip`，教程下载
 
 ## 4G 与屏幕扩展
 
-[扩展固件下载与还原](docs/index.html#extension-firmware)提供应用 BIN、资源 BIN 和可用于 USB 完整烧录的 ZIP。需要通过网页切换 4G 模组或屏幕时，选择 ONE-G 固件仓库的 `2.1.3` 分支，或下载同版本的 4G 与屏幕兼容固件。当前下载使用 2026-12-14 的 2.1.3 屏幕旋转修复构建，运行标识 `904e0bc3`，应用约 3.00 MiB，完整 ZIP 约 6.39 MiB。包含 GC9D01 旋转重影和 ST7789 方屏开机清屏的修复。设备配网页的「硬件设置」支持 0°、90°、180°、270° 和固件默认方向。兼容版共用 `oneg-v2.1-extension-assets.bin`，含单双屏两套猫眼。原出厂 2.1.2 版使用本仓库 `ONE-G-USB-Batch-Linux-v2.1.2.zip` 中配对的应用和资源，其应用与 Windows 出厂包一致。
+[扩展固件下载与还原](docs/index.html#extension-firmware)提供应用 BIN、资源 BIN 和可用于 USB 完整烧录的 ZIP。需要通过网页切换 4G 模组或屏幕时，选择 ONE-G 固件仓库的 `2.1.3` 分支，或下载同版本的 4G 与屏幕兼容固件。当前下载使用 2026-12-15 的 2.1.3 配网热点修复构建，运行标识 `f840fcbd`。应用 BIN 约 3.00 MiB，USB 完整包约 6.39 MiB。冷启动进入配网时先等待 800 ms 再初始化 Wi-Fi。若一直没有设备接入，热点约 25 秒后尝试换一次信道。新增热点配置与发射功率回读、异常恢复和 `OneG-AP` 诊断日志。保留 GC9D01 旋转重影和 ST7789 方屏开机清屏修复。设备配网页的「硬件设置」支持 0°、90°、180°、270° 和固件默认方向。兼容版共用 `oneg-v2.1-extension-assets.bin`，含单双屏两套猫眼。原出厂 2.1.2 版使用本仓库 `ONE-G-USB-Batch-Linux-v2.1.2.zip` 中配对的应用和资源，其应用与 Windows 出厂包一致。
 
 ZIP 解压后在烧录工具中选择 `build` 目录。应用和资源的地址分别是 `0x20000` 和 `0x680000`。初次安装扩展版和[降级还原原出厂版](docs/index.html#firmware-rollback)时使用对应的完整 USB 包。
 
 | 文件 | SHA-256 |
 | --- | --- |
+| `ONE-G-V2.1.3-4G-USB-20261215-wifi-fix.zip` | `b9344060061427adff4936f2538636eadd030320858d74171025fb69032b0084` |
+| `oneg-v2.1.3-4g-app-20261215-wifi-fix.bin` | `c1b9037db608dffdff06721452c5fb5aa7754bcfabb6fcf32e01ed65eda70402` |
 | `ONE-G-V2.1.3-4G-USB-20261214-lcd-fix.zip` | `b60c2691044f0af062a5f35c6cbd63c52959348bcc15b4a4047210728c3ae3bc` |
 | `oneg-v2.1.3-4g-app-20261214-lcd-fix.bin` | `78721fa89df9f0eb35c9cc39ed9bfe6221a66411e6fe595a6c38581351bb51ba` |
 | `ONE-G-V2.1.3-4G-USB-20261214-rotation.zip` | `1cfac3d0f0f51556facdc9e1a598f36accae137165c4fb2a3345dd6cd2690874` |
