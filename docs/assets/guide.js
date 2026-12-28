@@ -81,3 +81,20 @@ addEventListener("scroll", () => {
 }, { passive: true });
 addEventListener("resize", updateChapter);
 updateChapter();
+
+// Reveal nested rollback and tool instructions before an anchor jumps to them.
+function revealSection(hash) {
+  const target = document.getElementById(hash.slice(1));
+  if (!target) return;
+  for (let node = target; node; node = node.parentElement) {
+    if (node.tagName === "DETAILS") node.open = true;
+  }
+}
+
+document.addEventListener("click", event => {
+  const link = event.target.closest('a[href^="#"]');
+  if (!link || event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+  revealSection(link.hash);
+});
+addEventListener("hashchange", () => revealSection(location.hash));
+revealSection(location.hash);
