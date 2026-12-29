@@ -49,7 +49,11 @@
 | [Windows 10 / 11 x64 · ZIP](https://github.com/ruiofang/oneg-ai-toy-guide/releases/download/one-g-gif-v1.3.0/ONE-G-GIF-Windows-x64-v1.3.0-2026-12-29.zip) | 双击 `ONE-G-GIF.exe` |
 | [Linux x86_64 · TAR.GZ](https://github.com/ruiofang/oneg-ai-toy-guide/releases/download/one-g-gif-v1.3.0/ONE-G-GIF-Linux-x86_64-v1.3.0-2026-12-29.tar.gz) | 运行 `./ONE-G-GIF`，基于 Ubuntu 22.04 构建 |
 
-两个桌面包均无需安装 Python。选择模板或导入 GIF / PNG，逐项选择「替换表情」并点「加入清单」。用 USB 连接主控，查看清单并确认「全部写入设备」。包内有单屏三表情示例，可直接载入预览。
+[观看表情更换演示（1 分 15 秒）](https://ruiofang.github.io/oneg-ai-toy-guide/#eye-video) · [查看双屏更换前后实拍](https://ruiofang.github.io/oneg-ai-toy-guide/#eye-result)
+
+按电脑系统下载桌面工具，无需安装 Python。解压自己的表情包，点「导入 GIF / PNG」，选好「替换表情」后点「加入清单」。逐项添加并核对，用 USB 连接主控，点「全部写入设备」。视频演示双屏操作，工具包另附单屏三表情示例。
+
+**请保持 USB 连接，耐心等待进度达到 100%。** 视频结束时仍在读取资源。以工具显示「已写入并通过校验」为准，等主控重启后再拔线。
 
 [批量写入图解](https://ruiofang.github.io/oneg-ai-toy-guide/#expressions) · [发布页](https://github.com/ruiofang/oneg-ai-toy-guide/releases/tag/one-g-gif-v1.3.0) · [校验清单](https://github.com/ruiofang/oneg-ai-toy-guide/releases/download/one-g-gif-v1.3.0/SHA256SUMS.txt) · [在线编辑与保存清单](https://ruiofang.github.io/oneg-ai-toy-guide/eye-gif.html) · [Python 轻量版](https://github.com/ruiofang/oneg-ai-toy-guide/releases/download/one-g-gif-v1.3.0/ONE-G-GIF-USB-v1.3.0-2026-12-29.zip) · [历史下载](https://ruiofang.github.io/oneg-ai-toy-guide/#old-expressions)
 
@@ -142,7 +146,7 @@ V2.1.4 对应 [ONE-G 固件 2.1.4 分支](https://github.com/ruiofang/oneg-xiaoz
 - ONE-G 板级按键、摄像头、OTA 和舵机说明来自 `oneg-xiaozhi-esp32-2.1` 的源码、`sdkconfig`、板级 README 和 STC 子工程。工具启动命令以 `DIY_TOOL` 各交付包内的 README 为准。
 - 标志、主画面表情、猫眼静帧和舵机板图取自 ONE-G 项目。配网、OTA、玩偶舵机、小车和遥控截图由 V2.1 固件的 `main/boards/one-g-s3cam-4g-v2.1/wifi_configuration.html` 及配套遥控页面渲染，使用示例数据。小智控制台登录后的页面可能调整。
 - 控制板正反面板图和两张 VS Code SDK 配置截图为本次提供的图片，原图保存于 `docs/assets/`。教程中点击图片可查看原尺寸。
-- 实物接线、设备码照片和七段操作视频来自 `sucai/`。网页照片和系统连接图在 `docs/assets/hardware/`，MP4 和封面在 `docs/assets/video/`。网页示例遮挡实际设备码，设备码提示视频为无声副本，配网视频省略密码输入。投稿原素材保存在交付目录。替换视频时，同时核对封面、时长和尺寸。
+- 实物接线、设备码照片和八段操作视频来自 `sucai/`。表情更换演示取自 `sucai/mp4/表情更换.mp4`，公开副本遮挡了 USB 设备编号。更换前后照片保存在 `docs/assets/eye-v130/`。网页照片和系统连接图在 `docs/assets/hardware/`，MP4 和封面在 `docs/assets/video/`。网页示例遮挡实际设备码，设备码提示视频为无声副本，配网视频省略密码输入。投稿原素材保存在交付目录。替换视频时，同时核对封面、时长和尺寸。
 - 修改设备步骤前，优先检查实际交付固件的板型、屏幕、音频、UART1 和唤醒词配置。出厂设备、DIY 全量包及同版本号的新应用 BIN 可能使用不同构建。
 
 [小智官方网站](https://xiaozhi.me/home/zh/) · [小智控制台](https://xiaozhi.me/console/agents) · [官方配网文档](https://docs.xiaozhi.me/zh/getting-started/wifi-and-binding.html)

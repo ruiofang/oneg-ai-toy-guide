@@ -7,7 +7,7 @@
   <meta name="theme-color" content="#172a22">
   <title>ONE-G AI 玩具使用指南 · V2.1.4 刷机包与遥控小车</title>
   <link rel="icon" type="image/png" href="./assets/oneg-mark.png">
-  <link rel="stylesheet" href="./assets/guide.css?v=20261229-gif130">
+  <link rel="stylesheet" href="./assets/guide.css?v=20261229-eye-video">
   <link rel="stylesheet" href="./assets/parts/parts.css">
   <script src="./assets/guide.js?v=20261228-v214" defer></script>
 </head>
@@ -327,7 +327,7 @@
               <a href="https://github.com/ruiofang/oneg-ai-toy-guide/releases/download/one-g-gif-v1.3.0/ONE-G-GIF-Linux-x86_64-v1.3.0-2026-12-29.tar.gz"><span>下载 Linux 版<small>x86_64 · TAR.GZ · 209.74 MiB</small><small>解压后运行 ./ONE-G-GIF</small></span><span aria-hidden="true">↓</span></a>
             </div>
             <p>启动文件和示例在 <code>ONE-G-GIF</code> 文件夹内。首次启动请预留约 1 GB 临时空间。Linux 版基于 Ubuntu 22.04 构建。</p>
-            <div class="release-links"><a href="#expressions-tool">批量写入图解</a><a href="https://github.com/ruiofang/oneg-ai-toy-guide/releases/tag/one-g-gif-v1.3.0" target="_blank" rel="noopener">GitHub 发布页</a><a href="https://github.com/ruiofang/oneg-ai-toy-guide/releases/download/one-g-gif-v1.3.0/SHA256SUMS.txt">SHA-256 校验清单</a><a href="#old-expressions">历史版本</a></div>
+            <div class="release-links"><a href="#eye-video">观看更换视频</a><a href="#eye-batch">批量写入图解</a><a href="https://github.com/ruiofang/oneg-ai-toy-guide/releases/tag/one-g-gif-v1.3.0" target="_blank" rel="noopener">GitHub 发布页</a><a href="https://github.com/ruiofang/oneg-ai-toy-guide/releases/download/one-g-gif-v1.3.0/SHA256SUMS.txt">SHA-256 校验清单</a><a href="#old-expressions">历史版本</a></div>
           </div>
           <div class="section-actions">
             <a class="text-link" href="./eye-gif.html" target="_blank" rel="noopener">在线制作表情</a>
@@ -755,23 +755,52 @@ bash start.sh</code></pre></div>
               <a href="https://github.com/ruiofang/oneg-ai-toy-guide/releases/download/one-g-gif-v1.3.0/ONE-G-GIF-Linux-x86_64-v1.3.0-2026-12-29.tar.gz"><span>下载 Linux 版<small>x86_64 · TAR.GZ · 209.74 MiB</small><small>解压后运行 ./ONE-G-GIF</small></span><span aria-hidden="true">↓</span></a>
             </div>
             <p>启动文件和示例在 <code>ONE-G-GIF</code> 文件夹内。首次启动请预留约 1 GB 临时空间。Linux 版基于 Ubuntu 22.04 构建。</p>
-            <div class="release-links"><a href="#eye-batch">查看写入步骤</a><a href="https://github.com/ruiofang/oneg-ai-toy-guide/releases/tag/one-g-gif-v1.3.0" target="_blank" rel="noopener">GitHub 发布页</a><a href="https://github.com/ruiofang/oneg-ai-toy-guide/releases/download/one-g-gif-v1.3.0/SHA256SUMS.txt">SHA-256 校验清单</a><a href="#old-expressions">历史版本</a></div>
+            <div class="release-links"><a href="#eye-video">观看更换视频</a><a href="#eye-batch">查看写入步骤</a><a href="https://github.com/ruiofang/oneg-ai-toy-guide/releases/tag/one-g-gif-v1.3.0" target="_blank" rel="noopener">GitHub 发布页</a><a href="https://github.com/ruiofang/oneg-ai-toy-guide/releases/download/one-g-gif-v1.3.0/SHA256SUMS.txt">SHA-256 校验清单</a><a href="#old-expressions">历史版本</a></div>
           </div>
-          <h3 id="eye-batch">一次写入「开心」「喜欢」「难过」</h3>
-          <p>适用于启用「GIF 动态猫眼」的 ONE-G V2.1 主控。想先试一下，可在工具里点「载入清单」，打开压缩包里的 <code>单屏三表情示例.ogeyes</code>。预览时无需接设备。</p>
-          <div class="setup-pair">
-            <ol class="steps compact">
-              <li><strong>选屏幕和素材</strong><p>按实物选「屏幕规格」和「设备屏幕数量」。用内置模板或点「导入 GIF / PNG」，调整方向、缩放和位置。<a class="text-link" href="#eye-framing">横屏与留边示例</a></p></li>
-              <li><strong>每做完一个就点「加入清单」</strong><p>在「替换表情」选「开心」，点「加入清单」。再分别制作并加入「喜欢」和「难过」。同一屏幕布局下重复选择同一目标，可更新已加入的表情。</p></li>
-              <li><strong>点「查看清单」核对三项预览</strong><p>只有清单内的表情会写入。需要下次继续或给多台玩具使用，关闭前点「保存清单」，下次载入 <code>.ogeyes</code> 文件即可。</p></li>
-              <li><strong>连接主控，点「全部写入设备（3）」</strong><p>关闭占用串口的其他工具，用 USB 数据线连接主控。点「刷新设备」，选对设备，核对按钮上的数量再确认。等待备份、写入、校验完成和设备重启后再拔线。</p></li>
-            </ol>
-            <div class="setup-shots eye-shots">
-              <figure class="guide-image"><a href="./assets/eye-v130/add.png" target="_blank" rel="noopener"><img src="./assets/eye-v130/add.png" width="516" height="212" alt="替换表情选开心，设备屏幕数量选单屏，再点加入清单" loading="lazy"></a><figcaption>选好目标后加入清单。</figcaption></figure>
-              <figure class="guide-image"><a href="./assets/eye-v130/queue.png" target="_blank" rel="noopener"><img src="./assets/eye-v130/queue.png" width="516" height="525" alt="待写入清单有开心、喜欢和难过三项，下方显示全部写入设备（3）" loading="lazy"></a><figcaption>模拟设备示例。实际操作请选自己的主控。</figcaption></figure>
+          <figure id="eye-video" class="tutorial-video">
+            <figcaption><strong id="eye-video-title">视频演示 · 双屏批量换表情</strong><span>1:15</span></figcaption>
+            <video controls playsinline preload="none" width="1920" height="1080" poster="./assets/video/eye-replacement.jpg" aria-labelledby="eye-video-title" aria-describedby="eye-wait">
+              <source src="./assets/video/eye-replacement.mp4" type="video/mp4">
+              <a href="./assets/video/eye-replacement.mp4">打开表情更换演示视频</a>
+            </video>
+            <div class="update-links">
+              <a href="./assets/video/eye-replacement.mp4" target="_blank" rel="noopener">单独播放</a>
+              <a href="./assets/video/eye-replacement.mp4" download="ONE-G-表情更换.mp4">下载视频（MP4）</a>
+              <a href="#eye-result">查看更换前后实拍</a>
             </div>
+          </figure>
+          <div id="eye-wait" class="notice">
+            <strong>请耐心等待写入进度达到 100%</strong>
+            <p>视频只演示到「读取现有资源… 7%」。请保持 USB 连接，不要关闭工具。进度有时会直接切换为「已写入并通过校验」。看到这条提示并等主控重启后再拔线。</p>
           </div>
-          <p>批量写入会保留未选表情、字体、语音模型、固件和配网设置。只换一个表情时，保持清单为空，点「写入当前表情」。</p>
+          <h3 id="eye-batch">跟着视频更换三个表情</h3>
+          <ol class="steps compact">
+            <li><strong>按电脑系统下载并打开工具</strong><p>从<a class="text-link" href="#expressions-tool">上方下载区</a>选择 Windows 或 Linux 版，解压后启动。主控需启用「GIF 动态猫眼」。按实物选「屏幕规格」和「设备屏幕数量」，视频用的是两块并联的 GC9D01 圆屏（160 × 160）。</p></li>
+            <li><strong>从表情包导入图片，选择要替换的表情</strong><p>先解压自己的表情包，点「导入 GIF / PNG」选一张图片。预览后在「替换表情」里选择它要替换的原表情。例如导入「哈哈哈」，选择「自然」，再点「加入清单」。外壳挡住画面时，可先<a class="text-link" href="#eye-framing">调整缩放和留边</a>。</p></li>
+            <li><strong>逐个加入清单，批量替换</strong><p>再用「收到」替换「放松」，用「谢谢」替换「飞吻」。每次都要选好目标再点「加入清单」。点「查看清单」核对三项预览。同一屏幕布局下选中已有目标，会更新这一项。</p></li>
+            <li><strong>通过 USB 下载到主控</strong><p>关闭占用串口的其他工具，用 USB 数据线连接主控。点「刷新设备」，选对设备，点「全部写入设备（3）」并确认。括号内是清单数量。「下载 GIF」只把文件保存到电脑。请等进度达到 100% 并确认校验通过。</p></li>
+          </ol>
+          <div id="eye-result" class="board-gallery">
+            <figure class="guide-image">
+              <a href="./assets/eye-v130/dual-before.jpg" target="_blank" rel="noopener"><img src="./assets/eye-v130/dual-before.jpg" width="1706" height="1280" alt="主控通过两条排线连接两块圆屏，左右各显示一只蓝色猫眼" loading="lazy"></a>
+              <figcaption><strong>更换前</strong>两块圆屏各显示一只猫眼。</figcaption>
+            </figure>
+            <figure class="guide-image">
+              <a href="./assets/eye-v130/dual-after.jpg" target="_blank" rel="noopener"><img src="./assets/eye-v130/dual-after.jpg" width="1706" height="1280" alt="两块圆屏同步显示新写入的哈哈哈表情" loading="lazy"></a>
+              <figcaption><strong>更换后</strong>触发「自然」时，双屏同步显示「哈哈哈」。屏上的 99% 是电量，写入进度请看电脑。</figcaption>
+            </figure>
+          </div>
+          <details id="eye-example">
+            <summary>单屏示例、保存清单与单个表情写入</summary>
+            <div class="details-body">
+              <p>想先试一下，可点「载入清单」，打开工具包里的 <code>单屏三表情示例.ogeyes</code>，预览「开心」「喜欢」「难过」。预览无需连接设备。视频演示的是双屏，写入前请核对清单里的屏幕数量。</p>
+              <p>清单只写入已加入的表情，其他表情、字体、语音模型、固件和配网设置保持不变。需要下次继续或给多台玩具使用，关闭前点「保存清单」。只换一个表情时，保持清单为空，点「写入当前表情」。</p>
+              <div class="board-gallery eye-shots">
+                <figure class="guide-image"><a href="./assets/eye-v130/add.png" target="_blank" rel="noopener"><img src="./assets/eye-v130/add.png" width="516" height="212" alt="替换表情选开心，设备屏幕数量选单屏，再点加入清单" loading="lazy"></a><figcaption>选好目标后加入清单。</figcaption></figure>
+                <figure class="guide-image"><a href="./assets/eye-v130/queue.png" target="_blank" rel="noopener"><img src="./assets/eye-v130/queue.png" width="516" height="525" alt="待写入清单有开心、喜欢和难过三项，下方显示全部写入设备（3）" loading="lazy"></a><figcaption>模拟设备示例。实际操作请选自己的主控。</figcaption></figure>
+              </div>
+            </div>
+          </details>
           <details id="eye-backup">
             <summary>恢复上次备份，或备份整套资源</summary>
             <div class="details-body">
@@ -1119,7 +1148,7 @@ idf.py flash</code></pre></div>
             </div>
           </details>
           <details><summary>没有小车驾驶入口，或灯带试灯未确认</summary><div class="details-body"><p>检查主控和<a class="text-link" href="#stc-upgrade">扩展板版本</a>，确认 UART1 已选舵机扩展板。左右轮数量必须相同且各为一只或两只，勾选小车模式后保存并重启。灯带请核对<a class="text-link" href="#light-help">实际通道模式与供电</a>。</p></div></details>
-          <details><summary>写入 GIF 后，表情没有变化</summary><div class="details-body"><p>确认已启用 GIF 动态猫眼，触发与「替换表情」对应的表情。批量写入只更新清单里的项目，检查是否已点「加入清单」。再核对 USB 设备、屏幕数量和工具的写入校验结果。用源码换表情时，确认 <code>assets</code> 分区也已烧录。<a class="text-link" href="#expressions">查看写入和恢复步骤</a>。</p></div></details>
+          <details><summary>写入 GIF 后，表情没有变化</summary><div class="details-body"><p>确认已启用 GIF 动态猫眼，触发与「替换表情」对应的表情。批量写入只更新清单里的项目，检查是否已点「加入清单」。再核对 USB 设备、屏幕数量和工具的写入校验结果。用源码换表情时，确认 <code>assets</code> 分区也已烧录。<a class="text-link" href="#eye-video">观看更换演示</a>或<a class="text-link" href="#eye-backup">查看恢复步骤</a>。</p></div></details>
         </section>
 
         <section class="chapter" id="system">
