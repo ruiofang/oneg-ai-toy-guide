@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>灯带调速、传感器联动与配件选购 · ONE-G V2.1.4 rgb1 测试版</title>
+<title>灯带调速、传感器联动与配件选购 · ONE-G V2.1.4 rgb1 最终版</title>
 <meta name="description" content="ONE-G V2.1.4 rgb1 图解教程。升级两块板，设置彩虹、呼吸和闪烁灯，连接触摸按键或光敏模块，带动舵机展开叶片。">
 <link rel="stylesheet" href="./assets/parts/parts.css">
 <style>
@@ -37,19 +37,19 @@ code{font-size:.94em}footer{text-align:center;color:#526672;font-size:14px}secti
 <body>
 <main>
 <header id="overview">
-<strong>ONE-G　V2.1.4 · rgb1 测试版</strong>
+<strong>ONE-G　V2.1.4 · rgb1 最终版</strong>
 <h1>给灯带调节奏，让叶片随光展开</h1>
 <p>用四个接口完成一个作品。CH1 接灯带，CH2 读光，CH3 感应触摸，CH4 控制叶片。每路用途可以自己选，也可以只接灯带。</p>
 <nav aria-label="教程目录"><a href="#start">升级接线</a><a href="#parts-reference">配件选购</a><a href="#rgb">灯带与时间</a><a href="#levels">电平对照</a><a href="#light">光敏叶片</a><a href="#touch">触摸互动</a><a href="#remote">手机遥控</a><a href="#check">排查</a></nav>
 </header>
 <section id="start">
 <h2>01　确认固件与接头方向</h2>
-<p class="kit-links"><a class="parts-jump" href="./index.html#rgb1-tools">下载 Windows 或 Linux 工具包</a> · <a class="parts-jump" href="./index.html#running-id">查看两板版本对照</a></p>
-<p class="formula">本教程使用主控 <strong>V2.1.4 · 1b8f2d9a</strong> 和扩展板 <strong>20261229-rgb1</strong>。主控标识为 <code>b41438cc</code>、扩展板为 car3 的组合支持手动读取电平，无法按以下步骤设置主动联动和灯效时间。</p>
+<p class="kit-links"><a class="parts-jump" href="./index.html#rgb1-tools">下载 Windows 或 Linux 工具包</a> · <a class="parts-jump" href="./index.html#running-id">查看两板版本对照</a> · <a class="parts-jump" href="./schematic.html">查看主控原理图</a></p>
+<p class="formula">本教程使用主控 <strong>V2.1.4 · 9c433efd</strong> 和扩展板 <strong>20261229-rgb1</strong>。需要两板配套，才能设置主动联动和灯效时间。</p>
 <div class="pair"><div>
 <ol>
-<li>先完整解压。两板断电，断开 H6 与所有外设。只接扩展板 USB-C，在 <code>STC</code> 目录打开 <code>ONE-G-STC-Upgrade.exe</code>（Windows）或运行 <code>./ONE-G-STC-Upgrade</code>（Linux）。选 CDC 串口，点「开始升级」。<strong>正常不用按 SW1</strong>。重启后点「读取设备」确认 <code>20261229-rgb1</code>。</li>
-<li>单独更新主控。已有同布局和配套资源的 2.1.3 或 2.1.4 设备，可在热点「固件升级」上传 <code>ESP32/build/xiaozhi.bin</code>，校验并重启。空白板或从原出厂 2.1.2 升级，请先备份自制表情，再进 <code>ESP32</code> 目录，双击 <code>ONE-G-USB-Batch.exe</code> 或运行 <code>bash start.sh</code> 完整烧录。联网后重新进入热点，打开「固件升级」，核对「当前运行版本」旁的应用标识为 <strong>1b8f2d9a</strong>。</li>
+<li>先完整解压。两板断电，断开 H6 与所有外设。只接扩展板 USB-C，在 <code>STC</code> 目录打开 <code>ONE-G-STC-Upgrade.exe</code>（Windows）或运行 <code>./ONE-G-STC-Upgrade</code>（Linux）。选 CDC 串口，点「读取设备」。已是 <code>20261229-rgb1</code> 可跳过写入。其他版本点「开始升级」，重启后再读取一次。<strong>正常不用按 SW1</strong>。</li>
+<li>单独更新主控。已有同布局和配套资源的 2.1.3 或 2.1.4 设备，可在热点「固件升级」上传 <code>OTA/ONE-G-V2.1.4-OTA-9c433efd.bin</code>，校验并重启。空白板或从原出厂 2.1.2 升级，请先备份自制表情，再进 <code>ESP32</code> 目录，双击 <code>ONE-G-USB-Batch.exe</code> （Windows）或运行 <code>./ONE-G-USB-Batch</code>（Linux） 完整烧录。联网后重新进入热点，打开「固件升级」，核对「当前运行版本」旁的应用标识为 <strong>9c433efd</strong>。</li>
 <li>「硬件设置 → UART1 扩展模块」须选「舵机扩展板（Wi-Fi 联网）」。不要同时接 4G 模组。断电接回 H6，外设暂时不接。按住 BOOT 约 5 秒看到配网提示即松手。连接 <code>xiaozhi-xxxx</code> 热点，打开 <code>http://192.168.4.1/</code>，进入「玩偶舵机」。</li>
 <li>按下图设置并「保存并重启」。重进热点点「检测扩展板」，确认各路模式和主动上报支持。<strong>再断电接入外设。</strong>配网期间可以读取电平，退出热点、正常启动后才执行联动。</li>
 </ol></div>
@@ -163,7 +163,7 @@ code{font-size:.94em}footer{text-align:center;color:#526672;font-size:14px}secti
 <p>默认使用局域网网页。主控正常连接 Wi-Fi 后，手机接入同一局域网，在浏览器输入屏幕上的地址，例如 <code>http://192.168.1.88/</code>。请替换成实际 IP。登录使用六位控制码，初始为 <strong>123456</strong>。已改过码的设备沿用原码。</p>
 <p>要修改，在热点「玩偶舵机 → 手机遥控」输入新的六位数字，首位非 0，保存并重启。留空保留当前码。蓝牙 BLE 和网页二选一，蓝牙在系统配对框输入同一个码。配网热点独立可用。</p>
 <aside>默认码是公开的。局域网网页通过 HTTP 明文传输，只在可信网络使用，共用网络请先修改控制码。</aside></div>
-<figure><img src="assets/rgb1/default-code.png" alt="局域网网页为默认方式，六位控制码可留空保留"><figcaption>rgb1 测试版 · 首次设置</figcaption></figure></div>
+<figure><img src="assets/rgb1/default-code.png" alt="局域网网页为默认方式，六位控制码可留空保留"><figcaption>rgb1 最终版 · 首次设置</figcaption></figure></div>
 <h3 id="wheel-map">换成小车时，先重新分配接口</h3>
 <p>小车和前面的叶片作品使用不同的接法。先看<a class="parts-jump" href="#part-drive">舵机和车轮选购图</a>核对规格。断电拔下外设，空载进入「玩偶舵机」。勾选「小车模式 · 左右差速」，把每个驱动轮的通道设为「360° 连续旋转舵机」，在「小车用途」里选「左轮」或「右轮」。</p>
 <ul><li><strong>两驱</strong>　例如 CH1 左轮、CH2 右轮，CH3 可接灯带，CH4 可接按键。</li>
@@ -171,7 +171,9 @@ code{font-size:.94em}footer{text-align:center;color:#526672;font-size:14px}secti
 <p>空载保存并重启，确认模式后断电接线。架空车轮，逐路调好「停转脉宽」，低速试按「前进」并检查松手停车。某个车轮方向不对时，切换该路的「旋转反向」，保存后再试。</p>
 <div class="pair"><div><h3>两驱小车上的灯带</h3>
 <p>用上面的两驱接法，CH3 接灯带。进入驾驶页后先停车，切换到「外设控制」，找到 WS2812，选灯效、颜色和两段时间，点「点亮」。灯珠数沿用热点设置。</p>
-<p>使用 BLE 时，用支持 Web Bluetooth 的浏览器<a class="parts-jump" href="./remote-rgb1.html" target="_blank" rel="noopener noreferrer">打开 rgb1 蓝牙控制页</a>，点「选择蓝牙设备」。使用局域网网页时，直接访问主控屏幕上的 IP。</p>
+<p>小车默认车速为 50%，升级保留已保存的速度。在驾驶页调整滑块，停车后等到出现「已保存」再断开。</p>
+<p>Ubuntu 用户可在 Linux 工具包根目录运行 <code>./ONE-G-BLE</code>，断开手机后点「扫描设备」，选择主控并输入控制码，点「配对并连接」。</p>
+<p>使用 BLE 时，用支持 Web Bluetooth 的浏览器<a class="parts-jump" href="./remote.html" target="_blank" rel="noopener noreferrer">打开蓝牙控制页</a>，点「选择蓝牙设备」，选 ONE-G-xxxx，在系统弹窗输入六位控制码。如果能看到设备却连不上，请按<a class="parts-jump" href="./index.html#ble-help">蓝牙连接步骤</a>检查。使用局域网网页时，直接访问主控屏幕上的 IP。</p>
 <h3>试试语音</h3>
 <p>「让第三路灯带显示流动彩虹。」</p><p>「第三路改成蓝色呼吸灯，渐亮 1 秒，渐暗 3 秒。」</p>
 <p>「第三路亮 200 毫秒，灭 800 毫秒，橙色闪烁。」</p>
@@ -186,8 +188,8 @@ code{font-size:.94em}footer{text-align:center;color:#526672;font-size:14px}secti
 <p>计数不变时，按<a class="parts-jump" href="#levels">电平对照表</a>复查接线和有效电平。采样间隔约 20 毫秒，连续两次一致才确认，短脉冲可能漏掉。若提示没有收到主动上报，核对 H6 和两板版本。</p>
 <p>计数增加但没有动作时，确认已从「仅上报」改为所需动作，保存重启并退出配网热点。表情和唤醒请在待机时测试。USB 调试器的临时设置会随断电清除。</p>
 <h3>行驶途中出现红色提示</h3>
-<p>先架空车轮、低速测试。看到「网页等待超过 350 毫秒」或「指令已过期」，靠近路由器，检查 Wi-Fi 延迟。「扩展板未确认」先检查 H6、供电和扩展板版本。「会话已失效」重新登录，避免同时打开多个遥控页。</p>
+<p>先架空车轮、低速测试。「网页等待超过 350 毫秒」表示未及时收到有效确认。局域网驾驶时，已收到更新指令回执的情况下，旧指令的超时不会触发停车。除了 Wi-Fi 延迟，主控任务排队和等待 STC 回执也会影响响应。请记录应用标识和提示原文，对比热点试车与局域网驾驶的表现。「扩展板未确认」先检查 H6、供电和扩展板版本。「会话已失效」重新登录，避免同时打开多个遥控页。</p>
 <p>松手或出错会请求停车，恢复连接不会自动继续行驶。STC 收不到续发时，最后一条网页行驶指令约 400 毫秒后进入停转流程。「已确认停车」表示收到指令回复，不代表已测得轮速为零。停车未确认时先确保车辆停稳，保留提示原文。</p>
 </section>
-<footer>ONE-G · V2.1.4 / rgb1 测试版　｜　界面截自固件内置网页及调试器，使用模拟配置。请以实物读数为准。<br><a class="parts-jump back-link" href="#overview">返回教程目录 ↑</a></footer>
+<footer>ONE-G · V2.1.4 / rgb1 最终版　｜　界面截自固件内置网页及调试器，使用模拟配置。请以实物读数为准。<br><a class="parts-jump back-link" href="#overview">返回教程目录 ↑</a></footer>
 </main></body></html>

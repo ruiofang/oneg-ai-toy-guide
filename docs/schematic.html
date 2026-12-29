@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>主控原理图 · ONE-G AI Board V2.1</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; color: #1a2b22; background: #f7f8f2; font: 15px/1.5 "PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif; }
+    main { max-width: 1792px; margin: auto; padding: 16px clamp(10px,2vw,30px); }
+    header, .tools, nav, .zoom { display: flex; align-items: center; flex-wrap: wrap; gap: 7px; }
+    header, .tools { justify-content: space-between; }
+    h1 { margin: 0; font-size: clamp(19px,3.8vw,26px); line-height: 1.3; }
+    header small { color: #506457; font-size: 13px; }
+    a { color: #285a3e; font-weight: 600; text-underline-offset: 3px; }
+    button, nav a, .download { background: white; color: #20472e; border: 1px solid #c5d5c8; border-radius: 6px; padding: 7px 12px; font: inherit; text-decoration: none; cursor: pointer; min-height: 38px; }
+    .download, [aria-current="location"] { color: white; background: #1d452e; border-color: #1d452e; }
+    :focus-visible { outline: 3px solid #479e67; outline-offset: 2px; }
+    nav { padding: 15px 0; }
+    nav a { scroll-margin-top: 280px; }
+    .tools { border-top: 1px solid #d7dfd5; padding: 9px 0; }
+    button:disabled { cursor: default; color: #647469; background: #edf1eb; }
+    .zoom button { min-width: 41px; font-weight: 600; }
+    output { min-width: 55px; text-align: center; font-variant-numeric: tabular-nums; }
+    #view { background: #e7ece7; border: 1px solid #ccd7cd; border-radius: 7px; overflow: auto; height: max(340px,calc(100vh - 240px)); height: max(340px,calc(100dvh - 240px)); }
+    #sheet { min-height: 100%; min-width: 100%; width: max-content; display: grid; place-items: center; }
+    img { display: block; user-select: none; height: auto; }
+    p { margin: 8px 0 0; color: #4b6254; }
+    @media (max-width: 700px) {
+      main { padding-block: 10px; }
+      nav { gap: 5px; padding: 10px 0; }
+      nav a, .download, button { font-size: 14px; padding: 7px 9px; }
+      .zoom { gap: 5px; }
+      #view { height: max(300px,calc(100dvh - 307px)); }
+      p { font-size: 13px; }
+    }
+    @media print {
+      header, nav, .tools, p { display: none; }
+      #view { height: auto; overflow: visible; border: 0; }
+      #sheet, img { width: 100% !important; }
+    }
+  </style>
+</head>
+<body>
+<main>
+  <header>
+    <div><h1>ONE-G 主控原理图</h1><small>AI Board V2.1 · 2026-09-24 · 4698 × 3326</small></div>
+    <a class="download" href="./assets/hardware/oneg-v21-schematic.png" download="ONE-G-AI-Board-V2.1.png">下载 PNG 原图</a>
+  </header>
+  <nav aria-label="定位电路">
+    <a id="full" href="#full" data-box="0 0 1 1">全图</a>
+    <a id="chip" href="#chip" data-box=".013 .016 .346 .300">ESP32-S3</a>
+    <a id="usb" href="#usb" data-box=".369 .016 .244 .297">USB</a>
+    <a id="keys" href="#keys" data-box=".619 .016 .244 .297">按键</a>
+    <a id="power" href="#power" data-box=".016 .332 .343 .334">电源管理</a>
+    <a id="camera" href="#camera" data-box=".369 .332 .242 .334">摄像头</a>
+    <a id="rgb" href="#rgb" data-box=".621 .332 .244 .130">RGB 灯</a>
+    <a id="lcd" href="#lcd" data-box=".622 .472 .243 .194">LCD 接口</a>
+    <a id="audio" href="#audio" data-box=".016 .677 .595 .303">AEC 音频</a>
+    <a id="modem" href="#modem" data-box=".623 .677 .242 .144">4G 模块</a>
+  </nav>
+  <div class="tools">
+    <strong id="area" aria-live="polite">全图</strong>
+    <div class="zoom">
+      <button type="button" id="less" aria-label="缩小">−</button>
+      <output id="ratio" aria-label="当前缩放比例"></output>
+      <button type="button" id="more" aria-label="放大">＋</button>
+      <button type="button" id="actual">原始尺寸</button>
+    </div>
+  </div>
+  <div id="view" tabindex="0" role="region" aria-label="可拖动的主控电路图">
+    <div id="sheet"><img id="drawing" src="./assets/hardware/oneg-v21-schematic.png" width="4698" height="3326" draggable="false" alt="ONE-G AI Board V2.1 主控电路原图"></div>
+  </div>
+  <p>选择电路名称定位，点加减号缩放。拖动或用方向键移动，点「全图」还原。<a href="./assets/hardware/oneg-v21-schematic.png" target="_blank" rel="noopener">直接打开原图</a></p>
+</main>
+<script>
+  const $ = id => document.getElementById(id);
+  const view = $('view'), image = $('drawing'), areas = Array.from(document.querySelectorAll('[data-box]'));
+  const width = Number(image.getAttribute('width')), height = Number(image.getAttribute('height'));
+  if (location.protocol === 'file:') {
+    const original = document.querySelector('.download');
+    original.textContent = '打开本地 PNG 原图';
+    original.removeAttribute('download');
+    original.target = '_blank';
+    original.rel = 'noopener';
+  }
+  let scale = 1, selected = areas[0], drag;
+  function centre() {
+    return [(view.scrollLeft + view.clientWidth / 2) / view.scrollWidth,
+            (view.scrollTop + view.clientHeight / 2) / view.scrollHeight];
+  }
+  function zoom(value, [x,y] = centre()) {
+    const fit = Math.min(view.clientWidth / width, view.clientHeight / height);
+    scale = Math.max(fit, Math.min(value, 3));
+    image.style.width = Math.round(scale * width) + 'px';
+    view.scrollLeft = x * view.scrollWidth - view.clientWidth / 2;
+    view.scrollTop = y * view.scrollHeight - view.clientHeight / 2;
+    $('ratio').value = Math.round(scale * 100) + '%';
+    $('less').disabled = scale <= fit;
+    $('more').disabled = scale >= 3;
+  }
+  function locate() {
+    selected.removeAttribute('aria-current');
+    selected = areas.find(a => a.hash === location.hash) || areas[0];
+    selected.setAttribute('aria-current','location');
+    $('area').textContent = selected.textContent;
+    const [left, top, w, h] = selected.dataset.box.split(' ').map(Number);
+    const fit = Math.min(view.clientWidth / (width * w), view.clientHeight / (height * h));
+    zoom(fit * (selected.id === 'full' ? 1 : .97), [left + w/2, top + h/2]);
+  }
+  for (const link of areas) {
+    link.addEventListener('click', e => {
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      e.preventDefault();
+      if (link.hash !== location.hash) history.replaceState(null, '', link.hash);
+      locate();
+    });
+  }
+  $('less').onclick = () => zoom(scale / 1.5);
+  $('more').onclick = () => zoom(scale * 1.5);
+  $('actual').onclick = () => zoom(1);
+  view.addEventListener('pointerdown', e => {
+    if (e.pointerType !== 'mouse' || e.button !== 0 || e.target === view) return;
+    drag = {x:e.clientX + view.scrollLeft, y:e.clientY + view.scrollTop};
+    view.setPointerCapture(e.pointerId);
+    view.style.cursor = 'grabbing';
+  });
+  view.addEventListener('pointermove', e => {
+    if (!drag || !view.hasPointerCapture(e.pointerId)) return;
+    view.scrollLeft = drag.x - e.clientX;
+    view.scrollTop = drag.y - e.clientY;
+  });
+  view.addEventListener('lostpointercapture', () => { drag = null; view.style.cursor = 'grab'; });
+  view.style.cursor = 'grab';
+  window.addEventListener('hashchange', locate);
+  let lastWidth = view.clientWidth;
+  window.addEventListener('resize', () => {
+    // Keep the zoom and pan position when a mobile browser hides its toolbar.
+    if (view.clientWidth !== lastWidth || selected.id === 'full' && $('less').disabled) locate();
+    lastWidth = view.clientWidth;
+  });
+  locate();
+</script>
+</body>
+</html>

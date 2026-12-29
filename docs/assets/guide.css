@@ -269,12 +269,13 @@ footer nav { display: flex; flex-wrap: wrap; gap: 8px 17px; font-size: .88rem; }
 .phone-shots figcaption { text-align: center; margin-top: 6px; }
 .voice-lines { display: flex; flex-wrap: wrap; gap: 8px; margin-block: 15px 19px; }
 .voice-lines span { padding: 8px 14px; color: var(--green); font-size: .93rem; font-weight: 640; background: #e7f1e4; border-radius: 12px 12px 12px 2px; }
-.effect-list { align-items: stretch; }
+.effect-list { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: stretch; }
 .effect-list > div { padding: 15px; background: white; border: 1px solid var(--line); border-radius: 7px; }
 .effect-list p { color: var(--muted); font-size: .91rem; margin-top: 6px; }
 .sample { display: block; margin-bottom: 10px; height: 8px; border-radius: 4px; }
 .sample-solid { background: #fa6936; }
 .sample-rainbow { background: linear-gradient(90deg,#f2415d,#f8a832,#f5df44,#2acc8c,#2fc8fe,#6a56ee,#dc38ce); }
+.sample-blink { background: repeating-linear-gradient(90deg,#fa9936 0 13px,#fff3e7 13px 26px); }
 .sample-breath { background: linear-gradient(90deg,#ebf5ff,#339cfe,#1457cd,#339cfe,#ebf5ff); }
 @media (min-width: 741px) {
   .sidebar { max-height: calc(100vh - 118px); max-height: calc(100dvh - 118px); overflow-y: auto; scrollbar-width: thin; }
