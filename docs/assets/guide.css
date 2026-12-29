@@ -240,8 +240,9 @@ footer nav { display: flex; flex-wrap: wrap; gap: 8px 17px; font-size: .88rem; }
 .version-table code, .ble-table code { white-space: nowrap; }
 .version-table, .ble-table { min-width: 410px; }
 #firmware-history h4 { margin: 23px 0 9px; }
-#firmware-history .steps, #stc-upgrade + p + .steps { margin-top: 14px; }
-#firmware-history .steps { padding-left: 0; }
+#firmware-history .steps { margin-top: 14px; padding-left: 0; }
+#stc-linux .copy-block pre { padding-inline: 10px; }
+#stc-linux .split + p, #stc-linux .split p + p { margin-top: .65rem; }
 .chapter :where(h3, h4, details, .notice):target { scroll-margin-top: 10px; }
 
 .wide-shot { max-width: 844px; margin: 20px auto; }

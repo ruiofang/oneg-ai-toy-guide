@@ -9,15 +9,20 @@
 | 用途 | 文件 | 操作 |
 | --- | --- | --- |
 | Windows 10 / 11 x64 | [完整刷机包](docs/assets/downloads/ONE-G-USB-Batch-Windows-v2.1.4-20261228.zip) | 完整解压，双击 ONE-G-USB-Batch.exe |
-| Linux | [完整刷机包](docs/assets/downloads/ONE-G-USB-Batch-Linux-v2.1.4-20261228.zip) | 在解压目录运行 `bash start.sh`，安装依赖见包内说明 |
+| Linux | [完整刷机包](docs/assets/downloads/ONE-G-USB-Batch-Linux-v2.1.4-20261229.zip) | 在解压目录运行 `bash start.sh`，安装依赖见包内说明 |
 | 已有 2.1.3 / 2.1.4 同布局和资源 | [应用 BIN](docs/assets/downloads/oneg-v2.1.4-app-20261228-car-ip.bin) | 通过配网热点做应用 OTA，保留表情与设置 |
-| STC32G12K128 扩展板 | [升级与调试工具](docs/assets/downloads/ONE-G-STC-Tools-20261228-car3.zip) | 独立升级 20261228-car3，附 Windows 工具、HEX、Linux 脚本和协议 |
+| Linux x86_64 只升级扩展板 | [单文件升级器](docs/assets/downloads/ONE-G-STC-Upgrade-Linux-x86_64-20261229-car3.tar.gz) | 解压后运行 `./ONE-G-STC-Upgrade`，无需安装 Python |
+| STC32G12K128 扩展板 | [升级与调试工具](docs/assets/downloads/ONE-G-STC-Tools-20261229-car3.zip) | 含 Windows 和 Linux 升级器、USB 调试工具、HEX 和协议 |
 | 已有独立烧录工具 | [USB 完整固件](docs/assets/downloads/ONE-G-V2.1.4-USB-20261228-car-ip.zip) | 解压后使用 `build` 目录 |
 | 自定义表情 | [轻量 USB 工具 v1.2.1](docs/assets/downloads/ONE-G-GIF-USB-v1.2.1-2026-12-28.zip) | 运行 `eye_gif_usb.py`，用终端提示的本机地址写入 |
 
 两个系统刷机包默认选好完整固件，选中目标主控后点「烧录所选」。空白板或从 2.1.2 原出厂版首次升级请使用完整包。完整烧录会写入配套资源，先备份自定义表情。两包的 STC 子目录均带扩展板升级程序，主控和扩展板分开刷。
 
-[固件操作](https://ruiofang.github.io/oneg-ai-toy-guide/#flash) · [构建核对](https://ruiofang.github.io/oneg-ai-toy-guide/#running-id) · [SHA-256 清单](docs/assets/downloads/SHA256SUMS-20261228.txt)
+2026-12-29 更新了 [Linux 扩展板升级工具和操作说明](https://ruiofang.github.io/oneg-ai-toy-guide/#stc-upgrade)，主控固件和 STC 固件保持不变。Linux x86_64 升级器内置 `20261228-car3`、HID 和串口库，在 Ubuntu 22.04 测试。解压后若缺少执行权限，先运行 `chmod +x ONE-G-STC-Upgrade`。用 `./ONE-G-STC-Upgrade --check` 离线自检，用「读取设备」核对运行版本。按[扩展板 USB 连接实拍图](docs/assets/v214/stc-usb-cdc.jpg)只接数据线，选择 CDC 串口，核对设备后点「开始升级」，正常无需按 SW1。旧程序回复 `unknown_command` 表示不支持查版本，仍可先尝试 CDC 升级。
+
+选择运行 Python 脚本时需要自行安装依赖。在 Conda 或虚拟环境执行 `python3 -m pip install hidapi pyserial`。Ubuntu 的 `python3-hid` 和 `python3-serial` 通过 apt 安装，供 `/usr/bin/python3` 使用。
+
+[固件操作](https://ruiofang.github.io/oneg-ai-toy-guide/#flash) · [构建核对](https://ruiofang.github.io/oneg-ai-toy-guide/#running-id) · [SHA-256 清单](docs/assets/downloads/SHA256SUMS-20261229.txt)
 
 主控运行版本为 `2.1.4`，运行标识 `b41438cc`。OTA 上传完成后等待设备校验，点「重启应用更新」，首次启动联网后重新进入配网热点。在[状态页](http://192.168.4.1/firmware/status)的 `running.elf_sha256` 核对前八位。
 
@@ -62,11 +67,13 @@ V2.1.4 对应 [ONE-G 固件 2.1.4 分支](https://github.com/ruiofang/oneg-xiaoz
 发布文件使用带版本和日期的文件名，历史链接指向原包。校验清单记录文件 SHA-256，运行标识取自应用描述中的 ELF SHA-256。可在仓库根目录检查本次交付。
 
 ```sh
-(cd docs/assets/downloads && sha256sum -c SHA256SUMS-20261228.txt)
+(cd docs/assets/downloads && sha256sum -c SHA256SUMS-20261229.txt)
 ```
 
 <details>
-<summary>历史下载与文件校验值 · 2.1.3 最终版、2.1.2、旧表情工具</summary>
+<summary>历史下载与文件校验值 · 旧版工具、2.1.3 最终版、2.1.2</summary>
+
+2026-12-28 初版 [Linux V2.1.4 刷机包](docs/assets/downloads/ONE-G-USB-Batch-Linux-v2.1.4-20261228.zip)、[STC 工具包](docs/assets/downloads/ONE-G-STC-Tools-20261228-car3.zip) 和 [原校验清单](docs/assets/downloads/SHA256SUMS-20261228.txt)。
 
 2.1.3 保留 2026-12-15 配网热点修复版，运行标识 `f840fcbd`。提供 [完整包](docs/assets/downloads/ONE-G-V2.1.3-4G-USB-20261215-wifi-fix.zip) 与 [应用 BIN](docs/assets/downloads/oneg-v2.1.3-4g-app-20261215-wifi-fix.bin)。2.1.2 原出厂版运行标识为 `26ad95b2`。[查看还原步骤](https://ruiofang.github.io/oneg-ai-toy-guide/#firmware-rollback)
 
