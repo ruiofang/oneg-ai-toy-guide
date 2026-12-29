@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>灯带调速、传感器联动与配件选购 · ONE-G V2.1.4 rgb1 测试版</title>
+<meta name="description" content="ONE-G V2.1.4 rgb1 图解教程。升级两块板，设置彩虹、呼吸和闪烁灯，连接触摸按键或光敏模块，带动舵机展开叶片。">
+<link rel="stylesheet" href="./assets/parts/parts.css">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f8f7;color:#173149;font:16px/1.75 system-ui,"Microsoft Yahei",sans-serif;overflow-wrap:anywhere}
+main{width:min(980px,93%);margin:auto;padding:32px 0}header,section{padding:clamp(16px,3.5vw,36px);border-radius:18px;background:white;margin-bottom:18px;border:1px solid #dce5e3}
+header{background:#10364a;color:white}header strong{color:#91edcc;letter-spacing:.06em}h1{font-size:clamp(26px,4.5vw,42px);line-height:1.3;margin:12px 0}h2{line-height:1.45;margin:0 0 16px;font-size:23px}h3{font-size:17px;color:#056650;margin:18px 0 4px}p,figure,ol,ul{margin:8px 0}ol,ul{padding-left:1.4em}li{margin:.4em 0}nav{display:flex;gap:8px;flex-wrap:wrap;margin-top:20px}nav a{color:#143e4e;background:#dcf8ed;text-decoration:none;padding:7px 14px;border-radius:9px;font-weight:650}
+.pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(245px,39%);gap:26px;align-items:start}
+h1,h2{text-wrap:balance}.unit{white-space:nowrap}
+.examples{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin:12px 0}
+.examples h3{margin:0}.examples p{margin:4px 0 14px}.examples img{border:1px solid #e3e9e7}
+.examples figure{min-width:0}.examples strong{color:#006650}
+.formula{padding:12px 16px;background:#e6f7f1;border-radius:10px}
+.levels{border-collapse:collapse;width:100%;margin:16px 0;text-align:left;font-variant-numeric:tabular-nums}
+.levels th,.levels td{padding:10px 12px;border-bottom:1px solid #dce5e3;vertical-align:middle}
+.levels th{background:#e6f7f1;color:#14594e;line-height:1.5}
+.levels :is(th,td):nth-child(-n+2){width:24%;text-align:center}
+.levels td:nth-child(-n+2){font-weight:700}
+.back-link{display:inline-block;margin-top:12px}
+@media(max-width:530px){.levels{font-size:14px}.levels th,.levels td{padding:8px 5px}.levels :is(th,td):nth-child(-n+2){width:25%}}
+details{margin-top:16px}summary{color:#056650;cursor:pointer;font-weight:700}details img{max-width:100%}
+@media(max-width:850px){.examples{grid-template-columns:1fr;gap:6px}.examples figure{padding-top:12px;border-top:1px solid #dce5e3}}
+img{display:block;width:100%;max-width:340px;height:auto;margin:auto;border-radius:8px}
+figcaption{font-size:14px;color:#526672;text-align:center;margin-top:8px}aside{background:#fff5df;color:#6b4214;padding:12px 16px;border-radius:10px;margin-top:16px}
+.ports{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;max-width:340px;margin:auto auto 6px;text-align:center;font-size:14px}
+.ports b{color:#075e50;background:#e0f6ec;border-radius:5px;padding:6px 0}
+code{font-size:.94em}footer{text-align:center;color:#526672;font-size:14px}section{scroll-margin-top:12px}
+@media(max-width:720px){.pair{grid-template-columns:1fr;gap:12px}main{padding:12px 0}}
+@media print{nav{display:none}section,figure{break-inside:avoid}}
+</style>
+</head>
+<body>
+<main>
+<header id="overview">
+<strong>ONE-G　V2.1.4 · rgb1 测试版</strong>
+<h1>给灯带调节奏，让叶片随光展开</h1>
+<p>用四个接口完成一个作品。CH1 接灯带，CH2 读光，CH3 感应触摸，CH4 控制叶片。每路用途可以自己选，也可以只接灯带。</p>
+<nav aria-label="教程目录"><a href="#start">升级接线</a><a href="#parts-reference">配件选购</a><a href="#rgb">灯带与时间</a><a href="#levels">电平对照</a><a href="#light">光敏叶片</a><a href="#touch">触摸互动</a><a href="#remote">手机遥控</a><a href="#check">排查</a></nav>
+</header>
+<section id="start">
+<h2>01　确认固件与接头方向</h2>
+<p class="kit-links"><a class="parts-jump" href="./index.html#rgb1-tools">下载 Windows 或 Linux 工具包</a> · <a class="parts-jump" href="./index.html#running-id">查看两板版本对照</a></p>
+<p class="formula">本教程使用主控 <strong>V2.1.4 · 1b8f2d9a</strong> 和扩展板 <strong>20261229-rgb1</strong>。主控标识为 <code>b41438cc</code>、扩展板为 car3 的组合支持手动读取电平，无法按以下步骤设置主动联动和灯效时间。</p>
+<div class="pair"><div>
+<ol>
+<li>先完整解压。两板断电，断开 H6 与所有外设。只接扩展板 USB-C，在 <code>STC</code> 目录打开 <code>ONE-G-STC-Upgrade.exe</code>（Windows）或运行 <code>./ONE-G-STC-Upgrade</code>（Linux）。选 CDC 串口，点「开始升级」。<strong>正常不用按 SW1</strong>。重启后点「读取设备」确认 <code>20261229-rgb1</code>。</li>
+<li>单独更新主控。已有同布局和配套资源的 2.1.3 或 2.1.4 设备，可在热点「固件升级」上传 <code>ESP32/build/xiaozhi.bin</code>，校验并重启。空白板或从原出厂 2.1.2 升级，请先备份自制表情，再进 <code>ESP32</code> 目录，双击 <code>ONE-G-USB-Batch.exe</code> 或运行 <code>bash start.sh</code> 完整烧录。联网后重新进入热点，打开「固件升级」，核对「当前运行版本」旁的应用标识为 <strong>1b8f2d9a</strong>。</li>
+<li>「硬件设置 → UART1 扩展模块」须选「舵机扩展板（Wi-Fi 联网）」。不要同时接 4G 模组。断电接回 H6，外设暂时不接。按住 BOOT 约 5 秒看到配网提示即松手。连接 <code>xiaozhi-xxxx</code> 热点，打开 <code>http://192.168.4.1/</code>，进入「玩偶舵机」。</li>
+<li>按下图设置并「保存并重启」。重进热点点「检测扩展板」，确认各路模式和主动上报支持。<strong>再断电接入外设。</strong>配网期间可以读取电平，退出热点、正常启动后才执行联动。</li>
+</ol></div>
+<figure><div class="ports"><b>CH4<br>P23</b><b>CH3<br>P22</b><b>CH2<br>P21</b><b>CH1<br>P20</b></div>
+<img src="assets/v214/stc-usb-cdc.jpg" alt="扩展板正面，USB-C 和 P32 按键朝下，上方为四个外设接头">
+<figcaption>USB-C 朝下，左起 CH4、CH3、CH2、CH1。请按板上丝印核对信号脚、供电和 GND。</figcaption></figure></div>
+<aside><strong>先确认输出类型。</strong>信号脚有 10 kΩ 上拉到 5 V，扩展板复位后会先按舵机模式初始化。推荐无源开关或能承受 5 V 上拉的开漏／开集输出。推挽、仅支持 3.3 V 或规格不明的模块，先通过适配的隔离或开漏转换电路接入，避免上电时输出冲突。按模块额定电压供电，非隔离接法须共地。不要把电源直接接信号脚。</aside>
+</section>
+<section id="parts-reference" aria-labelledby="parts-title">
+<h2 id="parts-title">传感器与小车选购</h2>
+<p>叶片用普通定位舵机，车轮用连续旋转舵机。为触摸或光敏模块选型时，先确认数字输出能承受扩展板的 5 V 上拉，再按<a class="parts-jump" href="#start">接线要求</a>核对输出类型。</p>
+<div class="parts-grid">
+  <article class="part" id="part-touch">
+    <span class="part-picture"><img src="./assets/parts/touch-light-wheels.webp" width="2172" height="724" loading="lazy" alt="圆形触摸开关外观示意，带四根电源和负载线"></span>
+    <p class="part-kind">负载开关 · 禁止直连 IO</p>
+    <h3>四线触摸开关模块白灯</h3>
+    <p>这款开关用两根线接电源，另两根线给负载供电。<strong>输出正、负极都不能接 P20～P23。</strong>此款仅供辨认。</p>
+    <p>想让玩具摸一下就回应，可用无源按键，或选兼容 5 V 上拉、松手即复位的开漏或开集触摸模块。</p>
+    <div class="part-links">
+      <a href="#touch">触摸设置</a>
+      <a href="https://item.taobao.com/item.htm?id=883999709885&amp;skuId=5891881903899" target="_blank" rel="noopener noreferrer">淘宝看开关<span aria-hidden="true">↗</span></a>
+    </div>
+  </article>
+  <article class="part" id="part-light">
+    <span class="part-picture"><img src="./assets/parts/touch-light-wheels.webp" width="2172" height="724" loading="lazy" alt="四针光敏电阻模块外观示意，板上有蓝色调节旋钮"></span>
+    <p class="part-kind">光敏输入 · 读取 DO</p>
+    <h3>光敏电阻模块 4针</h3>
+    <p>选四针款，认准 <strong>DO 数字输出</strong>，AO 留空。接线前先核对 DO 是否为兼容 5 V 上拉的开漏或开集输出。</p>
+    <p>用旋钮调节明暗阈值，照亮、遮住各读一次。可联动普通定位舵机，见光展开到 45°，遮光回到 0°。</p>
+    <div class="part-links">
+      <a href="#light">叶片联动</a>
+      <a href="https://detail.tmall.com/item.htm?id=610352458403&amp;skuId=4288777332962" target="_blank" rel="noopener noreferrer">天猫看光敏模块<span aria-hidden="true">↗</span></a>
+    </div>
+  </article>
+  <article class="part" id="part-drive">
+    <span class="part-picture"><img src="./assets/parts/touch-light-wheels.webp" width="2172" height="724" loading="lazy" alt="蓝色微型舵机和一只黑色车轮的外观示意"></span>
+    <p class="part-kind">小车驱动 · 控制转速和方向</p>
+    <h3>360度舵机+车轮</h3>
+    <p>图例是 SG90 型 9 g 舵机配车轮。确认选择<strong>连续旋转</strong>款，避开单独车轮和 180° 定位款。</p>
+    <p>两驱备 2 套，四驱备 4 套，每轮占一路。先架空车轮，校准停转点，再低速检查左右轮方向。</p>
+    <div class="part-links">
+      <a href="#wheel-map">分配车轮</a>
+      <a href="https://detail.tmall.com/item.htm?id=1100980428498&amp;skuId=6321780098064" target="_blank" rel="noopener noreferrer">天猫看舵机套装<span aria-hidden="true">↗</span></a>
+    </div>
+  </article>
+</div>
+<p class="parts-note">配图为外观示意，请按实物丝印和模块说明接线。商品链接需联网打开，购买前请核对规格。以上配件尚未逐款实测。</p>
+</section>
+<section id="rgb">
+<h2>02　设置彩虹、呼吸和闪烁</h2>
+<p>在热点「玩偶舵机」展开目标通道，接口模式选「WS2812 灯带」。填实际灯珠数，每路 <span class="unit">1～60 颗</span>。<strong>新配置默认流动彩虹、亮度 30%、60 颗。</strong>升级会沿用已有灯光设置，包括亮度 0 的关灯设置。四路接口出厂仍是定位舵机。</p>
+<aside>以 CH1 为例，先空载保存并重启，确认模式后再断电接线。第一颗灯的 DIN 接 P20，灯带单独用容量足够的稳压 5 V 电源，电源负极、灯带 GND 和扩展板 GND 共地。该路板上 +5 V 留空。首次接线可以先保存低亮度试灯。</aside>
+<h3>直接填毫秒</h3>
+<p>选择「呼吸灯」或「闪烁灯」，设置颜色和最高亮度。在两个时间框里分别填整数。1 秒等于 1000 毫秒，每段可填 <span class="unit">100～30000 ms</span>，两段合计至少 <span class="unit">500 ms</span>。呼吸默认渐亮、渐暗各 1000 ms，闪烁默认亮、灭各 500 ms。两组时间分别保存，互不影响。</p>
+<p class="formula"><strong>一轮时长 = 两段时间相加</strong><br>网页自动显示每轮的毫秒数和频率。想让效果慢一倍，把两段时间都乘以 2。想短亮长灭，只延长灭灯时间。</p>
+<div class="examples">
+<figure><h3>流动彩虹</h3><p>多种颜色沿灯带移动，自动配色。单颗灯会循环变色。</p>
+<img src="assets/rgb1/rgb-rainbow.png" alt="CH1 流动彩虹，60 颗，最高亮度 30%"><figcaption>新灯带的默认设置</figcaption></figure>
+<figure><h3>呼吸灯</h3><p>渐亮 <strong>650 ms</strong>，渐暗 <strong>1350 ms</strong>。先快亮再慢慢暗下去。</p>
+<img src="assets/rgb1/rgb-breathe.png" alt="呼吸灯渐亮 650 毫秒，渐暗 1350 毫秒"><figcaption>每轮 2 秒，0.5 Hz</figcaption></figure>
+<figure><h3>闪烁灯</h3><p>亮灯 <strong>200 ms</strong>，灭灯 <strong>800 ms</strong>。每秒短闪一次。</p>
+<img src="assets/rgb1/rgb-blink.png" alt="闪烁灯亮 200 毫秒，灭 800 毫秒"><figcaption>每轮 1 秒，1 Hz</figcaption></figure>
+</div>
+<h3>先试灯，再决定开机效果</h3>
+<p>已保存为灯带的通道可点「试灯」，再用「读取灯光」核对两段时间。网页色条只作示意。灯带由 STC 本地播放，关闭网页后仍会继续。闪烁约每 20 ms 判断一次，呼吸约每 40 ms 刷新一帧，实际切换时刻会有少量偏差。</p>
+<p><strong>点「保存并重启」才会改变开机设置。</strong>「试灯」「关灯」、手机遥控和语音都只改当前输出。要让灯带下次上电不亮，将最高亮度改为 0 再保存。想让灯一直亮，选「单色常亮」，无需填时间。</p>
+<details><summary>在电脑上用 USB 单独测试灯带</summary>
+<p>先断电，断开主控 H6。STC 接电脑后打开包内 STC 目录下的调试器，Windows 运行 <code>ONE-G-STC-Debug.exe</code>，Linux x86_64 运行 <code>./ONE-G-STC-Debug</code>。点「连接」，在「接口与 IO 测试」将目标通道设为灯带并应用，再到「WS2812 灯光」选择效果。点「试灯」后工具会再次读取，核对时间与亮度。调试器设置断电后失效。请勿同时打开升级器和调试器。</p>
+<figure><img src="assets/rgb1/debug.png" alt="USB 调试器选择 CH1 闪烁灯，独立回读 200 和 800 毫秒"><figcaption>调试器界面示例，串口及回复为模拟数据</figcaption></figure></details>
+</section>
+<section id="levels" aria-labelledby="level-title">
+<h2 id="level-title">看两次读数，选对有效电平</h2>
+<p>在配网热点的「玩偶舵机」中先把目标口设为「IO 输入」，触发动作选「仅上报」。空载保存并重启，核对模式后断电接好传感器。再回到热点，保持每种状态，分别点一次「读取电平」。</p>
+<table class="levels" aria-labelledby="level-title">
+<thead><tr><th scope="col">松开<br>或遮光</th><th scope="col">触摸<br>或照亮</th><th scope="col">有效电平怎么选</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>0</td><td>选<strong>低电平 (0)</strong>。无源常开按键接地时通常是这一行。</td></tr>
+<tr><td>0</td><td>1</td><td>选<strong>高电平 (1)</strong>。下方的触摸示例用这一行。</td></tr>
+<tr><td>0 或 1</td><td>与前一次相同</td><td>先检查信号脚、共地和输出类型。光敏模块还可调节阈值，直到明暗读数不同。</td></tr>
+</tbody></table>
+<p>表中假设触摸或有光时执行动作。若想天黑后展开叶片，就按遮光时的读数选有效电平。设置动作后点「保存并重启」，<strong>退出配网热点后再试联动。</strong></p>
+<p><a class="parts-jump" href="#light">光敏叶片设置</a>　<a class="parts-jump" href="#touch">触摸按键设置</a></p>
+</section>
+<section id="light">
+<h2>03　有光展开，遮光收回</h2>
+<div class="pair"><div>
+<h3>CH2 读光，CH4 带动叶片</h3>
+<p>CH4 设为「普通定位舵机」，先卸下连杆，小角度试转，设好机械限位。叶片需要持续出力时选「保持使能」。CH2 设为「IO 输入」，空载保存并重启，确认模式后再断电接线。</p>
+<p>以<a class="parts-jump" href="#part-light">四针光敏电阻模块</a>为例，确认 DO 为兼容 5 V 上拉的开漏或开集输出后，DO 接 P21，GND 接 GND，VCC 按模块额定电压供电，AO 留空。这里读取的是亮暗两种状态。</p>
+<h3>先测出哪种电平代表有光</h3>
+<p>照亮和遮住传感器各点一次「读取电平」，对照<a class="parts-jump" href="#levels">有效电平表</a>。图中有光读到 0，因此选「低电平」。若有光读到 1，改选「高电平」。</p>
+<h3>选择「持续电平 / 光敏」和「舵机联动」</h3>
+<p>目标选 CH4。图例有光转到 45°，遮光回到 0°。两个角度都要在舵机限位内。保存后正常启动，首次稳定电平就会决定叶片位置。不要把车轮、灯带或另一路输入选为联动目标。每路目标只分配给一个输入。</p>
+</div><figure><img src="assets/rgb1/input2.png" alt="CH2 持续电平低有效，联动 CH4，触发 45 度，恢复 0 度"><figcaption>光敏开关示例 · 有光时 DO 为低</figcaption></figure></div>
+</section>
+<section id="touch">
+<h2>04　摸一下，只响应一次</h2>
+<div class="pair"><div>
+<p>CH3 选「IO 输入 → 按键 / 触摸」。用无源常开按键时，按键两端分别接 P22 和 GND，选低电平有效。</p>
+<p>用电容触摸模块时，选点动模式，关闭自锁。先核对<a class="parts-jump" href="#part-touch">触摸开关的输出类型</a>。只把兼容 5 V 上拉的开漏或开集数字信号接到 P22，模块与扩展板共地。带「输出＋／−」的负载开关不能直接接入。</p>
+<p>分别读取松开和触摸时的电平，按<a class="parts-jump" href="#levels">有效电平表</a>选择。图中触摸时读到 1，选「高电平 (1)」和「表情 · 爱心」。使用接地按键时应选「低电平 (0)」。</p>
+<ul><li><strong>表情</strong>　待机时显示开心、爱心或惊讶，约 2 秒后恢复。屏幕资源需包含对应表情。</li>
+<li><strong>唤醒小智</strong>　设备联网并待机时进入聆听。正在对话时不会反复切换。</li>
+<li><strong>舵机联动</strong>　选择空闲定位舵机。如果四路已按图分配，先腾出一个通道。触发后按该舵机的停留时间自动回到恢复角度，不必一直按住。</li>
+<li><strong>仅上报</strong>　先用此项确认信号，不驱动外设。</li></ul>
+<p>一次抚摸指信号从无效变为有效。持续按住不会连发，松开后可再次触发。上电已经按住时先松开再试。单路开关无法判断抚摸方向或力度。</p></div>
+<figure><img src="assets/rgb1/input3.png" alt="CH3 按键触摸，高电平有效，动作是爱心表情"><figcaption>触摸示例 · 经过接口转换后高电平有效</figcaption></figure></div>
+</section>
+<section id="remote"><h2>05　接入局域网或蓝牙</h2>
+<div class="pair"><div>
+<p>默认使用局域网网页。主控正常连接 Wi-Fi 后，手机接入同一局域网，在浏览器输入屏幕上的地址，例如 <code>http://192.168.1.88/</code>。请替换成实际 IP。登录使用六位控制码，初始为 <strong>123456</strong>。已改过码的设备沿用原码。</p>
+<p>要修改，在热点「玩偶舵机 → 手机遥控」输入新的六位数字，首位非 0，保存并重启。留空保留当前码。蓝牙 BLE 和网页二选一，蓝牙在系统配对框输入同一个码。配网热点独立可用。</p>
+<aside>默认码是公开的。局域网网页通过 HTTP 明文传输，只在可信网络使用，共用网络请先修改控制码。</aside></div>
+<figure><img src="assets/rgb1/default-code.png" alt="局域网网页为默认方式，六位控制码可留空保留"><figcaption>rgb1 测试版 · 首次设置</figcaption></figure></div>
+<h3 id="wheel-map">换成小车时，先重新分配接口</h3>
+<p>小车和前面的叶片作品使用不同的接法。先看<a class="parts-jump" href="#part-drive">舵机和车轮选购图</a>核对规格。断电拔下外设，空载进入「玩偶舵机」。勾选「小车模式 · 左右差速」，把每个驱动轮的通道设为「360° 连续旋转舵机」，在「小车用途」里选「左轮」或「右轮」。</p>
+<ul><li><strong>两驱</strong>　例如 CH1 左轮、CH2 右轮，CH3 可接灯带，CH4 可接按键。</li>
+<li><strong>四驱</strong>　例如 CH1、CH3 为左轮，CH2、CH4 为右轮。四路都给车轮，没有空余灯带或按键接口。</li></ul>
+<p>空载保存并重启，确认模式后断电接线。架空车轮，逐路调好「停转脉宽」，低速试按「前进」并检查松手停车。某个车轮方向不对时，切换该路的「旋转反向」，保存后再试。</p>
+<div class="pair"><div><h3>两驱小车上的灯带</h3>
+<p>用上面的两驱接法，CH3 接灯带。进入驾驶页后先停车，切换到「外设控制」，找到 WS2812，选灯效、颜色和两段时间，点「点亮」。灯珠数沿用热点设置。</p>
+<p>使用 BLE 时，用支持 Web Bluetooth 的浏览器<a class="parts-jump" href="./remote-rgb1.html" target="_blank" rel="noopener noreferrer">打开 rgb1 蓝牙控制页</a>，点「选择蓝牙设备」。使用局域网网页时，直接访问主控屏幕上的 IP。</p>
+<h3>试试语音</h3>
+<p>「让第三路灯带显示流动彩虹。」</p><p>「第三路改成蓝色呼吸灯，渐亮 1 秒，渐暗 3 秒。」</p>
+<p>「第三路亮 200 毫秒，灭 800 毫秒，橙色闪烁。」</p>
+</div><figure><img src="assets/rgb1/rgb-remote.png" alt="手机外设控制页，CH3 闪烁灯 30%，亮灯 200 毫秒，灭灯 800 毫秒"><figcaption>两轮小车的外设控制示例</figcaption></figure></div></section>
+<section id="check"><h2>06　实测顺序和故障定位</h2>
+<h3>显示了 IP，手机仍打不开网页</h3>
+<p>先确认已在「手机遥控」选择局域网网页并保存重启。配网期间或选用 BLE 时，局域网遥控关闭。等主控重新联网后，让手机离开设备热点，连回同一局域网。用 <code>http://</code> 和当前 IP 打开，检查访客网络是否隔离设备。若错过屏幕提示，可在网页遥控运行时问小智「手机遥控地址是什么」。</p>
+<h3>看不到时间框，或灯带没有变化</h3>
+<p>先核对主控应用标识，刷新网页，再点「检测扩展板」确认是 rgb1。只有呼吸灯和闪烁灯显示时间框。两段都填好再点「试灯」或「点亮」。回读正确时再检查实际灯数、亮度、选色是否为黑色、DIN 方向和共地。回读只能核对设定值。</p>
+<h3>读数会变，动作没发生</h3>
+<p>在热点点「检测扩展板」，确认提示「支持输入主动上报」。点「读取电平」，记下「本次启动触发」次数。松开后按一次再松开，重新读取，正常应增加一次。持续按住不连发，重启后重新计数。</p>
+<p>计数不变时，按<a class="parts-jump" href="#levels">电平对照表</a>复查接线和有效电平。采样间隔约 20 毫秒，连续两次一致才确认，短脉冲可能漏掉。若提示没有收到主动上报，核对 H6 和两板版本。</p>
+<p>计数增加但没有动作时，确认已从「仅上报」改为所需动作，保存重启并退出配网热点。表情和唤醒请在待机时测试。USB 调试器的临时设置会随断电清除。</p>
+<h3>行驶途中出现红色提示</h3>
+<p>先架空车轮、低速测试。看到「网页等待超过 350 毫秒」或「指令已过期」，靠近路由器，检查 Wi-Fi 延迟。「扩展板未确认」先检查 H6、供电和扩展板版本。「会话已失效」重新登录，避免同时打开多个遥控页。</p>
+<p>松手或出错会请求停车，恢复连接不会自动继续行驶。STC 收不到续发时，最后一条网页行驶指令约 400 毫秒后进入停转流程。「已确认停车」表示收到指令回复，不代表已测得轮速为零。停车未确认时先确保车辆停稳，保留提示原文。</p>
+</section>
+<footer>ONE-G · V2.1.4 / rgb1 测试版　｜　界面截自固件内置网页及调试器，使用模拟配置。请以实物读数为准。<br><a class="parts-jump back-link" href="#overview">返回教程目录 ↑</a></footer>
+</main></body></html>

@@ -4,7 +4,26 @@
 
 适用于 ONE-G S3CAM 4G V2.1 主控（ESP32-S3，16 MB Flash）。从实物接线、首次配网和绑定小智开始，也可直接查阅小车、灯带、按键和表情制作。
 
-## V2.1.4 · 2026-12-28
+## V2.1.4 · rgb1 测试版 · 2026-12-29
+
+[下载工具包](https://ruiofang.github.io/oneg-ai-toy-guide/#rgb1-tools) · [两板升级图解](https://ruiofang.github.io/oneg-ai-toy-guide/sensors.html#start) · [核对运行标识](https://ruiofang.github.io/oneg-ai-toy-guide/#running-id) · [rgb1 蓝牙控制页](https://ruiofang.github.io/oneg-ai-toy-guide/remote-rgb1.html)
+
+主控 `1b8f2d9a` 配套 STC `20261229-rgb1`。两块板分开升级，主控仍显示 V2.1.4。按电脑系统选一个包，解压后打开「先读我.txt」和 `sensors.html`。程序已做离线校验，实机请按包内「实测清单.md」核对。
+
+| 下载 | 主控 | STC 扩展板 |
+| --- | --- | --- |
+| [Windows 10 / 11 x64 · 71.61 MiB](docs/assets/downloads/ONE-G-V2.1.4-rgb1-Windows-x64-20261229.zip) | 双击 `ESP32/ONE-G-USB-Batch.exe` | 在 `STC` 目录打开 `ONE-G-STC-Upgrade.exe` 或 `ONE-G-STC-Debug.exe` |
+| [Linux x86_64 · 64.22 MiB](docs/assets/downloads/ONE-G-V2.1.4-rgb1-Linux-x86_64-20261229.tar.gz) | 在 `ESP32` 下安装 Python 依赖，运行 `bash start.sh` | 在 `STC` 目录执行 `./ONE-G-STC-Upgrade` 或 `./ONE-G-STC-Debug`，无需另装 Python |
+| [rgb1 主控应用 OTA · 3.14 MiB](docs/assets/downloads/oneg-v2.1.4-app-20261229-rgb1.bin) | 已有同布局和资源的 2.1.3 / 2.1.4 可用，保留表情 | 扩展板需用上方工具包另刷 |
+
+断电断开 H6 和所有外设，单独用 USB 连接扩展板。正常选 CDC 串口直接升级，无需按 SW1。用「读取设备」核对 STC 版本。完整 USB 烧录主控会覆盖自制表情，请先备份。下载文件可用 [rgb1 SHA-256 清单](docs/assets/downloads/SHA256SUMS-20261229-rgb1.txt)核验。
+
+- [触摸互动](https://ruiofang.github.io/oneg-ai-toy-guide/sensors.html#touch)可选舵机动作、表情或唤醒小智。[光敏联动](https://ruiofang.github.io/oneg-ai-toy-guide/sensors.html#light)用 DO 数字输出控制叶片，按[电平对照](https://ruiofang.github.io/oneg-ai-toy-guide/sensors.html#levels)选择有效电平和触发、恢复角度。
+- [灯带调速](https://ruiofang.github.io/oneg-ai-toy-guide/sensors.html#rgb)支持分别设置渐亮、渐暗和亮灯、灭灯时长。新设灯带默认流动彩虹、亮度 30%，已有设置保留。
+- [手机遥控](https://ruiofang.github.io/oneg-ai-toy-guide/sensors.html#remote)在局域网网页与 BLE 中二选一，配网热点独立可用。默认选网页，未设置过控制码时用 `123456`，已有自定义码继续有效。共享网络请先改码。
+- [配件选购](https://ruiofang.github.io/oneg-ai-toy-guide/#parts-reference)对照触摸模块、光敏模块和 [360° 舵机车轮](https://ruiofang.github.io/oneg-ai-toy-guide/sensors.html#wheel-map)。四线触摸开关的负载输出不能直接接 STC。
+
+## V2.1.4 · car3 正式版 · 2026-12-28
 
 | 用途 | 文件 | 操作 |
 | --- | --- | --- |
@@ -33,6 +52,8 @@
 
 ## 本地打开
 
+离线查阅传感器教程时，请保留工具包内的 `sensors.html`、`assets/` 和 `ONE-G-手机遥控.html`。浏览器限制本地蓝牙访问时，请用上方 HTTPS 控制页。
+
 可直接打开 [docs/index.html](docs/index.html)，也可在仓库根目录运行以下命令。
 
 ```sh
@@ -43,7 +64,7 @@ python3 -m http.server 8000 --bind 127.0.0.1 --directory docs
 
 ## GitHub Pages 部署
 
-1. 将本工程目录作为一个独立仓库的根目录提交到 GitHub，保留 `docs/remote.html`、`docs/eye-gif.html`、`docs/index.html`、`docs/.nojekyll` 和 `docs/assets/`。
+1. 将本工程目录作为一个独立仓库的根目录提交到 GitHub，保留 `docs/remote.html`、`docs/remote-rgb1.html`、`docs/eye-gif.html`、`docs/index.html`、`docs/sensors.html`、`docs/.nojekyll` 和 `docs/assets/`。
 2. 在仓库打开 **Settings → Pages**，设置 **Source → Deploy from a branch**。
 3. 选择实际发布分支（例如 `main`）和 **/docs**，点击 **Save**。
 4. Pages 部署完成后，打开设置页展示的网址。项目站点常见格式为 `https://<账号>.github.io/<仓库名>/`。检查首页、章节跳转、图片和手机排版。
@@ -54,7 +75,7 @@ python3 -m http.server 8000 --bind 127.0.0.1 --directory docs
 
 ## 发布文件与校验
 
-V2.1.4 对应 [ONE-G 固件 2.1.4 分支](https://github.com/ruiofang/oneg-xiaozhi-esp32-2.1/tree/2.1.4)，本次构建对应提交 `7068d89`。两套刷机包和独立 USB 包均包含以下五段。
+V2.1.4 对应 [ONE-G 固件 2.1.4 分支](https://github.com/ruiofang/oneg-xiaozhi-esp32-2.1/tree/2.1.4)。car3 正式版对应提交 `7068d89`。两版的完整刷机包均包含以下五段。
 
 | 分区 | 写入地址 |
 | --- | --- |
@@ -68,6 +89,7 @@ V2.1.4 对应 [ONE-G 固件 2.1.4 分支](https://github.com/ruiofang/oneg-xiaoz
 
 ```sh
 (cd docs/assets/downloads && sha256sum -c SHA256SUMS-20261229.txt)
+(cd docs/assets/downloads && sha256sum -c SHA256SUMS-20261229-rgb1.txt)
 ```
 
 <details>

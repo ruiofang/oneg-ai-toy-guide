@@ -231,6 +231,16 @@ footer nav { display: flex; flex-wrap: wrap; gap: 8px 17px; font-size: .88rem; }
 .release-actions small { display: block; font-size: .81rem; font-weight: 550; margin-top: 5px; }
 .release-links a { text-underline-offset: 4px; text-decoration-color: #85ad92; }
 .release-links a:hover { color: var(--lime); }
+.intro + .release { margin-top: 18px; }
+.preview-release { margin: 22px 0; border: 1px solid #b8d4c9; background: #e9f5ef; color: var(--dark); }
+.preview-release .release-meta, .preview-release p { color: #334f44; }
+.preview-release .release-meta strong, .preview-release .release-links { color: #13563f; }
+.preview-release p code { background: #d2e7dd; color: #134731; white-space: nowrap; }
+.preview-release p + p { margin-top: 10px; }
+.preview-release .release-actions a { background: #17553f; color: white; }
+.preview-release .release-actions a:hover { background: var(--dark); }
+.preview-release .release-links { margin-top: 18px; font-weight: 650; }
+.preview-release .release-links a:hover { color: var(--dark); text-decoration-color: currentColor; }
 .download-row { grid-template-columns: minmax(0, 1fr) auto; border-bottom: 1px solid var(--line); padding: 19px 3px; margin: 0; }
 .download-row .button { min-width: 190px; }
 .update-links { margin-block: 16px; color: var(--green); }

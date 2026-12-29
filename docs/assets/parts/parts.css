@@ -1,0 +1,93 @@
+/* Shared by the manual and the offline STC guide. */
+.parts-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin: 20px 0 12px;
+}
+.part {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  min-width: 0;
+  padding: 16px;
+  background: #fff;
+  color: #203931;
+  border: 1px solid #d6e2da;
+  border-radius: 12px;
+  break-inside: avoid;
+  scroll-margin-top: 12px;
+}
+.part h3 { color: inherit; margin: 0; font-size: 1.12rem; line-height: 1.45; }
+.part p { margin: 0; font-size: .94rem; line-height: 1.65; color: #41574f; }
+.part .part-kind {
+  align-self: flex-start;
+  padding: 4px 9px;
+  font-size: .8rem;
+  font-weight: 750;
+  background: #e5f6ee;
+  color: #0e6246;
+  border-radius: 5px;
+}
+#part-touch .part-kind { color: #913c10; background: #fff0db; }
+#part-drive .part-kind { color: #204f7b; background: #e9f3fe; }
+
+/* One local 2172 × 724 illustration. Each frame shows one component. */
+.part-picture {
+  display: block;
+  position: relative;
+  width: min(100%, 232px);
+  aspect-ratio: 7 / 5;
+  overflow: hidden;
+  margin: 0 auto;
+}
+.part-picture img {
+  position: absolute;
+  top: 50%;
+  width: calc(100% * 2172 / var(--frame-width));
+  left: calc(-100% * var(--frame-x) / var(--frame-width));
+  transform: translateY(-50%);
+  max-width: none;
+  margin: 0;
+  height: auto;
+}
+#part-touch { --frame-x: 0; --frame-width: 650; }
+#part-light { --frame-x: 650; --frame-width: 740; }
+#part-drive { --frame-x: 1390; --frame-width: 782; }
+.part-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0 12px;
+  margin-top: auto;
+  padding-top: 4px;
+  border-top: 1px solid #e2eae5;
+}
+.part-links a, .parts-jump {
+  color: #08634b;
+  text-underline-offset: 3px;
+  font-weight: 700;
+}
+.part-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: .9rem;
+}
+.part-links a[target] { color: #395664; font-weight: 550; }
+.part-links span { margin-left: .3em; }
+.part-links a:focus-visible, .parts-jump:focus-visible { outline: 2px solid #0e694e; outline-offset: 3px; }
+.part-links a:hover, .parts-jump:hover { color: #003723; }
+.parts-note { color: #52665c; font-size: .89rem; }
+@media (max-width: 1040px) {
+  .parts-grid { grid-template-columns: 1fr; }
+  .part { display: grid; grid-template-columns: minmax(130px, 32%) minmax(0, 1fr); gap: 7px 18px; }
+  .part-picture { grid-area: 1 / 1 / 6 / 2; align-self: center; }
+  .part .part-kind { justify-self: start; }
+  .part-links { margin-top: 4px; }
+}
+@media (max-width: 550px) {
+  .part { display: flex; }
+  .part-picture { width: min(100%, 206px); }
+}
