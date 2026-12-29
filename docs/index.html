@@ -7,7 +7,7 @@
   <meta name="theme-color" content="#172a22">
   <title>ONE-G AI 玩具使用指南 · V2.1.4 刷机包与遥控小车</title>
   <link rel="icon" type="image/png" href="./assets/oneg-mark.png">
-  <link rel="stylesheet" href="./assets/guide.css?v=20261229-remote">
+  <link rel="stylesheet" href="./assets/guide.css?v=20261229-gif130">
   <link rel="stylesheet" href="./assets/parts/parts.css">
   <script src="./assets/guide.js?v=20261228-v214" defer></script>
 </head>
@@ -58,7 +58,7 @@
       <a href="#hardware-wiring"><span class="route-icon" aria-hidden="true">◉</span><span><strong>组装玩具</strong><small>实物接线与按键</small></span><span class="route-end" aria-hidden="true">+</span></a>
       <a href="#flash"><span class="route-icon" aria-hidden="true">▤</span><span><strong>给主控刷机</strong><small>空白板或已有设备</small></span><span class="route-end" aria-hidden="true">+</span></a>
       <a href="#car"><span class="route-icon" aria-hidden="true">↗</span><span><strong>制作遥控小车</strong><small>两驱、四驱、灯带与按键</small></span><span class="route-end" aria-hidden="true">+</span></a>
-      <a href="#expressions"><span class="route-icon" aria-hidden="true">✳</span><span><strong>更换表情</strong><small>横竖屏、缩放与留边</small></span><span class="route-end" aria-hidden="true">+</span></a>
+      <a href="#expressions"><span class="route-icon" aria-hidden="true">✳</span><span><strong>表情工具</strong><small>Windows / Linux 批量换表情</small></span><span class="route-end" aria-hidden="true">+</span></a>
     </section>
 
     <div class="wrap manual">
@@ -75,7 +75,7 @@
           <a href="#car">小车与手机遥控</a>
           <a href="#lights-input">灯带、按键与传感器</a>
           <a href="#parts-reference">传感器与小车选购</a>
-          <a href="#expressions">换表情</a>
+          <a href="#expressions">表情工具与批量写入</a>
           <a href="#customize">唤醒词、舵机与拍照</a>
           <a href="#enclosure">3D 模型下载与外壳设计</a>
           <a href="#extension-modules">4G 与屏幕扩展</a>
@@ -286,7 +286,7 @@
           </div>
           <div class="update-links">
             <strong>玩法与选购</strong>
-            <a href="#car">两驱与四驱小车</a><a href="#wifi-address">联网显示 IP</a><a href="#lights-input">灯效与按键</a><a href="#parts-reference">传感器与车轮</a>
+            <a href="#car">两驱与四驱小车</a><a href="#wifi-address">联网显示 IP</a><a href="#lights-input">灯效与按键</a><a href="#parts-reference">传感器与车轮</a><a href="#expression-downloads">表情工具</a>
           </div>
           <details id="firmware-files">
             <summary>独立烧录、配套资源和文件校验</summary>
@@ -318,18 +318,32 @@
               <p>下载表中对应的 USB 完整包并解压。在 <a class="text-link" href="#flash">ONE-G 烧录工具</a>点「选择目录」，选该包的 <code>build</code>，核对目标版本和设备后点「烧录所选」。完整烧录会覆盖自制表情。重启后检查屏幕、配网和联网。</p>
             </div>
           </details>
-          <h3 id="expression-downloads">表情工具与配套文件</h3>
-          <p>表情编辑器 v1.2.1 支持导入 GIF / PNG、缩放留边和正立横屏。浏览器可直接制作与下载，写入设备请使用本机 USB 工具。<a class="text-link" href="#expressions-tool">查看换表情步骤</a></p>
+          <div class="release preview-release eye-tools" id="expression-downloads">
+            <div class="release-meta"><strong>ONE-G 猫眼 GIF v1.3.0</strong><time datetime="2026-12-29">2026-12-29</time></div>
+            <h3>批量更换表情</h3>
+            <p>把做好的表情加入清单，再通过 USB 一次写入。桌面版可离线使用，无需安装 Python。</p>
+            <div class="release-actions">
+              <a href="https://github.com/ruiofang/oneg-ai-toy-guide/releases/download/one-g-gif-v1.3.0/ONE-G-GIF-Windows-x64-v1.3.0-2026-12-29.zip"><span>下载 Windows 版<small>10 / 11 x64 · ZIP · 245.60 MiB</small><small>解压后双击 ONE-G-GIF.exe</small></span><span aria-hidden="true">↓</span></a>
+              <a href="https://github.com/ruiofang/oneg-ai-toy-guide/releases/download/one-g-gif-v1.3.0/ONE-G-GIF-Linux-x86_64-v1.3.0-2026-12-29.tar.gz"><span>下载 Linux 版<small>x86_64 · TAR.GZ · 209.74 MiB</small><small>解压后运行 ./ONE-G-GIF</small></span><span aria-hidden="true">↓</span></a>
+            </div>
+            <p>启动文件和示例在 <code>ONE-G-GIF</code> 文件夹内。首次启动请预留约 1 GB 临时空间。Linux 版基于 Ubuntu 22.04 构建。</p>
+            <div class="release-links"><a href="#expressions-tool">批量写入图解</a><a href="https://github.com/ruiofang/oneg-ai-toy-guide/releases/tag/one-g-gif-v1.3.0" target="_blank" rel="noopener">GitHub 发布页</a><a href="https://github.com/ruiofang/oneg-ai-toy-guide/releases/download/one-g-gif-v1.3.0/SHA256SUMS.txt">SHA-256 校验清单</a><a href="#old-expressions">历史版本</a></div>
+          </div>
           <div class="section-actions">
-            <a class="button button-dark" href="./eye-gif.html" target="_blank" rel="noopener">在线制作表情</a>
-            <a class="text-link" href="./assets/downloads/ONE-G-GIF-USB-v1.2.1-2026-12-28.zip" download>轻量 USB 工具 v1.2.1</a>
+            <a class="text-link" href="./eye-gif.html" target="_blank" rel="noopener">在线制作表情</a>
+            <a class="text-link" href="#eye-usb-start">Python 轻量版与启动命令</a>
             <a class="text-link" href="#enclosure">3D 模型</a>
             <a class="text-link" href="https://github.com/ruiofang/oneg-xiaozhi-esp32-2.1/tree/2.1.4" target="_blank" rel="noopener">配套代码</a>
           </div>
           <details id="old-expressions">
             <summary>历史表情工具 · 桌面版与轻量版</summary>
             <div class="details-body">
-              <p><strong>v1.1.0 · 2026-12-14</strong> 支持整套资源备份与烧写。需要缩放和正立横屏时请用 v1.2.1。</p>
+              <p><strong>v1.2.1 · 2026-12-28</strong> 支持横屏正立、缩放留边和单个表情写入。</p>
+              <div class="section-actions">
+                <a class="text-link" href="./assets/downloads/ONE-G-GIF-USB-v1.2.1-2026-12-28.zip" download>轻量 USB 工具 v1.2.1</a>
+                <a class="text-link" href="./eye-gif-v1.2.1.html" target="_blank" rel="noopener">在线编辑器 v1.2.1</a>
+              </div>
+              <p><strong>v1.1.0 · 2026-12-14</strong> 支持整套资源备份与烧写。</p>
               <div class="section-actions">
                 <a class="text-link" href="https://github.com/ruiofang/oneg-ai-toy-guide/releases/download/one-g-gif-v1.1.0/ONE-G-GIF-Windows-x64-v1.1.0-2026-12-14.zip">Windows 桌面版</a>
                 <a class="text-link" href="https://github.com/ruiofang/oneg-ai-toy-guide/releases/download/one-g-gif-v1.1.0/ONE-G-GIF-Linux-x86_64-v1.1.0-2026-12-14.tar.gz">Linux 桌面版</a>
@@ -361,7 +375,7 @@
               </tbody>
             </table>
           </div>
-          <div class="notice"><strong>完整烧录会覆盖自定义表情</strong><p>如需保留，请先用<a class="text-link" href="#expressions-tool">表情工具备份整套资源</a>。已使用同布局的兼容版，可直接做应用 OTA。没有 STC 扩展板时，只刷主控即可。</p></div>
+          <div class="notice"><strong>完整烧录会覆盖自定义表情</strong><p>如需保留，请先用<a class="text-link" href="#eye-backup">表情工具备份整套资源</a>。已使用同布局的兼容版，可直接做应用 OTA。没有 STC 扩展板时，只刷主控即可。</p></div>
           <details id="usb-app-recovery">
             <summary>反复重启，进不了热点，怎样用 USB 只更新应用？</summary>
             <div class="details-body">
@@ -732,40 +746,62 @@ bash start.sh</code></pre></div>
         </section>
 
         <section class="chapter" id="expressions">
-          <h2>换表情</h2>
-          <p>给已启用「GIF 动态猫眼」的玩具换一张表情，可以用编辑器通过 USB 写入。想把自己的表情做进固件，或替换「ONE-G 静态表情包」里的图片，可以修改固件源码中的资源。</p>
-          <div class="section-actions">
-            <a class="text-link" href="#expressions-tool">工具写入</a>
-            <a class="text-link" href="#expressions-source">源码替换</a>
+          <h2 id="expressions-tool">表情工具与批量写入</h2>
+          <div class="release preview-release eye-tools">
+            <div class="release-meta"><strong>ONE-G 猫眼 GIF v1.3.0</strong><time datetime="2026-12-29">2026-12-29</time></div>
+            <p>把做好的表情加入清单，再通过 USB 一次写入。桌面版可离线使用，无需安装 Python。</p>
+            <div class="release-actions">
+              <a href="https://github.com/ruiofang/oneg-ai-toy-guide/releases/download/one-g-gif-v1.3.0/ONE-G-GIF-Windows-x64-v1.3.0-2026-12-29.zip"><span>下载 Windows 版<small>10 / 11 x64 · ZIP · 245.60 MiB</small><small>解压后双击 ONE-G-GIF.exe</small></span><span aria-hidden="true">↓</span></a>
+              <a href="https://github.com/ruiofang/oneg-ai-toy-guide/releases/download/one-g-gif-v1.3.0/ONE-G-GIF-Linux-x86_64-v1.3.0-2026-12-29.tar.gz"><span>下载 Linux 版<small>x86_64 · TAR.GZ · 209.74 MiB</small><small>解压后运行 ./ONE-G-GIF</small></span><span aria-hidden="true">↓</span></a>
+            </div>
+            <p>启动文件和示例在 <code>ONE-G-GIF</code> 文件夹内。首次启动请预留约 1 GB 临时空间。Linux 版基于 Ubuntu 22.04 构建。</p>
+            <div class="release-links"><a href="#eye-batch">查看写入步骤</a><a href="https://github.com/ruiofang/oneg-ai-toy-guide/releases/tag/one-g-gif-v1.3.0" target="_blank" rel="noopener">GitHub 发布页</a><a href="https://github.com/ruiofang/oneg-ai-toy-guide/releases/download/one-g-gif-v1.3.0/SHA256SUMS.txt">SHA-256 校验清单</a><a href="#old-expressions">历史版本</a></div>
           </div>
-          <div class="eye-showcase" aria-label="项目中的动态猫眼素材示例">
-            <figure><img src="./assets/cat-neutral.webp" width="160" height="160" alt="默认猫眼的静帧" loading="lazy"><figcaption>neutral</figcaption></figure>
-            <figure><img src="./assets/cat-excited.webp" width="160" height="160" alt="兴奋猫眼的静帧" loading="lazy"><figcaption>excited</figcaption></figure>
-            <figure><img src="./assets/cat-surprised.webp" width="160" height="160" alt="惊讶猫眼的静帧" loading="lazy"><figcaption>surprised</figcaption></figure>
-            <figure><img src="./assets/cat-loving.webp" width="160" height="160" alt="喜爱猫眼的静帧" loading="lazy"><figcaption>loving</figcaption></figure>
+          <h3 id="eye-batch">一次写入「开心」「喜欢」「难过」</h3>
+          <p>适用于启用「GIF 动态猫眼」的 ONE-G V2.1 主控。想先试一下，可在工具里点「载入清单」，打开压缩包里的 <code>单屏三表情示例.ogeyes</code>。预览时无需接设备。</p>
+          <div class="setup-pair">
+            <ol class="steps compact">
+              <li><strong>选屏幕和素材</strong><p>按实物选「屏幕规格」和「设备屏幕数量」。用内置模板或点「导入 GIF / PNG」，调整方向、缩放和位置。<a class="text-link" href="#eye-framing">横屏与留边示例</a></p></li>
+              <li><strong>每做完一个就点「加入清单」</strong><p>在「替换表情」选「开心」，点「加入清单」。再分别制作并加入「喜欢」和「难过」。同一屏幕布局下重复选择同一目标，可更新已加入的表情。</p></li>
+              <li><strong>点「查看清单」核对三项预览</strong><p>只有清单内的表情会写入。需要下次继续或给多台玩具使用，关闭前点「保存清单」，下次载入 <code>.ogeyes</code> 文件即可。</p></li>
+              <li><strong>连接主控，点「全部写入设备（3）」</strong><p>关闭占用串口的其他工具，用 USB 数据线连接主控。点「刷新设备」，选对设备，核对按钮上的数量再确认。等待备份、写入、校验完成和设备重启后再拔线。</p></li>
+            </ol>
+            <div class="setup-shots eye-shots">
+              <figure class="guide-image"><a href="./assets/eye-v130/add.png" target="_blank" rel="noopener"><img src="./assets/eye-v130/add.png" width="516" height="212" alt="替换表情选开心，设备屏幕数量选单屏，再点加入清单" loading="lazy"></a><figcaption>选好目标后加入清单。</figcaption></figure>
+              <figure class="guide-image"><a href="./assets/eye-v130/queue.png" target="_blank" rel="noopener"><img src="./assets/eye-v130/queue.png" width="516" height="525" alt="待写入清单有开心、喜欢和难过三项，下方显示全部写入设备（3）" loading="lazy"></a><figcaption>模拟设备示例。实际操作请选自己的主控。</figcaption></figure>
+            </div>
           </div>
-          <h3 id="expressions-tool">方法一 · 制作表情并通过 USB 写入</h3>
-          <div class="section-actions">
-            <a class="button button-dark" href="./eye-gif.html" target="_blank" rel="noopener">在线制作与下载 GIF</a>
-            <a class="text-link" href="./assets/downloads/ONE-G-GIF-USB-v1.2.1-2026-12-28.zip" download>下载 USB 工具 v1.2.1</a>
-          </div>
-          <figure class="wide-shot guide-image">
-            <a href="./assets/v214/eye-landscape.png" target="_blank" rel="noopener"><img src="./assets/v214/eye-landscape.png" width="1158" height="887" alt="ST7789 横屏示例，屏幕旋转 90° 时箭头仍朝上，文字正立，画面缩至 68% 留边" loading="lazy"></a>
-            <figcaption>横屏示例。屏幕旋转 90°，素材保留原方向。虚线是留边预览，导出时不显示。</figcaption>
-          </figure>
-          <ol class="steps compact">
-            <li><strong>导入 GIF、PNG 或选内置模板</strong><p>在线页和解压后的 <code>eye_gif_studio.html</code> 可编辑、预览和下载。单个文件最多 16 MB，每边不超过 2048 像素。GIF 最多 600 帧，单轮最长 60 秒。PNG 会导出单帧 GIF。</p></li>
-            <li><strong>先按实物选择屏幕，再调留边</strong><p>默认是 GC9D01 圆屏 160×160。ST7789 横装时直接选「横屏 · 320 × 240」，或把竖屏的「屏幕旋转」设为 90° 或 270°，表情会保持正立。主控「硬件设置」也要选 ST7789 240×320、同一旋转角度和实际屏幕数量。原图正常时，「素材旋转」保留 0°。</p></li>
-            <li><strong>让画面避开外壳</strong><p>点「每边 5%」将画面居中缩至 90%，再用「画面缩放」在 50%～100% 之间调整。需要补偿偏心时展开「位置微调」。透明区和留边填黑，所有帧一起调整。</p></li>
-            <li><strong>本机启动 USB 工具</strong><p>下载轻量 ZIP，完整解压，按<a class="text-link" href="#eye-usb-start">启动命令</a>运行 <code>eye_gif_usb.py</code>，打开终端显示的本机网址。连接 USB 数据线，选择「USB 设备」「替换表情」和「设备屏幕数量」，与主控设置保持一致。</p></li>
-            <li><strong>写入并在玩具上确认</strong><p>点「写入表情」并确认，等待备份、写入和校验。工具自动按设备尺寸生成 GIF，圆屏和方屏用 160×160，ST7789 横屏用 213×160，竖屏用 160×213。设备重启后触发目标表情，例如 <code>happy</code>。需要撤销时用同一台电脑和设备点「恢复上次备份」。</p></li>
-            <li><strong>备份或恢复整套资源</strong><p>点「备份整套资源」，把表情、字体和语音模型一起保存为 BIN。用「烧写资源 BIN」可将文件写回设备，工具会校验写入结果。请使用匹配当前固件的资源包。烧写资源会保留固件和设备设置。</p></li>
-          </ol>
-          <details id="eye-usb-start">
-            <summary>本机 GIF 工具的启动命令</summary>
+          <p>批量写入会保留未选表情、字体、语音模型、固件和配网设置。只换一个表情时，保持清单为空，点「写入当前表情」。</p>
+          <details id="eye-backup">
+            <summary>恢复上次备份，或备份整套资源</summary>
             <div class="details-body">
-              <p>若使用<a class="text-link" href="#old-expressions">历史桌面版</a>，<strong>Windows x64 桌面包</strong> 完整解压后双击 <code>ONE-G-GIF.exe</code>。<strong>Linux x86-64 桌面包</strong> 完整解压后运行 <code>./ONE-G-GIF</code>，该包基于 Ubuntu 22.04 构建。</p>
-              <p>使用轻量 ZIP 时，在解压目录运行对应命令，并在本机浏览器访问终端显示的 <code>http://127.0.0.1:…/</code>。随 DIY 包的备份目录是用户主目录下的 <code>.local/state/one-g-eye-gif/backups</code>。</p>
+              <p>写入前工具按设备自动备份原资源。在同一台电脑上接回原主控，点「恢复上次备份」可回退整批更改。备份位于用户主目录的 <code>.local/state/one-g-eye-gif/backups</code>。</p>
+              <p>完整刷机前，展开「整套资源备份与烧写」，点「备份整套资源」把表情、字体和语音模型一起保存为 BIN。「烧写资源 BIN」仅使用与固件匹配的资源文件。<code>.ogeyes</code> 清单只保存选中的表情。</p>
+            </div>
+          </details>
+          <details id="eye-framing">
+            <summary>横屏、缩放留边与 GIF / PNG 导入</summary>
+            <div class="details-body">
+              <p>默认是 GC9D01 圆屏 160 × 160。横装 ST7789 时选「横屏 · 320 × 240」，或把竖屏的「屏幕旋转」设为 90° 或 270°。正常图片的「素材旋转」保留 0°，文字和表情就会正立。主控「硬件设置」也要选 ST7789 240 × 320、相同旋转角度和实际屏幕数量。写入表情不会更改硬件设置。</p>
+              <p>点「每边 5%」将画面居中缩至 90%，再用「画面缩放」在 50%～100% 之间调整。外壳遮挡不对称时展开「位置微调」。透明区和留边填黑，所有帧一起调整。</p>
+              <figure class="wide-shot guide-image">
+                <a href="./assets/eye-v130/landscape.png" target="_blank" rel="noopener"><img src="./assets/eye-v130/landscape.png" width="1180" height="1050" alt="ST7789 屏幕旋转 90°，单屏双眼正立，画面缩至 90%" loading="lazy"></a>
+                <figcaption>横屏 320 × 240。缩至 90% 后，内容区为 288 × 216。虚线只在预览时显示。</figcaption>
+              </figure>
+              <p>单个文件最多 16 MB，每边不超过 2048 像素。GIF 最多 600 帧，单轮最长 60 秒。PNG 导出为单帧 GIF。USB 写入时自动转换为设备尺寸，圆屏和方屏为 160 × 160，ST7789 横屏为 213 × 160，竖屏为 160 × 213。</p>
+              <div class="eye-showcase" aria-label="项目中的动态猫眼素材示例">
+                <figure><img src="./assets/cat-neutral.webp" width="160" height="160" alt="默认猫眼的静帧" loading="lazy"><figcaption>neutral</figcaption></figure>
+                <figure><img src="./assets/cat-excited.webp" width="160" height="160" alt="兴奋猫眼的静帧" loading="lazy"><figcaption>excited</figcaption></figure>
+                <figure><img src="./assets/cat-surprised.webp" width="160" height="160" alt="惊讶猫眼的静帧" loading="lazy"><figcaption>surprised</figcaption></figure>
+                <figure><img src="./assets/cat-loving.webp" width="160" height="160" alt="喜爱猫眼的静帧" loading="lazy"><figcaption>loving</figcaption></figure>
+              </div>
+            </div>
+          </details>
+          <details id="eye-usb-start">
+            <summary>在线编辑与 Python 轻量版</summary>
+            <div class="details-body">
+              <p><a class="text-link" href="./eye-gif.html" target="_blank" rel="noopener">打开在线编辑器 v1.3.0</a> 可预览、下载 GIF 或保存表情清单。写入设备时在上面的 Windows 或 Linux 桌面工具中点「载入清单」。</p>
+              <p>已有 Python 环境也可<a class="text-link" href="https://github.com/ruiofang/oneg-ai-toy-guide/releases/download/one-g-gif-v1.3.0/ONE-G-GIF-USB-v1.3.0-2026-12-29.zip">下载轻量 USB 工具 v1.3.0</a>。解压后在含 <code>eye_gif_usb.py</code> 的目录运行对应命令，打开终端显示的本机网址。只打开 HTML 文件无法通过 USB 写入。</p>
               <p class="mono">Windows / PowerShell</p>
               <div class="copy-block"><button type="button" data-copy hidden>复制命令</button><pre><code>py -3 -m pip install -r requirements.txt
 py -3 eye_gif_usb.py</code></pre></div>
@@ -775,18 +811,22 @@ py -3 eye_gif_usb.py</code></pre></div>
 .venv/bin/python eye_gif_usb.py</code></pre></div>
             </div>
           </details>
-          <h3 id="expressions-source">方法二 · 在固件源码里替换表情</h3>
-          <ol class="steps compact">
-            <li><strong>获取源码并核对表情模式</strong><p>下载 <a class="text-link" href="https://github.com/ruiofang/oneg-xiaozhi-esp32-2.1/tree/2.1.4" target="_blank" rel="noopener">ONE-G 配套代码</a>，在 ESP-IDF v5.5.2 终端进入源码目录，运行 <code>idf.py menuconfig</code>。在 <strong>Xiaozhi Assistant → ONE-G S3CAM 4G → Eye rendering style</strong> 选择「GIF 动态猫眼」。保留与实物匹配的板型、屏幕和 UART1 配置。</p></li>
-            <li><strong>替换对应布局里的同名 GIF</strong><p>选择实际屏幕规格与方向，勾选「按设备尺寸下载」导出 GIF。打开 <code>main/boards/common/one_g_assets/cat_eye_gifs/</code>，开启单眼模式（<code>CONFIG_ONE_G_SINGLE_EYE</code>）时进入 <code>single/</code>，关闭时进入 <code>dual/</code>。例如，用新文件覆盖 <code>cat_eye_happy.gif</code> 来替换 <code>happy</code>，保留原文件名。</p></li>
-            <li><strong>重新构建并用 USB 烧录</strong><p>在 <strong>Xiaozhi Assistant → Flash Assets</strong> 选择 <strong>Flash Default Assets</strong> 并保存。通过 USB 连接控制板后执行下方命令，把应用和表情资源一起烧录。应用 OTA 会保留现有的 <code>assets</code> 分区。重启后触发刚替换的表情，检查显示效果。</p></li>
-          </ol>
-          <div class="copy-block"><button type="button" data-copy hidden>复制命令</button><pre><code>idf.py build
-idf.py flash</code></pre></div>
-          <details>
-            <summary>替换 ONE-G 静态标志表情</summary>
+          <details id="expressions-source">
+            <summary>进阶 · 在固件源码里替换表情</summary>
             <div class="details-body">
-              <p>在 <strong>Eye rendering style</strong> 中选择「ONE-G 静态表情包」。把 240×240 的单帧 GIF 放到 <code>main/boards/common/one_g_assets/one_g_faces/</code>，覆盖同名文件，例如 <code>one_g_face_happy.gif</code>。同样选用 <strong>Flash Default Assets</strong>，重新构建并通过 USB 烧录应用和资源。</p>
+              <ol class="steps compact">
+                <li><strong>获取源码并核对表情模式</strong><p>下载 <a class="text-link" href="https://github.com/ruiofang/oneg-xiaozhi-esp32-2.1/tree/2.1.4" target="_blank" rel="noopener">ONE-G 配套代码</a>，在 ESP-IDF v5.5.2 终端进入源码目录，运行 <code>idf.py menuconfig</code>。在 <strong>Xiaozhi Assistant → ONE-G S3CAM 4G → Eye rendering style</strong> 选择「GIF 动态猫眼」。保留与实物匹配的板型、屏幕和 UART1 配置。</p></li>
+                <li><strong>替换对应布局里的同名 GIF</strong><p>选择实际屏幕规格与方向，勾选「按设备尺寸下载」导出 GIF。打开 <code>main/boards/common/one_g_assets/cat_eye_gifs/</code>，开启单眼模式（<code>CONFIG_ONE_G_SINGLE_EYE</code>）时进入 <code>single/</code>，关闭时进入 <code>dual/</code>。例如，用新文件覆盖 <code>cat_eye_happy.gif</code> 来替换 <code>happy</code>，保留原文件名。</p></li>
+                <li><strong>重新构建并用 USB 烧录</strong><p>在 <strong>Xiaozhi Assistant → Flash Assets</strong> 选择 <strong>Flash Default Assets</strong> 并保存。通过 USB 连接控制板后执行下方命令，把应用和表情资源一起烧录。应用 OTA 会保留现有的 <code>assets</code> 分区。重启后触发刚替换的表情，检查显示效果。</p></li>
+              </ol>
+              <div class="copy-block"><button type="button" data-copy hidden>复制命令</button><pre><code>idf.py build
+idf.py flash</code></pre></div>
+              <details>
+                <summary>替换 ONE-G 静态标志表情</summary>
+                <div class="details-body">
+                  <p>在 <strong>Eye rendering style</strong> 中选择「ONE-G 静态表情包」。把 240×240 的单帧 GIF 放到 <code>main/boards/common/one_g_assets/one_g_faces/</code>，覆盖同名文件，例如 <code>one_g_face_happy.gif</code>。同样选用 <strong>Flash Default Assets</strong>，重新构建并通过 USB 烧录应用和资源。</p>
+                </div>
+              </details>
             </div>
           </details>
         </section>
@@ -1079,7 +1119,7 @@ idf.py flash</code></pre></div>
             </div>
           </details>
           <details><summary>没有小车驾驶入口，或灯带试灯未确认</summary><div class="details-body"><p>检查主控和<a class="text-link" href="#stc-upgrade">扩展板版本</a>，确认 UART1 已选舵机扩展板。左右轮数量必须相同且各为一只或两只，勾选小车模式后保存并重启。灯带请核对<a class="text-link" href="#light-help">实际通道模式与供电</a>。</p></div></details>
-          <details><summary>写入 GIF 后，表情没有变化</summary><div class="details-body"><p>确认已启用 GIF 动态猫眼，且设备收到对应表情槽位。核对目标设备、单眼或双眼显示配置，以及工具的写入校验结果。用源码换表情时，确认 <code>assets</code> 分区也已烧录。<a class="text-link" href="#expressions">查看写入和恢复步骤</a>。</p></div></details>
+          <details><summary>写入 GIF 后，表情没有变化</summary><div class="details-body"><p>确认已启用 GIF 动态猫眼，触发与「替换表情」对应的表情。批量写入只更新清单里的项目，检查是否已点「加入清单」。再核对 USB 设备、屏幕数量和工具的写入校验结果。用源码换表情时，确认 <code>assets</code> 分区也已烧录。<a class="text-link" href="#expressions">查看写入和恢复步骤</a>。</p></div></details>
         </section>
 
         <section class="chapter" id="system">

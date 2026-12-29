@@ -1,6 +1,6 @@
 # ONE-G AI 玩具使用指南
 
-[打开图文教程](https://ruiofang.github.io/oneg-ai-toy-guide/) · [下载刷机包](https://ruiofang.github.io/oneg-ai-toy-guide/#downloads) · [历史固件与配套控制页](https://ruiofang.github.io/oneg-ai-toy-guide/#firmware-history)
+[打开图文教程](https://ruiofang.github.io/oneg-ai-toy-guide/) · [下载刷机包](https://ruiofang.github.io/oneg-ai-toy-guide/#downloads) · [Windows / Linux 表情工具](https://ruiofang.github.io/oneg-ai-toy-guide/#expressions) · [历史固件与配套控制页](https://ruiofang.github.io/oneg-ai-toy-guide/#firmware-history)
 
 适用于 ONE-G S3CAM 4G V2.1 主控（ESP32-S3，16 MB Flash）。从实物接线、首次配网和绑定小智开始，也可直接查阅小车、灯带、按键和表情制作。
 
@@ -41,7 +41,17 @@
 - [手机遥控](https://ruiofang.github.io/oneg-ai-toy-guide/#remote)默认使用局域网网页。主控联网后显示 IP 约 15 秒，使用浏览器访问该 IP。若选择蓝牙，请从控制页选择设备并在系统弹窗输入控制码。配网热点独立可用。
 - [Ubuntu 蓝牙工具](docs/assets/downloads/ONE-G-BLE-Linux.tar.gz) 解压后运行 `./ONE-G-BLE`，在本机页面扫描设备并输入控制码。[图解步骤](https://ruiofang.github.io/oneg-ai-toy-guide/#ubuntu-ble)。
 - [STC 扩展板升级](https://ruiofang.github.io/oneg-ai-toy-guide/#stc-upgrade)使用工具包内 `STC` 目录下的独立程序。只在使用 Python 源码时才需要执行 `python3 -m pip install hidapi pyserial`。
-- [在线表情编辑器](https://ruiofang.github.io/oneg-ai-toy-guide/eye-gif.html)支持导入 GIF / PNG、横屏和缩放留边。写入设备请使用 [USB 工具](docs/assets/downloads/ONE-G-GIF-USB-v1.2.1-2026-12-28.zip)。
+
+## ONE-G 猫眼 GIF v1.3.0 · 批量换表情
+
+| 桌面工具下载 | 解压后打开 `ONE-G-GIF` 文件夹 |
+| --- | --- |
+| [Windows 10 / 11 x64 · ZIP](https://github.com/ruiofang/oneg-ai-toy-guide/releases/download/one-g-gif-v1.3.0/ONE-G-GIF-Windows-x64-v1.3.0-2026-12-29.zip) | 双击 `ONE-G-GIF.exe` |
+| [Linux x86_64 · TAR.GZ](https://github.com/ruiofang/oneg-ai-toy-guide/releases/download/one-g-gif-v1.3.0/ONE-G-GIF-Linux-x86_64-v1.3.0-2026-12-29.tar.gz) | 运行 `./ONE-G-GIF`，基于 Ubuntu 22.04 构建 |
+
+两个桌面包均无需安装 Python。选择模板或导入 GIF / PNG，逐项选择「替换表情」并点「加入清单」。用 USB 连接主控，查看清单并确认「全部写入设备」。包内有单屏三表情示例，可直接载入预览。
+
+[批量写入图解](https://ruiofang.github.io/oneg-ai-toy-guide/#expressions) · [发布页](https://github.com/ruiofang/oneg-ai-toy-guide/releases/tag/one-g-gif-v1.3.0) · [校验清单](https://github.com/ruiofang/oneg-ai-toy-guide/releases/download/one-g-gif-v1.3.0/SHA256SUMS.txt) · [在线编辑与保存清单](https://ruiofang.github.io/oneg-ai-toy-guide/eye-gif.html) · [Python 轻量版](https://github.com/ruiofang/oneg-ai-toy-guide/releases/download/one-g-gif-v1.3.0/ONE-G-GIF-USB-v1.3.0-2026-12-29.zip) · [历史下载](https://ruiofang.github.io/oneg-ai-toy-guide/#old-expressions)
 
 ## 本地打开
 

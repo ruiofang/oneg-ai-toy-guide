@@ -264,6 +264,10 @@ footer nav { display: flex; flex-wrap: wrap; gap: 8px 17px; font-size: .88rem; }
 .setup-pair p + p, .control-options p + p { margin-top: 12px; }
 .setup-pair h3:first-child, .control-options h4 { margin: 0 0 8px; }
 .setup-shots { display: grid; gap: 16px; }
+.eye-shots a { background: #1c2522; padding: 10px; }
+.eye-tools .release-actions small:last-child { font-size: .86rem; color: #d6fbe4; }
+.eye-tools .release-actions a { overflow-wrap: anywhere; }
+#expressions-source .steps { padding-left: 0; }
 .control-options .button { margin-top: 15px; }
 .phone-shots, .effect-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: start; gap: 15px; margin-block: 19px; }
 .phone-shots figcaption { text-align: center; margin-top: 6px; }
