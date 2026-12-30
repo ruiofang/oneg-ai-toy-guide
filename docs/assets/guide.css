@@ -401,3 +401,8 @@ footer nav { display: flex; flex-wrap: wrap; gap: 8px 17px; font-size: .88rem; }
 }
 
 #downloads .kicker span { display: inline-block; }
+
+.io1-closeup { margin: 12px 0 0; padding: 0 10px 0; }
+.io1-closeup summary { padding: 10px 0; cursor: pointer; color: #14563c; font-weight: 700; }
+.io1-closeup p { padding-bottom: 10px; }
+.io1-detail { width: min(100%, 440px); aspect-ratio: 440 / 300; margin: 10px 0; background: #111 url("./vib1/io1-remove.png") 16.2% 17.5% / 321.36% auto no-repeat; border-radius: 7px; }

@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>灯带调速、传感器联动与配件选购 · ONE-G V2.1.4 rgb1 最终版</title>
-<meta name="description" content="ONE-G V2.1.4 rgb1 图解教程。升级两块板，设置彩虹、呼吸和闪烁灯，连接触摸按键或光敏模块，带动舵机展开叶片。">
+<title>铜箔触摸、震动、灯带与传感器 · ONE-G V2.1.5 vib1</title>
+<meta name="description" content="ONE-G V2.1.5 vib1 图解教程。升级两块板，设置彩虹、呼吸和闪烁灯，连接触摸按键或光敏模块，带动舵机展开叶片。">
 <link rel="stylesheet" href="./assets/parts/parts.css">
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f5f8f7;color:#173149;font:16px/1.75 system-ui,"Microsoft Yahei",sans-serif;overflow-wrap:anywhere}
@@ -32,24 +32,31 @@ figcaption{font-size:14px;color:#526672;text-align:center;margin-top:8px}aside{b
 code{font-size:.94em}footer{text-align:center;color:#526672;font-size:14px}section{scroll-margin-top:12px}
 @media(max-width:720px){.pair{grid-template-columns:1fr;gap:12px}main{padding:12px 0}}
 @media print{nav{display:none}section,figure{break-inside:avoid}}
+@media(min-width:721px){.foil-pics{grid-template-columns:1fr 1fr;gap:16px}}
+.foil-pics img{max-width:none}
+#io1-touch .pair{margin:20px 0}#io1-touch .caption{color:#526672}
+#io1-touch .steps p{margin:0 0 14px}#io1-touch .formula{margin-top:16px}
+.io1-closeup { margin: 12px 0 0; }
+.io1-closeup summary { cursor: pointer; color: #14563c; font-weight: 700; }
+.io1-detail { width: min(100%, 440px); aspect-ratio: 440 / 300; margin: 10px 0; background: #111 url("./assets/vib1/io1-remove.png") 16.2% 17.5% / 321.36% auto no-repeat; border-radius: 7px; }
 </style>
 </head>
 <body>
 <main>
 <header id="overview">
-<strong>ONE-G　V2.1.4 · rgb1 最终版</strong>
-<h1>给灯带调节奏，让叶片随光展开</h1>
-<p>用四个接口完成一个作品。CH1 接灯带，CH2 读光，CH3 感应触摸，CH4 控制叶片。每路用途可以自己选，也可以只接灯带。</p>
-<nav aria-label="教程目录"><a href="#start">升级接线</a><a href="#parts-reference">配件选购</a><a href="#rgb">灯带与时间</a><a href="#levels">电平对照</a><a href="#light">光敏叶片</a><a href="#touch">触摸互动</a><a href="#remote">手机遥控</a><a href="#check">排查</a></nav>
+<strong>ONE-G　V2.1.5 · vib1</strong>
+<h1>铜箔触摸与扩展板联动</h1>
+<p>主控 IO1 用一根线连接铜箔，摸一下就能换表情或唤醒小智。加上 STC 扩展板，还能让玩具震动、亮灯或随光展开叶片。</p>
+<nav aria-label="教程目录"><a href="#start">升级接线</a><a href="#io1-touch">IO1 单线接法</a><a href="#vibration">震动反馈</a><a href="#parts-reference">配件选购</a><a href="#rgb">灯带与时间</a><a href="#levels">电平对照</a><a href="#light">光敏叶片</a><a href="#touch">外接触摸模块</a><a href="#remote">手机遥控</a><a href="#check">排查</a></nav>
 </header>
 <section id="start">
 <h2>01　确认固件与接头方向</h2>
-<p class="kit-links"><a class="parts-jump" href="./index.html#rgb1-tools">下载 Windows 或 Linux 工具包</a> · <a class="parts-jump" href="./index.html#running-id">查看两板版本对照</a> · <a class="parts-jump" href="./schematic.html">查看主控原理图</a></p>
-<p class="formula">本教程使用主控 <strong>V2.1.4 · 9c433efd</strong> 和扩展板 <strong>20261229-rgb1</strong>。需要两板配套，才能设置主动联动和灯效时间。</p>
+<p class="kit-links"><a class="parts-jump" href="./index.html#vib1-tools">下载 Windows 或 Linux 工具包</a> · <a class="parts-jump" href="./index.html#running-id">查看两板版本对照</a> · <a class="parts-jump" href="./schematic.html">查看主控原理图</a></p>
+<p class="formula">本教程使用主控 <strong>V2.1.5 · 887167cc</strong> 和扩展板 <strong>20261229-vib1</strong>。仅用铜箔唤醒或换表情可跳过扩展板升级和接线。</p>
 <div class="pair"><div>
 <ol>
-<li>先完整解压。两板断电，断开 H6 与所有外设。只接扩展板 USB-C，在 <code>STC</code> 目录打开 <code>ONE-G-STC-Upgrade.exe</code>（Windows）或运行 <code>./ONE-G-STC-Upgrade</code>（Linux）。选 CDC 串口，点「读取设备」。已是 <code>20261229-rgb1</code> 可跳过写入。其他版本点「开始升级」，重启后再读取一次。<strong>正常不用按 SW1</strong>。</li>
-<li>单独更新主控。已有同布局和配套资源的 2.1.3 或 2.1.4 设备，可在热点「固件升级」上传 <code>OTA/ONE-G-V2.1.4-OTA-9c433efd.bin</code>，校验并重启。空白板或从原出厂 2.1.2 升级，请先备份自制表情，再进 <code>ESP32</code> 目录，双击 <code>ONE-G-USB-Batch.exe</code> （Windows）或运行 <code>./ONE-G-USB-Batch</code>（Linux） 完整烧录。联网后重新进入热点，打开「固件升级」，核对「当前运行版本」旁的应用标识为 <strong>9c433efd</strong>。</li>
+<li>先完整解压。两板断电，断开 H6 与所有外设。只接扩展板 USB-C，在 <code>STC</code> 目录打开 <code>ONE-G-STC-Upgrade.exe</code>（Windows）或运行 <code>./ONE-G-STC-Upgrade</code>（Linux）。选 CDC 串口，点「读取设备」。已是 <code>20261229-vib1</code> 可跳过写入。其他版本点「开始升级」，重启后再读取一次。<strong>正常不用按 SW1</strong>。</li>
+<li>单独更新主控。已有同布局和配套资源的 2.1.3、2.1.4 或早期 2.1.5 设备，可在热点「固件升级」上传 <code>OTA/ONE-G-V2.1.5-OTA-887167cc.bin</code>，校验并重启。空白板或从原出厂 2.1.2 升级，请先备份自制表情，再进 <code>ESP32</code> 目录，双击 <code>ONE-G-USB-Batch.exe</code> （Windows）或运行 <code>./ONE-G-USB-Batch</code>（Linux） 完整烧录。联网后重新进入热点，打开「固件升级」，核对「当前运行版本」旁的应用标识为 <strong>887167cc</strong>。</li>
 <li>「硬件设置 → UART1 扩展模块」须选「舵机扩展板（Wi-Fi 联网）」。不要同时接 4G 模组。断电接回 H6，外设暂时不接。按住 BOOT 约 5 秒看到配网提示即松手。连接 <code>xiaozhi-xxxx</code> 热点，打开 <code>http://192.168.4.1/</code>，进入「玩偶舵机」。</li>
 <li>按下图设置并「保存并重启」。重进热点点「检测扩展板」，确认各路模式和主动上报支持。<strong>再断电接入外设。</strong>配网期间可以读取电平，退出热点、正常启动后才执行联动。</li>
 </ol></div>
@@ -57,6 +64,48 @@ code{font-size:.94em}footer{text-align:center;color:#526672;font-size:14px}secti
 <img src="assets/v214/stc-usb-cdc.jpg" alt="扩展板正面，USB-C 和 P32 按键朝下，上方为四个外设接头">
 <figcaption>USB-C 朝下，左起 CH4、CH3、CH2、CH1。请按板上丝印核对信号脚、供电和 GND。</figcaption></figure></div>
 <aside><strong>先确认输出类型。</strong>信号脚有 10 kΩ 上拉到 5 V，扩展板复位后会先按舵机模式初始化。推荐无源开关或能承受 5 V 上拉的开漏／开集输出。推挽、仅支持 3.3 V 或规格不明的模块，先通过适配的隔离或开漏转换电路接入，避免上电时输出冲突。按模块额定电压供电，非隔离接法须共地。不要把电源直接接信号脚。</aside>
+</section>
+<section id="io1-touch">
+  <h2>用一根线接铜箔触摸按键</h2>
+  <p class="intro">想让玩具在被摸到时换表情或唤醒小智，只需主控和一片铜箔。先<a class="parts-jump" href="#start">核对主控 V2.1.5 · 887167cc</a>。需要震动或舵机动作时再接 STC 扩展板。</p>
+  <div class="formula"><strong>先拔掉 USB，断开电池和外设</strong><p>仅适用于图中 AI Board V2.1。将主板背面朝上，CAM 排线座朝上、USB-C 朝下，左上角两个白色插座中，上方是 IO1，下方是 BOOT。请由熟悉贴片焊接的人操作，位置不一致时先<a class="parts-jump" href="./schematic.html#keys">核对按键原理图</a>。</p></div>
+  <div class="pair foil-pics">
+    <figure class="guide-image">
+      <a href="./assets/vib1/io1-remove.png" target="_blank" rel="noopener"><img src="./assets/vib1/io1-remove.png" width="1414" height="1236" loading="lazy" alt="主板背面左上方，IO1 插座右侧的蓝框圈出 R3 和 C7，箭头指向待拆位置"></a>
+      <figcaption><strong>① 只拆蓝框内两颗</strong> 沿 IO1 插座向右看，拆下 R3（10 kΩ 上拉电阻）和 C7（100 nF 电容）。保留蓝框右边的第三颗元件和下方的 BOOT 电路。
+      <details class="io1-closeup">
+        <summary>放大查看蓝框中的两颗元件</summary>
+        <div class="io1-detail" role="img" aria-label="IO1 插座边的局部放大图，只拆蓝框内的两颗元件。"></div>
+        <p>框内两颗都拆下，焊盘留空，别把两端短接。</p>
+      </details>
+      </figcaption>
+    </figure>
+    <figure class="guide-image">
+      <a href="./assets/vib1/io1-foil.jpg" target="_blank" rel="noopener"><img src="./assets/vib1/io1-foil.jpg" width="1706" height="1280" loading="lazy" alt="实物图中一根红线从主板左上 IO1 插座连到圆形铜箔"></a>
+      <figcaption><strong>② 一根信号线接铜箔</strong> 图中红线从上方 IO1 插座的信号脚接到圆形铜箔。另一脚留空，铜箔不接 GND 或电源。上方长方形天线的黑线与触摸无关。</figcaption>
+    </figure>
+  </div>
+  <p class="caption">点击图片放大。按 <code>U13 / IO1_US</code> 信号脚接线，线色仅供参考。线尽量短，铜箔贴在绝缘外壳内侧。检查焊盘无连锡后再上电。</p>
+  <div class="pair">
+    <div>
+      <h3>在配网页开启触摸</h3>
+      <ol class="steps compact">
+        <li><strong>选择 Wi-Fi 模式</strong><p>长按 BOOT 约 5 秒，出现配网提示就松开。连上 <code>xiaozhi-xxxx</code> 热点，打开 <a class="parts-jump" href="http://192.168.4.1/">192.168.4.1</a>。在「硬件设置 → UART1 扩展模块」选择「舵机扩展板（Wi-Fi 联网）」。若更改了模式，先保存重启，再进入热点。</p></li>
+        <li><strong>玩偶舵机 → 主控 IO1 → 铜箔触摸</strong><p>先选「仅计数」，保持「震动反馈」关闭。点「保存并重启」，上电后的前 2 秒不要碰铜箔，等主控采集基线。默认的音量加和静音功能在触摸模式下停用。</p></li>
+        <li><strong>轻触一次，核对次数</strong><p>重进热点，点「读取触摸状态」，摸一下再松手，再读一次。累计次数应增加 1，按住不会重复。误触时调高阈值，没有反应时先检查单线和读数变化，再适当调低。可调范围 0.2%～20%。</p></li>
+        <li><strong>选择触发动作</strong><p>选择表情或「唤醒小智」，保存重启。退出热点，联网待机后再试。配网期间只计数，不执行自动联动。</p></li>
+      </ol>
+    </div>
+    <figure class="guide-image">
+      <a href="./assets/vib1/io1-touch.png" target="_blank" rel="noopener"><img src="./assets/vib1/io1-touch.png" width="319" height="582" loading="lazy" alt="主控 IO1 的铜箔触摸设置，触发动作选唤醒小智，震动反馈选 CH1"></a>
+      <figcaption><strong>联动设置示例</strong> 图中 2.1% 和读数为模拟示例。首次使用从默认 1.5% 开始。</figcaption>
+    </figure>
+  </div>
+  <h3 id="vibration">摸一下，震动 200 毫秒</h3>
+  <p>将 STC 更新到 <code>20261229-vib1</code>。在空载的 CH1 选择「震动模块」，保留默认 200 ms。回到「主控 IO1」，把「震动反馈」选为 CH1，保存并重启。重进热点，点「检测扩展板」核对 CH1 模式，再断电接线。</p>
+  <p>只用高电平触发、IN 兼容 5 V 的带驱动模块。IN 接 CH1 信号脚，GND 共地，VCC 按模块额定电压独立供电，扩展板 +5 V 脚留空。禁止直接接裸马达。复位时可能短震。</p>
+  <p>上电后可在热点点「试震一次」或「停止震动」。退出热点并联网后，摸一下震一次。CH1～CH4 都能设为震动输出，每次 40～3000 ms，步长 20 ms。STC 到时自动停止，数字按键或光敏输入也可选择同一个震动通道。</p>
+  <div class="update-links"><a class="parts-jump" href="#start">查看升级步骤</a> · <a class="parts-jump" href="#touch">不改主板，使用外接触摸模块</a></div>
 </section>
 <section id="parts-reference" aria-labelledby="parts-title">
 <h2 id="parts-title">传感器与小车选购</h2>
@@ -146,7 +195,7 @@ code{font-size:.94em}footer{text-align:center;color:#526672;font-size:14px}secti
 </div><figure><img src="assets/rgb1/input2.png" alt="CH2 持续电平低有效，联动 CH4，触发 45 度，恢复 0 度"><figcaption>光敏开关示例 · 有光时 DO 为低</figcaption></figure></div>
 </section>
 <section id="touch">
-<h2>04　摸一下，只响应一次</h2>
+<h2>04　外接 STC 触摸模块</h2>
 <div class="pair"><div>
 <p>CH3 选「IO 输入 → 按键 / 触摸」。用无源常开按键时，按键两端分别接 P22 和 GND，选低电平有效。</p>
 <p>用电容触摸模块时，选点动模式，关闭自锁。先核对<a class="parts-jump" href="#part-touch">触摸开关的输出类型</a>。只把兼容 5 V 上拉的开漏或开集数字信号接到 P22，模块与扩展板共地。带「输出＋／−」的负载开关不能直接接入。</p>
@@ -163,7 +212,7 @@ code{font-size:.94em}footer{text-align:center;color:#526672;font-size:14px}secti
 <p>默认使用局域网网页。主控正常连接 Wi-Fi 后，手机接入同一局域网，在浏览器输入屏幕上的地址，例如 <code>http://192.168.1.88/</code>。请替换成实际 IP。登录使用六位控制码，初始为 <strong>123456</strong>。已改过码的设备沿用原码。</p>
 <p>要修改，在热点「玩偶舵机 → 手机遥控」输入新的六位数字，首位非 0，保存并重启。留空保留当前码。蓝牙 BLE 和网页二选一，蓝牙在系统配对框输入同一个码。配网热点独立可用。</p>
 <aside>默认码是公开的。局域网网页通过 HTTP 明文传输，只在可信网络使用，共用网络请先修改控制码。</aside></div>
-<figure><img src="assets/rgb1/default-code.png" alt="局域网网页为默认方式，六位控制码可留空保留"><figcaption>rgb1 最终版 · 首次设置</figcaption></figure></div>
+<figure><img src="assets/rgb1/default-code.png" alt="局域网网页为默认方式，六位控制码可留空保留"><figcaption>首次设置</figcaption></figure></div>
 <h3 id="wheel-map">换成小车时，先重新分配接口</h3>
 <p>小车和前面的叶片作品使用不同的接法。先看<a class="parts-jump" href="#part-drive">舵机和车轮选购图</a>核对规格。断电拔下外设，空载进入「玩偶舵机」。勾选「小车模式 · 左右差速」，把每个驱动轮的通道设为「360° 连续旋转舵机」，在「小车用途」里选「左轮」或「右轮」。</p>
 <ul><li><strong>两驱</strong>　例如 CH1 左轮、CH2 右轮，CH3 可接灯带，CH4 可接按键。</li>
@@ -182,7 +231,7 @@ code{font-size:.94em}footer{text-align:center;color:#526672;font-size:14px}secti
 <h3>显示了 IP，手机仍打不开网页</h3>
 <p>先确认已在「手机遥控」选择局域网网页并保存重启。配网期间或选用 BLE 时，局域网遥控关闭。等主控重新联网后，让手机离开设备热点，连回同一局域网。用 <code>http://</code> 和当前 IP 打开，检查访客网络是否隔离设备。若错过屏幕提示，可在网页遥控运行时问小智「手机遥控地址是什么」。</p>
 <h3>看不到时间框，或灯带没有变化</h3>
-<p>先核对主控应用标识，刷新网页，再点「检测扩展板」确认是 rgb1。只有呼吸灯和闪烁灯显示时间框。两段都填好再点「试灯」或「点亮」。回读正确时再检查实际灯数、亮度、选色是否为黑色、DIN 方向和共地。回读只能核对设定值。</p>
+<p>先核对主控应用标识，刷新网页，再点「检测扩展板」确认是 20261229-vib1。只有呼吸灯和闪烁灯显示时间框。两段都填好再点「试灯」或「点亮」。回读正确时再检查实际灯数、亮度、选色是否为黑色、DIN 方向和共地。回读只能核对设定值。</p>
 <h3>读数会变，动作没发生</h3>
 <p>在热点点「检测扩展板」，确认提示「支持输入主动上报」。点「读取电平」，记下「本次启动触发」次数。松开后按一次再松开，重新读取，正常应增加一次。持续按住不连发，重启后重新计数。</p>
 <p>计数不变时，按<a class="parts-jump" href="#levels">电平对照表</a>复查接线和有效电平。采样间隔约 20 毫秒，连续两次一致才确认，短脉冲可能漏掉。若提示没有收到主动上报，核对 H6 和两板版本。</p>
@@ -191,5 +240,5 @@ code{font-size:.94em}footer{text-align:center;color:#526672;font-size:14px}secti
 <p>先架空车轮、低速测试。「网页等待超过 350 毫秒」表示未及时收到有效确认。局域网驾驶时，已收到更新指令回执的情况下，旧指令的超时不会触发停车。除了 Wi-Fi 延迟，主控任务排队和等待 STC 回执也会影响响应。请记录应用标识和提示原文，对比热点试车与局域网驾驶的表现。「扩展板未确认」先检查 H6、供电和扩展板版本。「会话已失效」重新登录，避免同时打开多个遥控页。</p>
 <p>松手或出错会请求停车，恢复连接不会自动继续行驶。STC 收不到续发时，最后一条网页行驶指令约 400 毫秒后进入停转流程。「已确认停车」表示收到指令回复，不代表已测得轮速为零。停车未确认时先确保车辆停稳，保留提示原文。</p>
 </section>
-<footer>ONE-G · V2.1.4 / rgb1 最终版　｜　界面截自固件内置网页及调试器，使用模拟配置。请以实物读数为准。<br><a class="parts-jump back-link" href="#overview">返回教程目录 ↑</a></footer>
+<footer>ONE-G · V2.1.5 / vib1　｜　界面截自固件内置网页及调试器，使用模拟配置。请以实物读数为准。<br><a class="parts-jump back-link" href="#overview">返回教程目录 ↑</a></footer>
 </main></body></html>
